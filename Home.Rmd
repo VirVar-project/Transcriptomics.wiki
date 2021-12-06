@@ -1,0 +1,753 @@
+---
+title: "Analysis of transcriptomics on SAGA"
+author: "Marius Saltvedt"
+date: "9/28/2021"
+output: 
+  #html_document:
+  #  toc: true
+  #  toc_float: true
+  #  number_section: true
+    
+  rmarkdown::github_document:
+    toc: true
+    number_section: true
+  
+  # Change "md" output file to to README.md and push
+---
+
+# UNIX
+\
+\
+
+## View text files\
+Use `more` or `less` command followed by filename to view text-files
+\
+\
+
+
+## Edit text files\
+`vim` to edit text file \
+
+  - press `i` to insert, start writing
+  - press`esc` followed by `:` to insert command
+  - press `:wq` to write and quit
+  - press `:q` or `:q` to quit or forcequit without saving
+\
+\
+
+## Display a nice table\
+`column -t` will help display a nice table, but if it is a long table you can choose to display only some of it by using the `head` command, followed by number of rows (by default its only 10 rows). 
+```
+<tablefile head -n 100 | column -t
+```
+\
+
+## See disk usage of files\
+```
+du -sh filename
+```
+\
+
+## Change filename\
+You can use the `mv` command to both just change filename, and use it to mve files from one location to another. Below I have just shown an example of changing the filename of an existing file.
+```
+mv file.txt new_file.txt
+```
+\
+
+## Write search hits to files\
+There are several ways you can search and retrieve specific information from a file, but the `grep` command is commonly used. If you want specific row numbers you can use `sed`. You can save the results to another textfile by using `search > filename`. However, this will overwrite anything existing in this file. You can append the search to this file by using two `>>` instead.\
+
+This find line 7 to 10 in the test.csv file and then append to test.txt file.
+```
+sed -n '7,10p' test.csv >> test.txt
+```
+\
+
+## File order and length of files\
+While being in a directory you can save everything in that directory as an object. Below we have called that object `files`, where the `(*)` symbolise to save everything in `pwd`. To call this object you must use `$` prior to the name. Any element of an array may be referenced using following syntax: `${ArrayName[subscript]}`. You can also make up an array `ArrayName=("element 1" "element 2" "element 3")`. Lets imagine that `files` contain `files=("1_data" "2_analysis" "3_script")`. Now we can display anything in the object `files` by using the order of them (starting with 0 as the first element).
+```
+files=(*)
+
+echo "${files[0]}" #will print 1_data
+echo "${files[2]}" #will print 3_script
+```
+\
+
+## # of elements\
+If you need to know how many elements that are present in your object you can use `${#ArrayName[@]}`
+```
+echo ${#files[@]} 
+
+#will print out the number 3
+# Because it contains three elements (1_data 2_analysis 3_script)
+```
+\
+
+If subscript is `@` or `*`, the word expands to all members of name. By prefixing `#` to variable you will find length of an array (i.e number of elements). Now we can use bash for loop to read or print values from `$files`:
+
+```
+# define it
+files=("1_data" "2_analysis" "3_script")
+ 
+# get length of $distro array
+len=${#files[@]}
+ 
+# Use bash for loop 
+for (( i=0; i<$len; i++ )); do echo "${files[$i]}" ; done
+
+# Print from for-loop
+1_data
+2_analysis
+3_script
+```
+This for-loop will the run through every element position in `files` and echo/print this for this position. If you also add `; echo $i;` you will see that `$i` is just a number and will start with i=0, then 1 and then 2 since we only have three elements.\
+\
+
+## For-loop and multiple file changes\
+Create a for-loop that makes changes to all files in a folder:\
+
+This for-loop will find all csv files, copy this csv file and change the file extension to txt instead while keeping the original name of the file. If you want to just replace the original file with the new extension you can just replace `cp` with `mv`.
+```
+for i in *.csv; do 
+cp -- "$i" "${i%.csv}.txt"; 
+done
+```
+\
+
+## Plate reader data\
+Make a for-loop for extracting data from several folders\
+
+Below I have made a for-loop within a for-loop that will help you go into multiple folders and within each folder copy specific rows from every file in that folder. The code is designed specifically for plate reader data where you will have multiples folders containing the date of the read, and within each of these folders you will have all your files from the plate reader that day. This code will extract all the data from specified row numbers and save the folder name, the file name and the data from these rows into one csv file.\
+
+In order to run the code you must first change directory `cd` to the folder that contains all the dated folders from the plate reader. If you type `ls` you will see something like this: `20210908 20210910 20210913 20210916`.\
+
+Depending on if you have a 24-well plate or a 96-well plate you need to change one line below noted with three hashtags `###` with one of the two first lines below. 
+```
+# sed -n '7,11p' "${files[$i]}" >> ./../Plate_reader.csv; #24-well plate
+# sed -n '7,15p' "${files[$i]}" >> ./../Plate_reader.csv; #96-well plate
+
+for f in 2021*; do
+BACK=$(pwd);
+cd $f;
+var=$(pwd);
+basename $(pwd);
+mydir="$(basename $PWD)";
+echo "### $mydir ###" >> ./../Plate_reader.csv;
+files=(*);
+len="${#files[@]}";
+for (( i=0; i<$len; i++ )); do
+echo "${files[$i]}" >> ./../Plate_reader.csv;
+sed -n '7,15p' "${files[$i]}" >> ./../Plate_reader.csv; ###CHANGE THIS LINE###
+echo "${files[$i]}"
+done;
+cd $BACK; 
+done
+```
+
+\
+\
+\
+
+## Common unix commands\
+
+![](UNIX.jpeg)
+\
+\
+\
+
+# NeLS
+
+1. Start with loging into nels website
+2. Hold you mouse over your name in upper left corner
+3. Click on Connection details
+4. Click on Download key
+5. Place key in any folder on you computer and navigate there through terminal
+6. login using ID from nels (Same place you downloaded key)
+7. ssh -i u150d@nelstor0.cbu.uib.no.key u150d@nelstor0.cbu.uib.no
+
+- **Transferring files to personal space in NeLS:**\
+scp -i u150d@nelstor0.cbu.uib.no.key file-to-send-to-nels u150d@nelstor0.cbu.uib.no:Personal/
+
+- **Transfering files to another remote server example:** \
+scp -r * -i u150d@nelstor0.cbu.uib.no.key 210126_A00943.B.Project_Sandaa-RNA1-2020-12-04 USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/
+
+# SAGA
+
+## Common commands
+
+- **login:** ssh USERNAME@saga.sigma2.no \
+
+- **Project folder:** /cluster/projects/nn9845k \
+\
+\
+
+- **Go to home directory:** `cd $HOME OR cd OR ~ ` \
+
+
+- **See allocated storage:** `dusage` \
+
+
+- **See CPU hours used/remaining:** `cost` \
+ 
+
+- **Work space:** `cd $USERWORK`\
+Personal allocated temporary space, deleted after 42 days\
+
+- **View computing nodes:** `freepe`\
+View computing nodes, see if there are free allocated spaces and view workload\
+
+- **View current CPU hours:** `qsumm`\
+
+- **Watch the queue system:** `squeue -u MyUsername` OR `squeue -j JobId`\
+\
+
+## Cancelling jobs
+```
+scancel JobId                # Cancel job with id JobId (as returned from sbatch)
+scancel --user=MyUsername    # Cancel all your jobs
+scancel --account=MyProject  # Cancel all jobs in MyProject
+```
+\
+
+## putting jobs on hold
+```
+scontrol requeue JobId  # Requeue a running job. The job will be stopped, and its state changed to pending.
+
+scontrol hold JobId     # Hold a pending job. This prevents the queue system from starting the job. The job reason will be set to JobHeldUser.
+
+scontrol release JobId  # Release a held job. This allows the queue system to start the job.
+
+sbatch --hold JobScript # Submit a job and put it on hold immediately 
+```
+\
+
+## Modules\
+`module avail` - to see available modules\
+`module load` - load programs into memory\
+`module purge` - unload all loaded programs\
+`module list` - current loaded program\
+\
+
+## Starting an interactive job on saga\
+This helps avoiding to wait in queue and with this you can run as many script as you want within that time limit and cpu hours.
+```
+srun --account=nn9845k --mem-per-cpu=10G --time=10:00:00 --cpus-per-task=8 --pty bash -i
+```
+\
+
+## Creating alias on saga
+- In your home directory (where you start when you login to saga) type:
+```
+vim .bash_profile
+```
+\
+
+- Under `User specific environment and startup programs` you can add as many aliases as you want. Below you will find a few examples:
+```
+# .bash_profile
+
+# Get the aliases and functions
+if [ -f ~/.bashrc ]; then
+        . ~/.bashrc
+fi
+
+# User specific environment and startup programs
+alias virvar='cd /cluster/projects/nn9845k'
+alias home='cd $home'
+alias work='cd $USERWORK'
+alias sq='squeue -u nis005'
+
+PATH=$PATH:$HOME/.local/bin:$HOME/bin
+
+export PATH
+```
+- In the above example we can now use these aliases as commands. So when I type:\
+
+  - virvar, go to project folder
+  -  home, go to home folder
+  - work, go to personal working environment
+  - sq, see jobs running
+\
+\
+
+## Change group affiliation on files\
+This will change the group affiliation on all the files in the project fold. This is necessary to do if transferred files are still linked to another project or person. You can see group affiliation by typing `ls -l`.
+```
+chgrp -R nn9845k /cluster/projects/nn9845k/
+```
+\
+\
+\
+
+
+# VirVar transcriptomics
+
+- **Anders Krabberød description:** https://github.com/krabberod/VirVar_transcriptomes \
+
+- **Visualize the sequence quality:**\
+  - Look at the quaility of the data by opening the FASTQ PDF file\
+  - Sequence report: phred score table\
+  - Sequencing forming a bridge that is read forward and reverse, but since it it deteriorates/get damaged quickly the reverse (R2) is always worse than forward strand (R1).\
+\
+
+- **View the first line in the zip file:** \
+`zcat NAME.fastq.gz | head`
+\
+\
+\
+
+## Clean Raw data
+- Here you can choose from using `Cutadapt`, `Trimmomatic` and `Trim_galore`. For our analysis below we used `Trim_galore`. `Trim_galore` will remove adapters and primers (if present) and remove low quality sequences. (Trimmomatic can be run as a part of the Trinity!). \
+
+### The SAGA Script
+- Made a script for `Trim_galore` that we called `trim_galore.slurm` and contained the following script:
+
+```
+#!/bin/bash
+## Name the job, arbitrary
+#SBATCH --job-name=trimgalore
+## Project folder, every job must be accounted for
+#SBATCH --account=nn9845k 
+## Text file of the commands that will be sent to the queue
+#SBATCH --output=slurm-%j.base 
+## Every job requires a runtime limit
+#SBATCH --time=10:00:00
+## Number of cpus needed
+#SBATCH --cpus-per-task=6
+## Not needed unless more than one node is needed
+##SBATCH --nodes=1
+## Every job requires some specification of the memory (RAM) it needs
+#SBATCH --mem-per-cpu=8G
+## Not needed unless more than one node is used
+##SBATCH --partition=normal
+## If you ask for more than 180G mem per cpu you need to specify bigmen
+##SBATCH --partition=bigmen
+
+
+R1=$1 #Name for the first element
+R2=$2 #Name for the second element
+
+module purge
+module load Trim_Galore/0.6.2-foss-2018b-Python-3.6.6
+trim_galore $R1 $R2 --paired -j 6 #paired to R1 and R2, Tallet 6 må være det samme som cpus per task j = jobs/cpus.
+ ESC
+```
+\
+\
+
+### For-loop
+- Place the script together with all the samples (in our example it will be in the folder `1_data`). This directory is located in: `/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/1_data` \
+
+- While being `pwd` in this folder with the `Trim_galore.slurm` script you can run the following command in the terminal:\
+
+```
+for f in Sample_*; do
+cp trim_galore.slurm $f; 
+cd $f; 
+sbatch trim_galore.slurm *R1_001.fastq* *R2_001.fastq*; 
+cd ..; 
+done
+```
+
+- This code will do the following prior to each semicolon `;`
+
+  1. For every folder (f) that is called Sample_...
+  2. Copy script called trim_galore.slurm to this current folder (f), 
+  3. Change directory to this folder (f), 
+  4. Run the script in this folder (f) using the two fastq files R1 and R2, 
+  5. Go back to the main folder 
+  6. done
+\
+\
+
+- Remember that any for-loops must start and end with `do` and `done`, respectively. Every command is seperated by `;` or line-shift (above we did both).\
+
+- `R1` og `R2` in the script refer to `*R1_001.fastq*` and `*R2_001.fastq*`\
+
+- More info about trim_galore: https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/
+
+- After loading `trim_galore` (module load) you can run: `trim_galore -help` \
+This might be helpful if you need to specify some parameters other than the standards given.\
+\
+\
+\
+
+### Copy files
+- Copy the trimmed sequences to a new folder and keep the folder structure. This code will go into the folder directory `data`, go into all folders/directories that starts with `Sample_` and look for all files that contain `val` and copy the file and folder structure to new directory called `trimmed_sequences`.
+```
+rsync -avR data/Sample_*/*val* trimmed_sequences
+```
+\
+
+### Creating softlinks (shortcuts)
+- This loop creates new directories and softlinks (shortcuts) to the trimmed reads. You can use this instead of copying if you want to save space and avoid having to copy the same files multiple times. \
+```
+for f in Sample_*; do
+mkdir -p ./../3_genome_mapping/$f;
+REF=$(readlink -f $f);
+echo $REF;
+BACK=$(pwd);
+cd ./../3_genome_mapping/$f;
+ln -s $REF/*val* .;
+cd $BACK;
+done
+```
+1. This code will into every folder that starts with `Sample_` 
+2. It will then go one up the folder structure `..` and create a new directory `3_genome_mapping` and within this directory it will create the folder structure of `Sample_`. 
+3. It will then create a softlink of the files in `Sample_` and save it as an object called `REF`. 
+4. Next it will echo/print the object `REF`, which is every softlink it finds. 
+5. It will save pwd (present-working-directory) as the object `BACK`. 
+6. It will change directory to the newly created directory from step `2`.
+7. In this directory it will make and save the links (`ln`) of the files called *val* in this current directory (`.`).
+8. Change directory back to the starting folder.
+
+\
+\
+\
+
+## Bowtie - Map reads to genome
+
+- Several mapping programs can be used, but for now we will use `bowtie` to map to the genome and `kallisto` (next section) to map to the orfs (predicted genes). `Kallisto` allows quantification.\
+\
+
+- Download the reference genome of PkV RF01 with annotation from:
+```
+wget https://raw.githubusercontent.com/RomainBlancMathieu/PkV-RF01/master/PkV-RF01_final.gff
+wget https://raw.githubusercontent.com/RomainBlancMathieu/PkV-RF01/master/PkV-RF01_final.fnn
+wget https://raw.githubusercontent.com/RomainBlancMathieu/PkV-RF01/master/PkV-RF01_final.fasta
+wget https://raw.githubusercontent.com/RomainBlancMathieu/PkV-RF01/master/PkV-RF01_final.faa
+```
+\
+
+### Map to reference genome
+
+- After sequences have been trimmed by `trim_galore` we want to link/map the sequences to the virus genome by using `bowtie`.
+
+- Mapping requires that the reference is indexed. This command is performed in the folder where the genome is located. A couple of new files will be made starting with `PkV-RF01_final_genome*`.
+```
+module purge
+ml Bowtie2/2.4.4-GCC-10.3.0
+bowtie2-build PkV-RF01_final.fasta PkV-RF01_final_genome
+```
+\
+\
+
+### The SAGA script
+
+- Next step is to place the bowtie.slurm script in the folder containing either a copy of trimmed galore sequences or softlinks to the trimmed galore sequences (see previous section of how we did this).
+
+- In the bowtie.slurm script you must set the location of the reference genome and the name you set in the bowtie-build command. Here we set the name as `PkV-RF01_final_genome`. The full location is `/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/Genome/PkV-RF01_final_genome`
+
+- This is how your bowtie.slurm script should look like:
+```
+#!/bin/bash
+#SBATCH --job-name=bowtie
+#SBATCH --account=nn9845k
+#SBATCH --output=slurm-%j.base
+#SBATCH --time=1:00:00
+#SBATCH --cpus-per-task=16
+#SBATCH --mem-per-cpu=5G
+#SBATCH --partition=normal
+
+module purge
+#module load Bowtie2/2.3.5.1-GCC-8.2.0-2.31.1
+ml Bowtie2/2.4.4-GCC-10.3.0
+ml SAMtools/1.12-GCC-10.3.0
+
+REF=/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/Genome/PkV-RF01_final_genome
+
+bowtie2 -p 16 --no-unal -x $REF -1 *R1* -2 *R2* > mapped.sam
+
+samtools sort -@ 16 mapped.sam > sorted.bam
+samtools index sorted.bam
+samtools view -h sorted.bam | cut -f 3,3 | grep 'PkV-RF01' | sort | uniq -c > counts.txt
+```
+\
+
+### For-loop
+- Now you must run this script for each sample with another for-loop
+```
+for f in Sample_*; do 
+cp bowtie.slurm $f; 
+cd $f; 
+sbatch bowtie.slurm *R1* *R2*; 
+cd ..; 
+done
+```
+
+### Results
+
+- For each sample the results will include:
+
+  - **sorted.bam**: file with reads mapped/aligned to the reference genome
+  - **counts.txt**: a simple summary of the number of reads mapping to the reference
+\
+\
+\
+
+## Kallisto - Map reads to transcriptome
+
+- Mapping the reads to the CDSs using Kallisto. 
+- kallisto will map to your predicted genes and allows quantification. (kallisto also runs/uses bowtie for mapping)
+
+- **Help section**\
+  - https://pachterlab.github.io/kallisto/manual \
+  - https://pachterlab.github.io/kallisto/starting 
+\
+
+- If you only have the sequence position on genome, but not the sequences themselves, please see section below on `R`. 
+
+\
+\
+\
+
+### Map to CDSs
+
+- First we must make the database required for Kallisto to run. Use the CDS (Coding Domain Sequences) file of the genome (containing predicted ORFs).
+
+```
+module purge
+ml kallisto/0.46.1-foss-2020a
+kallisto index PkV-RF01_final.fnn -i PkV-RF01_final_cds
+```
+\
+\
+
+### Softlinks
+- Next step is to place the kallisto.slurm script in the folder containing either a copy of trimmed galore sequences or softlinks to the trimmed galore sequences (see section `4.1.4 Creating softlinks`). Example of softlink:
+
+```
+for f in Sample_*; do mkdir -p ./../4_kallisto/$f; REF=$(readlink -f $f); echo $REF; BACK=$(pwd); cd ./../4_kallisto/$f; ln -s $REF/*val* .; cd $BACK; done
+```
+\
+\
+
+### The SAGA script
+- In the kallisto.slurm script you must set the location of the reference genome and the name you set in the kallisto-build command. Here we set the name as `PkV-RF01_final_cds`. The full location is `/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/PkV-RF01_final_cds` \
+
+
+- This is how your kallisto.slurm script should look like:
+```
+#!/bin/bash
+#SBATCH --job-name=kallisto
+#SBATCH --account=nn9845k
+#SBATCH --output=slurm-%j.base
+#SBATCH --time=12:00:00
+#SBATCH --cpus-per-task=16
+#SBATCH --mem-per-cpu=5G
+#SBATCH --partition=normal
+
+module purge
+ml kallisto/0.46.1-foss-2020a
+
+REF=/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/PkV-RF01_final_cds
+OUT=kallisto_results
+R1=*R1_001_val_1*
+R2=*R2_001_val_2*
+
+
+kallisto quant -i $REF -t "$SLURM_CPUS_PER_TASK" -o $OUT $R1 $R2
+```
+- Instead of specifying the number of cores in the kallisto script you can write a shortcut/reference instead. This way you will only need to change `cpus-per-task` without having to also change this number in the kallisto script. This is done by writing `-t "$SLURM_CPUS_PER_TASK"`
+
+
+\
+\
+
+### For-loop
+- Now you must run this script for each sample with another for-loop
+```
+for f in Sample_*; do 
+cp kallisto.slurm $f; 
+cd $f; 
+sbatch kallisto.slurm; 
+cd ..; 
+done
+```
+\
+\
+
+### Results
+
+- For each sample these output files are provided:
+
+  - abundance.h5: a binary file with abundance estimates (used in the R analysis)
+  - abundance.tsv: a plaintext table of the abundance estimate for each gene
+  - run_info.json: information about the run\
+\ 
+
+- **The abundance file (TSV)** will display the two columns `length` and `eff_length`. The `length` column displays the full length of a specific CDS, while the `eff_length` displays the lenght that is unique/specific to that CDS. Many CDSs have several repetitive regions (eg. ATATATATATAT) which is not distinct/specific to that CDS. This is the reason why the mapped region (`length`) is often shorter than gene itself (`eff_length`).\
+
+- **The abundance file (H5)** is just a binary file that can only be read by computers. The reason for this file is that is much more efficient for a computer to read such a file compared to a normal text-file that we can read.\
+
+- It is also possible to set bootstrap values for kallisto
+\
+\
+
+- Now you can use the grep command to fish out specific genes. e.g.:
+```
+grep -w "gene_195" Sample_*/kallisto_results/abundance.tsv
+```
+\
+\
+
+## Other notes
+- Final step prior to analysis in R is to unzip the kallisto files
+
+- DESeq do normalization of samples
+
+
+- Substract the virus mapping reads from the complete reads to get all host reads\
+See differences of host reads between infected vs control
+
+
+- samtools go into manual, to change mapping cutoff, do not need to rerun analysis\
+- sam file textfile (larger file)\
+- bam file compressed samfile, only readable by machine\
+
+
+- Combat-seq
+R package to normalize data when for instance you have data that are not from the same experiment or the data between replicates is "bulky". For instance we should use this package if we want to compare data from two different infection experiment.
+https://github.com/zhangyuqing/ComBat-seq
+
+\
+\
+
+# R
+
+- Introduction to stringr: <https://cran.r-project.org/web/packages/stringr/vignettes/stringr.html>
+
+## Extract sequences from genome
+
+- If you only have the sequence position of the CDS regions, but not the sequences themselves you can extract them yourself.\
+
+- First we must load tidyverse `library(tidyverse)`
+
+- Then you must load the full sequence genome and the data sheet where you have your CDS sequence position numbers. You might have an excel sheet containing a column with gene number, sequence position, pos/neg strand etc like this: `gene_1|GeneMark.hmm|629_aa|-|2|1888`. Here you will find the sequence position starts at 2 and ends at 1888. You need to save this excel sheet as a csv file in order for R to read it properly. Below I have shown this together with selecting only the column that contains the neccessary info about the CSD regions.
+
+```
+annotation.df <- read.csv("PkVRF02.csv", sep=";") %>% select(CDS_regions)
+
+genome_seq.df <- read_lines("PkV-RF02_v2.fasta")
+```
+\
+\
+
+- Next step is to isolate the numbers inside each row containing the CDS regions. Below we use the function `separate` to do this, and since we do not specify the separator symbol it will separate on any common separator type (- / | . , _ etc). If we take the first row as an example, it will split `gene_1|GeneMark.hmm|629_aa|-|2|1888` into eight new columns "Gene","Nr", "Gmark", "Hmm", "aa", "pos_neg", "from", "to". Then we `select` only the `from` and `to` column that contains the position data.
+
+1. Gene - `gene`
+2. Nr - `1`
+3. Gmark - `GeneMark`
+4. Hmm - `hmm`
+5. aa - `aa`
+6. pos_neg - `-`
+7. from - `2`
+8. to - `1888`
+
+```
+position.df <- annotation.df %>% 
+  separate(col=CDS_regions, into=c( "Gene","Nr", "Gmark", "Hmm", "aa", "pos_neg", "from", "to")) %>% 
+  select(c("from", "to"))
+```
+\
+\
+
+- Now we have isolated the CDS regions into one table and we can look into the genome sequence. To start with you should check that he whole genome sequence is listed as one continuous line or string. Often the sequence will listed over multiple lines with a `line shift` and then you will need to remove this `line shift` in order to easily access the position on the whole sequence. We can remove all line shifts by using a for-loop where we will go into every line and save/concatenate it as a continuous string/line.
+
+```
+#nchar()
+#str_length()
+#str_sub(x, from, to)
+
+genome_clean = ""                                             #1
+for (i in 2:(length(genome_seq.df)+1) ) {                     #2
+  #if (i < 10) {                                              #3 
+    temp <- paste(genome_clean, genome_seq.df[i], sep = "")   #4
+    genome_clean <- temp                                      #5
+  #} #end of if
+}
+```
+
+1. Empty string, so we can use it to add strings to it
+2. for every nr "i" from 2 (excludes heading) to total number of lines in genome_seq.df + 1 (to include last line)
+3. you can test with only the first 10 lines by using "if"
+4. concatenate string in position "i" without separation to the object genome_clean
+5. save this concatenated string to genome_clean so it can be used in the next loop in step 4.
+
+\
+\
+
+- Now we have a continuous genome sequence and the table with CDS regions/positions. In this step we will make an fnn file that contains the name of the the sequence followed by the nucleotide sequence itself.
+
+```
+PkV_cds = ""                                                                          #1
+for (p in 1:(nrow(position.df) )) {                                                   #2
+  temp.2 <- paste(PkV_cds, ">", annotation.df[p,1], " >PkV-RF02", "\n", sep = "")     #3
+  temp.3 <- str_sub(genome_clean, position.df[p,1], position.df[p,2])                 #4
+  PkV_cds <- paste(temp.2, temp.3, "\n", "\n", sep = "")                              #5
+}
+cat(PkV_cds)                                                                          #6
+#View file with line shift cat()
+write(PkV_cds, file = "PkV-RF02.fnn")                                                 #7
+```
+
+1. Empty string
+2. for every number "p" from 1 to number of rows in position.df, do the following
+3. Creates heading that starts with ">", add gene nr, add " >PkV-RF02 and end with line shift
+4. Adds sequence "from" column "1" "to" column "2" for every row "p"
+5. Concatenate step 3 and 4 into object PkV_cds (concatenate heading and sequence with line shift)
+6. View output
+7. Write to file
+
+
+\
+\
+
+# GIT 
+
+## Clone git repository
+
+- Go to github and find the repository you want to dowload/clone. Click on the green `Code` button and copy HHTPS link and paste it as below:
+
+```
+git clone https://github.com/krabberod/VirVar_transcriptomes.git
+```
+
+## Removing previous commits
+
+- https://www.youtube.com/watch?v=lVpLoUecZYY
+
+- Clone git repository in the Github app.
+
+- In the Terminal window move or `cd` to git folder. e.g. Documents/Github/Transcriptomics.
+
+- Remove the two last commits. Change number if you want to remove more/less
+```
+git reset --soft HEAD~2
+```
+\
+
+- Then force push this commit to the relevant branch (in our example its the `main` branch)
+```
+git push origin +main --force
+```
+\
+
+- OR https://sethrobertson.github.io/GitFixUm/fixup.html \
+\
+
+- **Removing an entire commit** \
+I call this operation "cherry-pit" since it is the inverse of a "cherry-pick". You must first identify the SHA of the commit you wish to remove. You can do this using gitk --date-order or using git log --graph --decorate --oneline You are looking for the 40 character SHA-1 hash ID (or the 7 character abbreviation). Yes, if you know the "^" or "~" shortcuts you may use those.
+
+```
+git rebase -p --onto SHA^ SHA
+```
+
+
+- Obviously replace "SHA" with the reference you want to get rid of. The "^" in that command is literal.
+
+- However, please be warned. If some of the commits between SHA and the tip of your branch are merge commits, it is possible that git rebase -p will be unable to properly recreate them. Please inspect the resulting merge topology gitk --date-order HEAD ORIG_HEAD and contents to ensure that git did want you wanted. If it did not, there is not really any automated recourse. You can reset back to the commit before the SHA you want to get rid of, and then cherry-pick the normal commits and manually re-merge the "bad" merges. Or you can just suffer with the inappropriate topology (perhaps creating fake merges git merge --ours otherbranch so that subsequent development work on those branches will be properly merged in with the correct merge-base).
+
+
+

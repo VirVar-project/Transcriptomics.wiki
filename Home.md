@@ -896,7 +896,25 @@ another project or person. You can see group affiliation by typing
 
     git clone https://github.com/krabberod/VirVar_transcriptomes.git
 
-## 6.2 Removing previous commits
+## 6.2 Clone git wiki page
+
+Start by making the
+[wikipage](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages)
+by creating a new one in the repository on \<github.com>.  
+
+In the terminal type the following to clone wiki locally in pwd:
+
+    git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.wiki.git
+
+Make the necessary modifications you need and to commit and push changes
+do the following:
+
+    cd /path/to/local/cloned/wiki
+    git add .
+    git commit -m "new files"
+    git push
+
+## 6.3 Removing previous commits
 
 -   <https://www.youtube.com/watch?v=lVpLoUecZYY>
 

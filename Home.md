@@ -3,69 +3,6 @@ Analysis of transcriptomics on SAGA
 Marius Saltvedt
 9/28/2021
 
--   [1 UNIX](#unix)
-    -   [1.1 View text files  
-        ](#view-text-files-)
-    -   [1.2 Edit text files  
-        ](#edit-text-files-)
-    -   [1.3 Display a nice table  
-        ](#display-a-nice-table-)
-    -   [1.4 See disk usage of files  
-        ](#see-disk-usage-of-files-)
-    -   [1.5 Change filename  
-        ](#change-filename-)
-    -   [1.6 Write search hits to files  
-        ](#write-search-hits-to-files-)
-    -   [1.7 File order and length of files  
-        ](#file-order-and-length-of-files-)
-    -   [1.8 # of elements  
-        ](#-of-elements-)
-    -   [1.9 For-loop and multiple file changes  
-        ](#for-loop-and-multiple-file-changes-)
-    -   [1.10 Plate reader data  
-        ](#plate-reader-data-)
-    -   [1.11 Common unix commands  
-        ](#common-unix-commands-)
--   [2 NeLS](#nels)
--   [3 SAGA](#saga)
-    -   [3.1 Common commands](#common-commands)
-    -   [3.2 Cancelling jobs](#cancelling-jobs)
-    -   [3.3 putting jobs on hold](#putting-jobs-on-hold)
-    -   [3.4 Modules  
-        ](#modules-)
-    -   [3.5 Starting an interactive job on saga  
-        ](#starting-an-interactive-job-on-saga-)
-    -   [3.6 Creating alias on saga](#creating-alias-on-saga)
-    -   [3.7 Change group affiliation on files  
-        ](#change-group-affiliation-on-files-)
--   [4 VirVar transcriptomics](#virvar-transcriptomics)
-    -   [4.1 Clean Raw data](#clean-raw-data)
-        -   [4.1.1 The SAGA Script](#the-saga-script)
-        -   [4.1.2 For-loop](#for-loop)
-        -   [4.1.3 Copy files](#copy-files)
-        -   [4.1.4 Creating softlinks
-            (shortcuts)](#creating-softlinks-shortcuts)
-    -   [4.2 Bowtie - Map reads to
-        genome](#bowtie---map-reads-to-genome)
-        -   [4.2.1 Map to reference genome](#map-to-reference-genome)
-        -   [4.2.2 The SAGA script](#the-saga-script-1)
-        -   [4.2.3 For-loop](#for-loop-1)
-        -   [4.2.4 Results](#results)
-    -   [4.3 Kallisto - Map reads to
-        transcriptome](#kallisto---map-reads-to-transcriptome)
-        -   [4.3.1 Map to CDSs](#map-to-cdss)
-        -   [4.3.2 Softlinks](#softlinks)
-        -   [4.3.3 The SAGA script](#the-saga-script-2)
-        -   [4.3.4 For-loop](#for-loop-2)
-        -   [4.3.5 Results](#results-1)
-    -   [4.4 Other notes](#other-notes)
--   [5 R](#r)
-    -   [5.1 Extract sequences from
-        genome](#extract-sequences-from-genome)
--   [6 GIT](#git)
-    -   [6.1 Clone git repository](#clone-git-repository)
-    -   [6.2 Removing previous commits](#removing-previous-commits)
-
 # 1 UNIX
 
   

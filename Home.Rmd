@@ -9,7 +9,7 @@ output:
   #  number_section: true
     
   rmarkdown::github_document:
-    toc: true
+    # toc: true
     number_section: true
   
   # Change "md" output file to to README.md and push

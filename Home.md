@@ -8,12 +8,12 @@ Marius Saltvedt
   
   
 
-## 1.1 View text files 
+## 1.1 View text files
 
 Use `more` or `less` command followed by filename to view text-files  
   
 
-## 1.2 Edit text files 
+## 1.2 Edit text files
 
 `vim` to edit text file  
 
@@ -23,7 +23,7 @@ Use `more` or `less` command followed by filename to view text-files
 -   press `:q` or `:q` to quit or forcequit without saving  
       
 
-## 1.3 Display a nice table 
+## 1.3 Display a nice table
 
 `column -t` will help display a nice table, but if it is a long table
 you can choose to display only some of it by using the `head` command,
@@ -33,13 +33,13 @@ followed by number of rows (by default its only 10 rows).
 
   
 
-## 1.4 See disk usage of files 
+## 1.4 See disk usage of files
 
     du -sh filename
 
   
 
-## 1.5 Change filename 
+## 1.5 Change filename
 
 You can use the `mv` command to both just change filename, and use it to
 mve files from one location to another. Below I have just shown an
@@ -49,7 +49,7 @@ example of changing the filename of an existing file.
 
   
 
-## 1.6 Write search hits to files 
+## 1.6 Write search hits to files
 
 There are several ways you can search and retrieve specific information
 from a file, but the `grep` command is commonly used. If you want
@@ -65,7 +65,7 @@ file.
 
   
 
-## 1.7 File order and length of files 
+## 1.7 File order and length of files
 
 While being in a directory you can save everything in that directory as
 an object. Below we have called that object `files`, where the `(*)`
@@ -84,7 +84,7 @@ can display anything in the object `files` by using the order of them
 
   
 
-## 1.8 # of elements 
+## 1.8 \# of elements
 
 If you need to know how many elements that are present in your object
 you can use `${#ArrayName[@]}`
@@ -121,7 +121,7 @@ see that `$i` is just a number and will start with i=0, then 1 and then
 2 since we only have three elements.  
   
 
-## 1.9 For-loop and multiple file changes 
+## 1.9 For-loop and multiple file changes
 
 Create a for-loop that makes changes to all files in a folder:  
 
@@ -136,7 +136,7 @@ extension you can just replace `cp` with `mv`.
 
   
 
-## 1.10 Plate reader data 
+## 1.10 Plate reader data
 
 Make a for-loop for extracting data from several folders  
 
@@ -182,7 +182,7 @@ two first lines below.
   
   
 
-## 1.11 Common unix commands 
+## 1.11 Common unix commands
 
 ![](UNIX.jpeg)  
   
@@ -257,7 +257,7 @@ two first lines below.
 
   
 
-## 3.4 Modules 
+## 3.4 Modules
 
 `module avail` - to see available modules  
 `module load` - load programs into memory  
@@ -265,7 +265,7 @@ two first lines below.
 `module list` - current loaded program  
   
 
-## 3.5 Starting an interactive job on saga 
+## 3.5 Starting an interactive job on saga
 
 This helps avoiding to wait in queue and with this you can run as many
 script as you want within that time limit and cpu hours.
@@ -316,7 +316,7 @@ script as you want within that time limit and cpu hours.
     -   sq, see jobs running  
           
 
-## 3.7 Change group affiliation on files 
+## 3.7 Change group affiliation on files
 
 This will change the group affiliation on all the files in the project
 fold. This is necessary to do if transferred files are still linked to
@@ -332,7 +332,8 @@ another project or person. You can see group affiliation by typing
 # 4 VirVar transcriptomics
 
 -   **Anders Krabberød description:**
-    <https://github.com/krabberod/VirVar_transcriptomes>  
+    <a href="https://github.com/krabberod/VirVar_transcriptomes\"
+    class="uri">https://github.com/krabberod/VirVar_transcriptomes\</a>
 
 -   **Visualize the sequence quality:**  
 
@@ -493,12 +494,16 @@ another project or person. You can see group affiliation by typing
   
   
 
-## 4.2 Bowtie - Map reads to genome
+## 4.2 Bowtie - Map reads to viral genome
 
 -   Several mapping programs can be used, but for now we will use
     `bowtie` to map to the genome and `kallisto` (next section) to map
     to the orfs (predicted genes). `Kallisto` allows quantification.  
       
+
+-   Bowtie cannot be used to map to host genome because it is not a
+    **splice aware** mapper, which is an issue when using eukaryote
+    genomes as reference. `STAR` is a good **splice aware** alternative.
 
 -   Download the reference genome of PkV RF01 with annotation from:
 
@@ -603,8 +608,10 @@ another project or person. You can see group affiliation by typing
 
 -   **Help section**  
 
-    -   <https://pachterlab.github.io/kallisto/manual>  
-    -   <https://pachterlab.github.io/kallisto/starting>  
+    -   <a href="https://pachterlab.github.io/kallisto/manual\"
+        class="uri">https://pachterlab.github.io/kallisto/manual\</a>
+    -   <a href="https://pachterlab.github.io/kallisto/starting\"
+        class="uri">https://pachterlab.github.io/kallisto/starting\</a>
 
 -   If you only have the sequence position on genome, but not the
     sequences themselves, please see section below on `R`.
@@ -734,7 +741,16 @@ another project or person. You can see group affiliation by typing
   
   
 
-## 4.4 Other notes
+-   To visualize the data from kallisto you will have to normalize the
+    data. This can be done ine `R` using a package called DESeq2 (See
+    Section @ref(R))
+
+## 4.4 STAR - Map reads to transcriptome
+
+IN PROGRESS…  
+  
+
+## 4.5 Other notes
 
 -   Final step prior to analysis in R is to unzip the kallisto files
 
@@ -762,10 +778,14 @@ another project or person. You can see group affiliation by typing
 
 # 5 R
 
+## 5.1 DESeq - normalize data
+
+## 5.2 Visualize data
+
 -   Introduction to stringr:
     <https://cran.r-project.org/web/packages/stringr/vignettes/stringr.html>
 
-## 5.1 Extract sequences from genome
+## 5.3 Extract sequences from genome
 
 -   If you only have the sequence position of the CDS regions, but not
     the sequences themselves you can extract them yourself.  
@@ -873,7 +893,7 @@ another project or person. You can see group affiliation by typing
 1.  Empty string
 2.  for every number “p” from 1 to number of rows in position.df, do the
     following
-3.  Creates heading that starts with “\>”, add gene nr, add ” >PkV-RF02
+3.  Creates heading that starts with “\>”, add gene nr, add ” \>PkV-RF02
     and end with line shift
 4.  Adds sequence “from” column “1” “to” column “2” for every row “p”
 5.  Concatenate step 3 and 4 into object PkV_cds (concatenate heading
@@ -900,7 +920,7 @@ another project or person. You can see group affiliation by typing
 
 Start by making the
 [wikipage](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages)
-by creating a new one in the repository on \<github.com>.  
+by creating a new one in the repository on [github.com](github.com).  
 
 In the terminal type the following to clone wiki locally in pwd:
 
@@ -941,8 +961,8 @@ do the following:
 
   
 
--   OR <https://sethrobertson.github.io/GitFixUm/fixup.html>  
-      
+-   OR <a href="https://sethrobertson.github.io/GitFixUm/fixup.html\"
+    class="uri">https://sethrobertson.github.io/GitFixUm/fixup.html\</a>  
 
 -   **Removing an entire commit**  
     I call this operation “cherry-pit” since it is the inverse of a

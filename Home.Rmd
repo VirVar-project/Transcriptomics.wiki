@@ -406,10 +406,12 @@ done
 \
 \
 
-## Bowtie - Map reads to genome
+## Bowtie - Map reads to viral genome
 
 - Several mapping programs can be used, but for now we will use `bowtie` to map to the genome and `kallisto` (next section) to map to the orfs (predicted genes). `Kallisto` allows quantification.\
 \
+
+- Bowtie cannot be used to map to host genome because it is not a **splice aware** mapper, which is an issue when using eukaryote genomes as reference. `STAR` is a good **splice aware** alternative.
 
 - Download the reference genome of PkV RF01 with annotation from:
 ```
@@ -592,6 +594,13 @@ grep -w "gene_195" Sample_*/kallisto_results/abundance.tsv
 \
 \
 
+- To visualize the data from kallisto you will have to normalize the data. This can be done ine `R` using a package called DESeq2 (See sections below with R).
+
+## STAR - Map reads to transcriptome
+
+IN PROGRESS...\
+\
+
 ## Other notes
 - Final step prior to analysis in R is to unzip the kallisto files
 
@@ -614,7 +623,11 @@ https://github.com/zhangyuqing/ComBat-seq
 \
 \
 
-# R
+# R {#R}
+
+## DESeq - normalize data 
+
+## Visualize data
 
 - Introduction to stringr: <https://cran.r-project.org/web/packages/stringr/vignettes/stringr.html>
 
@@ -715,7 +728,7 @@ git clone https://github.com/krabberod/VirVar_transcriptomes.git
 ```
 
 ## Clone git wiki page
-Start by making the [wikipage](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages) by creating a new one in the repository on <github.com>. \
+Start by making the [wikipage](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages) by creating a new one in the repository on [github.com](github.com). \
 
 In the terminal type the following to clone wiki locally in pwd:
 ```

@@ -618,9 +618,24 @@ library("readxl")
 library("rhdf5")
 library("apeglm")
 ```
+\
+\
 
 
-## DESeq - normalize data 
+## DESeq - normalize data
+
+- In order to make all data comparable we must start by normalizing it. We will be using `DESeq` to do this. Below we show how to import dataset from both `Kallisto` and `STAR`. The import step are slightly different between `Kallisto` and `STAR`, but the rest of the analyses should be the same.
+
+- To download the kallisto files from saga, use this command:
+
+\
+\
+
+### Kallisto - Import dataset
+
+### STAR - Import dataset
+
+## Extracting data
 
 ## Visualize data
 

@@ -135,54 +135,10 @@ extension you can just replace `cp` with `mv`.
     done
 
   
-
-## 1.10 Plate reader data
-
-Make a for-loop for extracting data from several folders  
-
-Below I have made a for-loop within a for-loop that will help you go
-into multiple folders and within each folder copy specific rows from
-every file in that folder. The code is designed specifically for plate
-reader data where you will have multiples folders containing the date of
-the read, and within each of these folders you will have all your files
-from the plate reader that day. This code will extract all the data from
-specified row numbers and save the folder name, the file name and the
-data from these rows into one csv file.  
-
-In order to run the code you must first change directory `cd` to the
-folder that contains all the dated folders from the plate reader. If you
-type `ls` you will see something like this:
-`20210908 20210910 20210913 20210916`.  
-
-Depending on if you have a 24-well plate or a 96-well plate you need to
-change one line below noted with three hashtags `###` with one of the
-two first lines below.
-
-    # sed -n '7,11p' "${files[$i]}" >> ./../Plate_reader.csv; #24-well plate
-    # sed -n '7,15p' "${files[$i]}" >> ./../Plate_reader.csv; #96-well plate
-
-    for f in 2021*; do
-    BACK=$(pwd);
-    cd $f;
-    var=$(pwd);
-    basename $(pwd);
-    mydir="$(basename $PWD)";
-    echo "### $mydir ###" >> ./../Plate_reader.csv;
-    files=(*);
-    len="${#files[@]}";
-    for (( i=0; i<$len; i++ )); do
-    echo "${files[$i]}" >> ./../Plate_reader.csv;
-    sed -n '7,15p' "${files[$i]}" >> ./../Plate_reader.csv; ###CHANGE THIS LINE###
-    echo "${files[$i]}"
-    done;
-    cd $BACK; 
-    done
-
-  
   
   
 
-## 1.11 Common unix commands
+## 1.10 Common unix commands
 
 ![](UNIX.jpeg)  
   
@@ -743,7 +699,7 @@ another project or person. You can see group affiliation by typing
 
 -   To visualize the data from kallisto you will have to normalize the
     data. This can be done ine `R` using a package called DESeq2 (See
-    Section @ref(R))
+    sections below with R).
 
 ## 4.4 STAR - Map reads to transcriptome
 
@@ -776,16 +732,64 @@ IN PROGRESS…
   
   
 
-# 5 R
+# 5 R - Normalize and visualize data
+
+-   Start by loading all necessary packages. If they are not installed
+    use the command below:
+
+<!-- -->
+
+    if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+    BiocManager::install("INSERT_PACKAGENAME_HERE")
+
+  
+  
+
+-   These are the libraries needed
+
+<!-- -->
+
+    library("tximport")
+    library("DESeq2")
+    library("tximportData")
+    library("tidyverse")
+    library("ggplot2")
+    library("gplots")
+    library("vsn")
+    library("IHW")
+    library("readxl")
+    library("rhdf5")
+    library("apeglm")
+
+  
+  
 
 ## 5.1 DESeq - normalize data
 
-## 5.2 Visualize data
+-   In order to make all data comparable we must start by normalizing
+    it. We will be using `DESeq` to do this. Below we show how to import
+    dataset from both `Kallisto` and `STAR`. The import step are
+    slightly different between `Kallisto` and `STAR`, but the rest of
+    the analyses should be the same.
+
+-   To download the kallisto files from saga, use this command:
+
+  
+  
+
+### 5.1.1 Kallisto - Import dataset
+
+### 5.1.2 STAR - Import dataset
+
+## 5.2 Extracting data
+
+## 5.3 Visualize data
+
+# 6 R - Extract genome sequences from annotations
 
 -   Introduction to stringr:
     <https://cran.r-project.org/web/packages/stringr/vignettes/stringr.html>
-
-## 5.3 Extract sequences from genome
 
 -   If you only have the sequence position of the CDS regions, but not
     the sequences themselves you can extract them yourself.  
@@ -904,9 +908,9 @@ IN PROGRESS…
   
   
 
-# 6 GIT
+# 7 GIT
 
-## 6.1 Clone git repository
+## 7.1 Clone git repository
 
 -   Go to github and find the repository you want to dowload/clone.
     Click on the green `Code` button and copy HHTPS link and paste it as
@@ -916,7 +920,7 @@ IN PROGRESS…
 
     git clone https://github.com/krabberod/VirVar_transcriptomes.git
 
-## 6.2 Clone git wiki page
+## 7.2 Clone git wiki page
 
 Start by making the
 [wikipage](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages)
@@ -934,7 +938,7 @@ do the following:
     git commit -m "new files"
     git push
 
-## 6.3 Removing previous commits
+## 7.3 Removing previous commits
 
 -   <https://www.youtube.com/watch?v=lVpLoUecZYY>
 

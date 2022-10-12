@@ -782,7 +782,15 @@ srun --account=nn9845k --mem-per-cpu=10G --time=10:00:00 --cpus-per-task=8 --pty
 module load R/4.1.2-foss-2021b
 ```
 
-- Whether or not you run the script on your computer or SAGA, the following steps will be the same.
+- Whether you run the R-script on your computer or on SAGA, the following steps will be the same.
+
+- You start by loading `library("Rsubread")`
+- If library is **not** installed, please run:
+```
+if (!require("BiocManager", quietly = TRUE))
+  install.packages("BiocManager")
+BiocManager::install("Rsubread")
+```
 
 
 

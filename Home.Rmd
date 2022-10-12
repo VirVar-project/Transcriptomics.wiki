@@ -595,6 +595,8 @@ https://github.com/zhangyuqing/ComBat-seq
 
 # R - Normalize and visualize data
 
+- - Please click [here](http://bioconductor.org/help/course-materials/2016/CSAMA/lab-3-rnaseq/rnaseq_gene_CSAMA2016.html) for more information about RNA sequences.
+
 - Please download the R codes [here](https://github.com/VirVar-project/Transcriptomics/archive/refs/heads/main.zip). 
 
 - Extract folder and go into the R_data and open `DESeq2_updated.R` and use `Metadata_2.xlsx`.
@@ -765,8 +767,24 @@ saveRDS(dds, "dds.rds") # so you can load this datamatrix
 save.image("all.Rdata") #save data-working environment
 load("all.Rdata") #If you have cleared environment you can just load it here!
 ```
+\
+&emsp;
 
 ### STAR - Import dataset to R
+- Loading the data in STAR is slightly different compared to Kallisto, but the final step of normalization is the same.
+
+- If you are perforimng STAR normalization for the host genome, the files will probably be too big to run the analyses on your own computer. Fear not, we can start an interactive computing node on SAGA that will allow us to run R-script on saga:
+```
+srun --account=nn9845k --mem-per-cpu=10G --time=10:00:00 --cpus-per-task=8 --pty bash -i
+```
+- Once the job has gone through the queue you can load R on SAGA:
+```
+module load R/4.1.2-foss-2021b
+```
+
+- Whether or not you run the script on your computer or SAGA, the following steps will be the same.
+
+
 
 ## Extracting data
 

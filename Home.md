@@ -960,7 +960,7 @@ gives the experimental design:
     would need a more complex model.  
      
 
-**IV. Tip**  
+**IV. TIPS**  
 - To avoid having to run all the above commands every time you enter R,
 you can save the dataset instead. There are two methods that can be
 used.
@@ -1359,6 +1359,80 @@ names of “fc\$counts”.
  
 
 ### 6.3.6 Volcanoplot
+
+-   It is possible to display the log2 fold change in gene expression
+    against its adjusted p-value. Note that the y-axis (-log10(padj)) is
+    inverse, meaning the higher the value, the more differentially
+    expressed the gene is.
+-   The plot should display a nice correlation between log2 fold change
+    and adjusted p-value.
+
+<!-- -->
+
+    df <- resOrdered %>% as.data.frame()
+
+    ggplot(df, (aes(x = log2FoldChange, y = -log10(padj)))) +
+      geom_point(alpha=0.4, size=0.5) +
+      geom_vline(xintercept=c(-1,1),lty=4,col="black",lwd=0.2) +
+      geom_hline(yintercept = 1.301,lty=4,col="black",lwd=0.2) +
+      labs(x="log2(fold change)",
+           y="-log10 (adj.p-value)",
+           title="Volcanoplot")  +
+      theme_bw()+
+      theme(plot.title = element_text(hjust = 0.5), 
+            legend.position="right", 
+            legend.title = element_blank())
+
+  
+ 
+
+### 6.3.7 Build table
+
+-   Reading the data you can include an additional argumen that
+    specifies what comparison to extract from the object to build a
+    results table.
+
+<!-- -->
+
+    colData(dds)
+    resMFType <- results(dds, contrast=c("Timepoints","02","ar"))
+
+  
+ 
+
+### 6.3.8 meanSdPlot
+
+-   You can evaluate the data by plotting the row standard deviations
+    versus the row means.
+-   You have to start by transforming the DESeq2 matrix to a format that
+    is possible to plot.
+
+<!-- -->
+
+    ntd <- normTransform(dds) #Transforming data
+    meanSdPlot(assay(ntd)) #plotting sd against means
+
+  
+ 
+
+### 6.3.9 Heatmap
+
+-   We can use `pheatmap` to visualize gene expression, where the
+    function will cluster and aggregate rows.
+-   The function also allows to aggregate the rows using **k-means**
+    clustering. Click [here](http://edu.sablab.net/rp2019/scripts4.html)
+    for more information about k-mean clustering
+-   This is advisable if number of rows is so big that R cannot handle
+    their hierarchical clustering anymore, roughly *more than* 1000.
+-   
+
+<!-- -->
+
+    Show normal heatmap for 20 most expressed genes,
+    Show for gene_of_interest
+    Show using kmean clustering
+
+***OBS REMEMBER TO UPDATE DESeq2_updated.R FILE ON GITHUB!!!!!***
 
 # 7 R - Extract genome sequences from annotations
 

@@ -1116,6 +1116,14 @@ meanSdPlot(assay(ntd)) #plotting sd against means
 - This is advisable if number of rows is so big that R cannot handle their hierarchical clustering anymore, roughly *more than* 1000.
 - 
 
+```
+Show normal heatmap for 20 most expressed genes,
+Show for gene_of_interest
+Show using kmean clustering
+```
+
+
+***OBS REMEMBER TO UPDATE DESeq2_updated.R FILE ON GITHUB!!!!!***
 
 
 # R - Extract genome sequences from annotations

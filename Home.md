@@ -710,7 +710,7 @@ another project or person. You can see group affiliation by typing
 
 IN PROGRESS…    
 
-## 4.5 Other notes
+# 5 Other notes
 
 -   Final step prior to analysis in R is to unzip the kallisto files
 
@@ -733,9 +733,22 @@ IN PROGRESS…  
     want to compare data from two different infection experiment.
     <https://github.com/zhangyuqing/ComBat-seq>
 
+-   WGCNA: weighted gene co-expression network analyses. Can be used to
+    correlate genes.
+
+-   Google WGCNA with DeSeq2, to use the normalized data from Deseq2.
+
+-   WGCNA can also normalize data, but should be avoided as it is better
+    to use the already normalized data from DESeq2
+
+-   Possibly generate a table that can be used in network analysis in
+    `cytoscape`
+
+-   Look into `exportNetworkToCytoscape` in WGCNA
+
    
 
-# 5 R - Normalize and visualize data
+# 6 R - Normalize and visualize data
 
 -   Please click
     [here](http://bioconductor.org/help/course-materials/2016/CSAMA/lab-3-rnaseq/rnaseq_gene_CSAMA2016.html)
@@ -775,7 +788,7 @@ IN PROGRESS…  
   
  
 
-## 5.1 DESeq - normalize data
+## 6.1 DESeq - normalize data
 
 -   In order to make all data comparable we must start by normalizing
     it. We will be using a package called `DESeq2` to do this.
@@ -798,16 +811,12 @@ IN PROGRESS…  
     directory to current directory by the period symbol `.`.  
      
 
-### 5.1.1 Kallisto - Import dataset to R
+### 6.1.1 Kallisto - Import dataset to R
 
-**IMPORTING**
-
--   We must start by reading all the abundance files (from Kallisto
-    output) into R.
--   In order to do this we have to make a list of all the sample names
-    and the directories for each abundance file:
-
-<!-- -->
+**I. IMPORTING**  
+- We must start by reading all the abundance files (from Kallisto
+output) into R. - In order to do this we have to make a list of all the
+sample names and the directories for each abundance file:
 
     files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
 
@@ -896,15 +905,12 @@ IN PROGRESS…  
   
  
 
-**VISUALIZE PSEUDOCOUNTS**
-
-1.  You can visualize the pseudocounts **before** the data is normalized
-    by using the base heatmap in R.
-2.  You can also look at clustering based on similarities of expression
-    levels. This can be done by excluding `Colv` and `Rowv`.
-3.  Additionally you can look at abundances instead of pseudocounts
-
-<!-- -->
+**II. VISUALIZE PSEUDOCOUNTS**  
+1. You can visualize the pseudocounts **before** the data is normalized
+by using the base heatmap in R. 2. You can also look at clustering based
+on similarities of expression levels. This can be done by excluding
+`Colv` and `Rowv`. 3. Additionally you can look at abundances instead of
+pseudocounts
 
     heatmap(txi.kallisto$counts, Colv=NA, Rowv = NA) # 1
 
@@ -915,12 +921,9 @@ IN PROGRESS…  
   
  
 
-**NORMALIZING DATA**
-
--   Before we normalize the data in DESeq2, we load in a metadataset
-    that gives the experimental design:
-
-<!-- -->
+**III. NORMALIZING DATA**  
+- Before we normalize the data in DESeq2, we load in a metadataset that
+gives the experimental design:
 
     metadata<-readxl::read_xlsx("Metadata.xlsx") # Read in metadata
     metadata<-readxl::read_xlsx("Metadata_2.xlsx") # Read in metadata
@@ -957,9 +960,10 @@ IN PROGRESS…  
     would need a more complex model.  
      
 
-**Tip** - To avoid having to run all the above commands every time you
-enter R, you can save the dataset instead. There are two methods that
-can be used.
+**IV. Tip**  
+- To avoid having to run all the above commands every time you enter R,
+you can save the dataset instead. There are two methods that can be
+used.
 
     saveRDS(dds, "dds.rds") # so you can load this datamatrix 
 
@@ -970,9 +974,9 @@ can be used.
   
  
 
-### 5.1.2 STAR - Import dataset to R
+### 6.1.2 STAR - Import dataset to R
 
-**INTERACTIVE R ON SAGA**  
+**I. INTERACTIVE R ON SAGA**  
 - Loading the data in STAR is slightly different compared to Kallisto,
 but the final step of normalization is the same.
 
@@ -994,7 +998,7 @@ but the final step of normalization is the same.
   
  
 
-**IMPORTING**  
+**II. IMPORTING**  
 - Whether you run the R-script on your computer or on SAGA, the
 following steps will be the same.
 
@@ -1025,7 +1029,7 @@ Next step is to make a list of the file directory of each
                         isGTFAnnotationFile = TRUE,
                         isPairedEnd = TRUE)
 
-**RENAMING**  
+**III. RENAMING**  
 - To make the data easier to interpret we can rename the rownames and
 column names to more logical names. - Instead of every column names
 being the full file path, we can rename it to just the file name. - The
@@ -1051,7 +1055,7 @@ names of “fc\$counts”.
       
      
 
-**VISUALIZING**  
+**IV. VISUALIZING**  
 - The pseudocounts can be visualized, same as for kallisto.
 
     heatmap(txi.kallisto$counts, Colv=NA, Rowv = NA)
@@ -1061,7 +1065,7 @@ names of “fc\$counts”.
   
  
 
-**NORMALIZING**  
+**V. NORMALIZING**  
 - The next step is to load the metadata:
 
     metadata <- readxl::read_xlsx("Metadata_2.xlsx")
@@ -1080,12 +1084,12 @@ names of “fc\$counts”.
     now be the same for both STAR and kallisto results.  
      
 
-## 5.2 Extracting data
+## 6.2 Extracting data
 
--   The data is now normalized and we have a closer look at specific
+-   The data is now normalized and we can have a closer look at specific
     time points, p-values, genes etc.
 
-### 5.2.1 Comparing time points
+### 6.2.1 Comparing time points
 
 -   We can start by comparing different time points and we therefor
     import the comparisons based on the design from the metadata
@@ -1142,13 +1146,13 @@ names of “fc\$counts”.
   
  
 
-## 5.3 Visualize data
+## 6.3 Visualize data
 
 -   The next step is to visualize the data and visually evaluate how the
     normalized data looks.  
      
 
-### 5.3.1 Mean of normalized counts
+### 6.3.1 Mean of normalized counts
 
 -   We can use a simple helper function that makes a so-called
     “MA-plot”, i.e. a scatter plot of log2 fold changes (on the y-axis)
@@ -1168,7 +1172,7 @@ names of “fc\$counts”.
     appear evenly spread.  
      
 
-### 5.3.2 Normalized expressed genes
+### 6.3.2 Normalized expressed genes
 
 -   Next we can look at specific genes and how the expression changes
     over time or compare treatments or replicates.
@@ -1207,7 +1211,7 @@ names of “fc\$counts”.
   
  
 
-### 5.3.3 Change plot esthetics
+### 6.3.3 Change plot esthetics
 
 -   To make your plot look better visually you can use a package called
     `ggplot2`.
@@ -1246,7 +1250,7 @@ names of “fc\$counts”.
   
  
 
-### 5.3.4 Display multiple plots
+### 6.3.4 Display multiple plots
 
 -   You can use a for-loop to display multiple plots. Below we exemplify
     this by displaying a matrix of 9 plots side by side of 9 different
@@ -1291,6 +1295,10 @@ names of “fc\$counts”.
         ggtitle(paste("Gene",  genes_of_interest[i]))
     }
 
+    ### This line will arrange the plot 3 x 3
+    ### Change the ncol and nrow if you have more/less plots
+    ggarrange(plotlist=list_of_plots, ncol = 3, nrow = 3)
+
 -   You can save this plot by using ggsave
 
 <!-- -->
@@ -1300,7 +1308,7 @@ names of “fc\$counts”.
   
  
 
-### 5.3.5 Adding SE to plot
+### 6.3.5 Adding SE to plot
 
 -   We can calculate the mean of the replicates and display standard
     error as error bars in the plot. For this we need to load `Rmisc`.
@@ -1325,7 +1333,34 @@ names of “fc\$counts”.
       ggtitle(paste("Gene xxx")) +
       theme_classic() #Optional to make the plot look nicer
 
-# 6 R - Extract genome sequences from annotations
+-   We can SE to the matrix of plots using the for-loop as previously
+    shown
+
+<!-- -->
+
+    list_of_plots <-list()
+
+    for(i in 1:length(genes_of_interest))
+    {
+      list_of_plots[[i]]  <- plotCounts(dds, genes_of_interest[i], 
+                                        intgroup=c("Timepoints","Treatment","Replicates"),
+                                        returnData=TRUE) %>% summarySE(measurevar="count", groupvars=c("Timepoints","Treatment")) %>% 
+        ggplot(aes(x=Timepoints, y=count, color = factor(Treatment))) + 
+        geom_point() +
+        geom_errorbar(aes(ymin=count-se, ymax=count+se, color = Treatment), width=.5) +
+        easy_add_legend_title("Treatment") +
+        ggtitle(paste("Gene",  genes_of_interest[i])) +
+        theme_classic()
+    }
+
+    ggarrange(plotlist=list_of_plots, ncol = 3, nrow = 3)
+
+  
+ 
+
+### 6.3.6 Volcanoplot
+
+# 7 R - Extract genome sequences from annotations
 
 -   Introduction to stringr:
     <https://cran.r-project.org/web/packages/stringr/vignettes/stringr.html>
@@ -1447,9 +1482,9 @@ names of “fc\$counts”.
   
   
 
-# 7 GIT
+# 8 GIT
 
-## 7.1 Clone git repository
+## 8.1 Clone git repository
 
 -   Go to github and find the repository you want to dowload/clone.
     Click on the green `Code` button and copy HHTPS link and paste it as
@@ -1459,7 +1494,7 @@ names of “fc\$counts”.
 
     git clone https://github.com/krabberod/VirVar_transcriptomes.git
 
-## 7.2 Clone git wiki page
+## 8.2 Clone git wiki page
 
 Start by making the
 [wikipage](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages)
@@ -1477,7 +1512,7 @@ do the following:
     git commit -m "new files"
     git push
 
-## 7.3 Removing previous commits
+## 8.3 Removing previous commits
 
 -   <https://www.youtube.com/watch?v=lVpLoUecZYY>
 

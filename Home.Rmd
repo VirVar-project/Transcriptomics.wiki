@@ -575,7 +575,7 @@ IN PROGRESS...
 &emsp;
 \
 
-## Other notes
+# Other notes
 
 - Final step prior to analysis in R is to unzip the kallisto files
 
@@ -594,6 +594,12 @@ See differences of host reads between infected vs control
 - Combat-seq
 R package to normalize data when for instance you have data that are not from the same experiment or the data between replicates is "bulky". For instance we should use this package if we want to compare data from two different infection experiment.
 https://github.com/zhangyuqing/ComBat-seq
+
+- WGCNA: weighted gene co-expression network analyses. Can be used to correlate genes.
+- Google WGCNA with DeSeq2, to use the normalized data from Deseq2.
+- WGCNA can also normalize data, but should be avoided as it is better to use the already normalized data from DESeq2
+- Possibly generate a table that can be used in network analysis in `cytoscape`
+- Look into `exportNetworkToCytoscape` in WGCNA
 
 &emsp;
 \
@@ -646,8 +652,7 @@ scp -r USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/transcriptomics/1_PkVRF
 
 ### Kallisto - Import dataset to R
 
-**IMPORTING**
-
+**I. IMPORTING**\
 - We must start by reading all the abundance files (from Kallisto output) into R.
 - In order to do this we have to make a list of all the sample names and the directories for each abundance file:
 
@@ -720,8 +725,7 @@ gene_13          780.0528        830.5036
 \
 &emsp;
 
-**VISUALIZE PSEUDOCOUNTS**
-
+**II. VISUALIZE PSEUDOCOUNTS**\
 1. You can visualize the pseudocounts **before** the data is normalized by using the base heatmap in R.
 2. You can also look at clustering based on similarities of expression levels. This can be done by excluding `Colv` and `Rowv`.
 3. Additionally you can look at abundances instead of pseudocounts
@@ -735,8 +739,7 @@ heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA) # 3
 \
 &emsp;
 
-**NORMALIZING DATA**
-
+**III. NORMALIZING DATA**\
 - Before we normalize the data in DESeq2, we load in a metadataset that gives the experimental design:
 ```
 metadata<-readxl::read_xlsx("Metadata.xlsx") # Read in metadata
@@ -766,7 +769,7 @@ dds <- DESeq(dds)
 \
 &emsp;
 
-**Tip**
+**IV. TIPS**\
 - To avoid having to run all the above commands every time you enter R, you can save the dataset instead. There are two methods that can be used.
 ```
 saveRDS(dds, "dds.rds") # so you can load this datamatrix 
@@ -779,7 +782,7 @@ load("all.Rdata") #If you have cleared environment you can just load it here!
 &emsp;
 
 ### STAR - Import dataset to R
-**INTERACTIVE R ON SAGA**\
+**I. INTERACTIVE R ON SAGA**\
 - Loading the data in STAR is slightly different compared to Kallisto, but the final step of normalization is the same.
 
 - If you are performing STAR normalization for the host genome, the files will probably be too big to run the analyses on your own computer. Fear not, we can start an interactive computing node on SAGA that will allow us to run R-script on saga:
@@ -793,7 +796,7 @@ module load R/4.1.2-foss-2021b
 \
 &emsp;
 
-**IMPORTING**\
+**II. IMPORTING**\
 - Whether you run the R-script on your computer or on SAGA, the following steps will be the same.
 
 - You start by loading `library("Rsubread")`
@@ -819,7 +822,7 @@ fc <- featureCounts(files,
                     isPairedEnd = TRUE)
 ```
 
-**RENAMING**\
+**III. RENAMING**\
 - To make the data easier to interpret we can rename the rownames and column names to more logical names.
 - Instead of every column names being the full file path, we can rename it to just the file name.
 - The command below will remove the folder name "star_bam_result" and the file name "Aligned.out.bam" and contain only the unique file name "Sample_XX...". Then it will take this list and apply it to all column names of "fc$counts".
@@ -839,7 +842,7 @@ rownames(fc$counts) <- paste0("gene_",1:nrow(fc2$counts)) # 2
 \
 &emsp;
 
-**VISUALIZING**\
+**IV. VISUALIZING**\
 - The pseudocounts can be visualized, same as for kallisto.
 ```
 heatmap(txi.kallisto$counts, Colv=NA, Rowv = NA)
@@ -849,7 +852,7 @@ heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA)
 \
 &emsp;
 
-**NORMALIZING**\
+**V. NORMALIZING**\
 - The next step is to load the metadata:
 ```
 metadata <- readxl::read_xlsx("Metadata_2.xlsx")
@@ -869,7 +872,7 @@ dds <- DESeq(dds)
 &emsp;
 
 ## Extracting data
-- The data is now normalized and we have a closer look at specific time points, p-values, genes etc.
+- The data is now normalized and we can have a closer look at specific time points, p-values, genes etc.
 
 ### Comparing time points
 - We can start by comparing different time points and we therefor import the comparisons based on the design from the metadata
@@ -1014,6 +1017,10 @@ for(i in 1:length(genes_of_interest))
     easy_add_legend_title("Treatment") +
     ggtitle(paste("Gene",  genes_of_interest[i]))
 }
+
+### This line will arrange the plot 3 x 3
+### Change the ncol and nrow if you have more/less plots
+ggarrange(plotlist=list_of_plots, ncol = 3, nrow = 3)
 ```
 - You can save this plot by using ggsave
 ```
@@ -1038,6 +1045,78 @@ ggplot(p1.1 , aes(x=Timepoints, y=count, color = factor(Treatment))) + # Can cha
   ggtitle(paste("Gene xxx")) +
   theme_classic() #Optional to make the plot look nicer
 ```
+
+- We can SE to the matrix of plots using the for-loop as previously shown
+```
+list_of_plots <-list()
+
+for(i in 1:length(genes_of_interest))
+{
+  list_of_plots[[i]]  <- plotCounts(dds, genes_of_interest[i], 
+                                    intgroup=c("Timepoints","Treatment","Replicates"),
+                                    returnData=TRUE) %>% summarySE(measurevar="count", groupvars=c("Timepoints","Treatment")) %>% 
+    ggplot(aes(x=Timepoints, y=count, color = factor(Treatment))) + 
+    geom_point() +
+    geom_errorbar(aes(ymin=count-se, ymax=count+se, color = Treatment), width=.5) +
+    easy_add_legend_title("Treatment") +
+    ggtitle(paste("Gene",  genes_of_interest[i])) +
+    theme_classic()
+}
+
+ggarrange(plotlist=list_of_plots, ncol = 3, nrow = 3)
+```
+\
+&emsp;
+
+### Volcanoplot
+- It is possible to display the log2 fold change in gene expression against its adjusted p-value. Note that the y-axis (-log10(padj)) is inverse, meaning the higher the value, the more differentially expressed the gene is.
+- The plot should display a nice correlation between log2 fold change and adjusted p-value. 
+
+```
+df <- resOrdered %>% as.data.frame()
+
+ggplot(df, (aes(x = log2FoldChange, y = -log10(padj)))) +
+  geom_point(alpha=0.4, size=0.5) +
+  geom_vline(xintercept=c(-1,1),lty=4,col="black",lwd=0.2) +
+  geom_hline(yintercept = 1.301,lty=4,col="black",lwd=0.2) +
+  labs(x="log2(fold change)",
+       y="-log10 (adj.p-value)",
+       title="Volcanoplot")  +
+  theme_bw()+
+  theme(plot.title = element_text(hjust = 0.5), 
+        legend.position="right", 
+        legend.title = element_blank())
+```
+\
+&emsp;
+
+### Build table
+- Reading the data you can include an additional argumen that specifies what comparison to extract from the object to build a results table.
+
+```
+colData(dds)
+resMFType <- results(dds, contrast=c("Timepoints","02","ar"))
+```
+\
+&emsp;
+
+### meanSdPlot
+- You can evaluate the data by plotting the row standard deviations versus the row means.
+- You have to start by transforming the DESeq2 matrix to a format that is possible to plot.
+```
+ntd <- normTransform(dds) #Transforming data
+meanSdPlot(assay(ntd)) #plotting sd against means
+```
+\
+&emsp;
+
+### Heatmap
+- We can use `pheatmap` to visualize gene expression, where the function will cluster and aggregate rows.
+- The function also allows to aggregate the rows using **k-means** clustering. Click [here](http://edu.sablab.net/rp2019/scripts4.html) for more information about k-mean clustering
+- This is advisable if number of rows is so big that R cannot handle their hierarchical clustering anymore, roughly *more than* 1000.
+- 
+
+
 
 # R - Extract genome sequences from annotations
 

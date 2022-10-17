@@ -708,7 +708,125 @@ another project or person. You can see group affiliation by typing
     is a **splice-aware** software that you need in order to map reads
     to eukaryotic transcriptomes (due to introns and exons).
 
-IN PROGRESS…    
+### 4.4.1 STAR database
+
+-   The first step of running star is to make a star-database of the
+    genome. The script is slightly different depending on if the genome
+    is annotated or not. Below we show an example script for genome with
+    annotation file.
+
+<!-- -->
+
+    #!/bin/sh
+    #SBATCH --job-name=star
+    #SBATCH --account=nn9845k
+    #SBATCH --output=slurm-%j.base
+    ##SBATCH --nodes=1
+    #SBATCH --cpus-per-task=16
+    #SBATCH --time=48:00:00
+    #SBATCH --mem-per-cpu=6G
+    ##SBATCH --partition=bigmem
+
+
+    START=$(date +%s)
+    echo "###################################################"
+    echo "# Started: "
+    echo "#     $(date)" 
+    echo "###################################################"
+    echo ""
+    module purge
+    module load STAR/2.7.10a_alpha_220818-GCC-10.3.0
+
+    STAR --runMode genomeGenerate --sjdbGTFfile PkV-RF01_final.gtf --genomeDir PkV-RF01 --genomeFastaFiles PkV-RF01_final.fasta --genomeSAindexNbases 9 --runThreadN $SLURM_CPUS_PER_TASK
+
+    # Computing runtime
+    secs=$(($(date +%s)-$START))
+    echo ""
+    echo "######################"
+    echo "Script finished: "
+    echo "    $(date)"
+    echo "Running time:"
+    #echo "#     $(($(date +%si)-$START)) seconds"
+    printf '%dd:%dh:%02dm:%02ds\n' $(($secs/86400)) $(($secs%86400/3600)) $(($secs%3600/60)) $(($secs%60)) 
+    echo "######################"
+
+-   If you only have a genome without annotation, you can use the same
+    script as above, but change the STAR command line with:
+
+<!-- -->
+
+    STAR --runMode genomeGenerate --genomeDir --genomeFastaFiles Haptolina_ericina_var_UIO028.mainGenome.fasta --genomeSAindexNbases 9 --runThreadN $SLURM_CPUS_PER_TASK
+
+### 4.4.2 STAR slurm
+
+-   Start by making softlinks of your transcriptome data, same as you
+    did in section `4.1.4 Creating softlinks`. Here is an example
+
+<!-- -->
+
+    for f in Sample_*; do mkdir -p ./../5_star_results/$f; REF=$(readlink -f $f); echo $REF; BACK=$(pwd); cd ./../5_star_results/$f; ln -s $REF/*val* .; cd $BACK; done
+
+-   Copy your STAR script to your `5_star_results` directory or generate
+    a new with `vim star.slurm` and copy the script below. Remember to
+    change the `GENOME` directory of the star database
+
+<!-- -->
+
+    #!/bin/sh
+    #SBATCH --job-name=star
+    #SBATCH --account=nn9845k
+    #SBATCH --output=slurm-%j.base
+    ##SBATCH --nodes=1
+    #SBATCH --cpus-per-task=16
+    #SBATCH --time=48:00:00
+    #SBATCH --mem-per-cpu=6G
+    ##SBATCH --partition=bigmem
+
+
+    START=$(date +%s)
+    echo "###################################################"
+    echo "# Started: "
+    echo "#     $(date)" 
+    echo "###################################################"
+    echo ""
+    module purge
+    module load STAR/2.7.10a_alpha_220818-GCC-10.3.0 
+
+    GENOME=/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/star_database/PkV-RF01_stardb
+    echo "GENOME is $GENOME"
+
+    R1=$1
+    R2=$2
+    echo "R1 and R2 are: " $R1 $R2
+
+
+    STAR --genomeDir $GENOME --readFilesIn $R1 $R2 --outSAMtype BAM Unsorted --runThreadN $SLURM_CPUS_PER_TASK --readFilesCommand zcat --outReadsUnmapped Fastx
+
+
+
+    # Computing runtime
+    secs=$(($(date +%s)-$START))
+    echo ""
+    echo "######################"
+    echo "Script finished: "
+    echo "    $(date)"
+    echo "Running time:"
+    #echo "#     $(($(date +%si)-$START)) seconds"
+    printf '%dd:%dh:%02dm:%02ds\n' $(($secs/86400)) $(($secs%86400/3600)) $(($secs%3600/60)) $(($secs%60)) 
+    echo "######################"
+
+-   Now you must run this script for each sample with another for-loop
+
+<!-- -->
+
+    for f in Sample_*; do 
+    cp star.slurm $f; 
+    cd $f; 
+    sbatch star.slurm *R1* *R2*; 
+    cd ..; 
+    done
+
+   
 
 # 5 Other notes
 
@@ -726,6 +844,8 @@ IN PROGRESS…  
 -   sam file textfile (larger file)  
 
 -   bam file compressed samfile, only readable by machine  
+
+-   RDA to explain the variation over time, or night vs day etc.
 
 -   Combat-seq R package to normalize data when for instance you have
     data that are not from the same experiment or the data between
@@ -1539,8 +1659,6 @@ names of “fc\$counts”.
              annotation_col=df)
 
     plotPCA(ntd_vir, intgroup="Timepoints",ntop = 1100)
-
-***OBS REMEMBER TO UPDATE DESeq2_updated.R FILE ON GITHUB!!!!!***
 
 # 7 R - Extract genome sequences from annotations
 

@@ -1424,13 +1424,49 @@ names of “fc\$counts”.
     for more information about k-mean clustering
 -   This is advisable if number of rows is so big that R cannot handle
     their hierarchical clustering anymore, roughly *more than* 1000.
--   
+-   We start by visualizing the top 20 most expressed genes by
+    1.  Extracting count data
+    2.  Order gene expression in decreasing order and picking top 20
+        most expressed genes.
+    3.  We can also use **all** genes, but cluster using k-means and
+        selecting all genes
+    4.  and finally make a metadata overview for `pheatmap`
 
 <!-- -->
 
-    Show normal heatmap for 20 most expressed genes,
-    Show for gene_of_interest
-    Show using kmean clustering
+    select <- order(rowMeans(counts(dds,normalized=TRUE)), # 1
+                    decreasing=TRUE)[1:20] # 2
+                    
+    select.all <- order(rowMeans(counts(dds,normalized=TRUE)), # 3
+                    decreasing=TRUE)
+                    
+    df <- as.data.frame(colData(dds)[,c("Replicates","Timepoints")]) # 4
+
+-   Now we can display the heatmap and adjust the following:
+    1.  Reads in the transformed data from previous section `ntd` and
+        extracts only the top 20 genes from the object `select`. Here we
+        can change `select` with `select.all`, but the we also must add
+        k-means (see point 5). We can also change `select` with
+        `gene_of_interest`, which we created earlier. This will sho the
+        most differentially expressed genes instead of the most
+        expressed genes.
+    2.  Clusters the rows (gene expression)
+    3.  Displays/hides gene/cluster names, change to `FALSE` if you want
+        to hide it
+    4.  Clusters the columns (time)
+    5.  If you use object `select.all` there are too many genes for R to
+        handle and we must cluster the genes using `kmeans_k`. The
+        number can be set to the desired number of clusters.
+    6.  Annotation names from the recently created metadata `df`
+
+<!-- -->
+
+    pheatmap(assay(ntd)[select,], # 1
+             cluster_rows=FALSE, # 2
+             show_rownames=TRUE, # 3
+             cluster_cols=FALSE, # 4
+             #kmeans_k = 20, # 5
+             annotation_col=df) # 6
 
 ***OBS REMEMBER TO UPDATE DESeq2_updated.R FILE ON GITHUB!!!!!***
 

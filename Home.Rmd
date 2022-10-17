@@ -1131,10 +1131,10 @@ df <- as.data.frame(colData(dds)[,c("Replicates","Timepoints")]) # 4
 ```
 
 - Now we can display the heatmap and adjust the following:
-  1. Reads in the transformed data from previous section `ntd` and extracts only the top 20 genes from the object `select`. Here we can change `select` with `select.all`, but the we also must add k-means (see point 5). We can also change `select` with `gene_of_interest`, which we created earlier. This will sho the most differentially expressed genes instead of the most expressed genes.
-  2. Clusters the rows (gene expression)
+  1. Reads in the transformed data from previous section `ntd` and extracts only the top 20 genes from the object `select`. Here we can change `select` with `select.all`, but the we also must add k-means (see point 5). We can also change `select` with `gene_of_interest`, which we created earlier. This will show the most differentially expressed genes instead of the most expressed genes.
+  2. Clusters the rows, which will group expressed genes and you can possibly include 100s of genes in this type of cluster.
   3. Displays/hides gene/cluster names, change to `FALSE` if you want to hide it
-  4. Clusters the columns (time)
+  4. Clusters the columns, which will group the time points. If the time scale order is the same as before grouping, then you can have good confidence in your data ;) 
   5. If you use object `select.all` there are too many genes for R to handle and we must cluster the genes using `kmeans_k`. The number can be set to the desired number of clusters.
   6. Annotation names from the recently created metadata `df`
 
@@ -1147,7 +1147,55 @@ pheatmap(assay(ntd)[select,], # 1
          annotation_col=df) # 6
 ```
 
+### Principal Component Analysis (PCA)
+- We can run a Principal Component Analysis (PCA) to visualize the in a simpler format. You must define the dataset `ntd`, the intgroup that is the group and can be `Timepoints`, `Replicate`, `Treatment` etc, and you must define ntop that is the number of top genes to use for principal components, selected by highest row variance.
+- You should hopefully see a clustering of early, mid and late expressed genes. If so you can make an elipse around the different time phases.
 
+```
+plotPCA(ntd, intgroup="Timepoints",ntop = 500) 
+plotPCA(ntd, intgroup="Replicate",ntop = 1100) #Replicate and all genes
+```
+
+### Excluding the control
+- We can remove the control from our sample and subset only to the infected cultures. This is done by looking for "v" in our metadata:
+```
+dds_vir <- dds[, dds$Treatment %in% "v"]
+```
+- It is also possible to extract specific timepoints using the above command:
+```
+dds_01_and_14 <- dds[, dds$Timepoints %in% c("01", "14")]
+```
+- We can also exclude the resistant cultures `ar` from our dataset and `dds_vir` will now only contain infected cultures in the active infection cycle:
+```
+`%notin%` <- Negate(`%in%`)
+dds_vir<-dds_vir[, dds_vir$Timepoints %notin% "ar"]
+```
+
+- Now we can run all of the above analyses and plots, but without the data from controls and resistant cultures.
+```
+resultsNames(dds_vir)
+res_vir <- results(dds_vir, name = "Timepoints_13_vs_01")
+resLFC_vir <- lfcShrink(dds_vir, coef="Timepoints_13_vs_01", type="apeglm")
+resLFC_vir
+
+plotCounts(dds_vir, gene=which.min(res_vir$padj), intgroup="Timepoints")
+d <- plotCounts(dds_vir, gene=which.min(res_vir$padj), intgroup="Timepoints", 
+                returnData=TRUE)
+
+ggplot(d, aes(x=Timepoints, y=count)) + 
+  geom_point(position=position_jitter(w=0.1,h=0.0)) + 
+  scale_y_log10(breaks=c(25,100,400))
+
+ntd_vir <- normTransform(dds_vir)
+meanSdPlot(assay(ntd_vir))
+pheatmap(assay(ntd_vir)[select,], 
+         cluster_rows=FALSE, 
+         show_rownames=TRUE, 
+         cluster_cols=FALSE,
+         annotation_col=df)
+
+plotPCA(ntd_vir, intgroup="Timepoints",ntop = 1100)
+```
 
 ***OBS REMEMBER TO UPDATE DESeq2_updated.R FILE ON GITHUB!!!!!***
 

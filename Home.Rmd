@@ -77,6 +77,12 @@ sed -n '7,10p' test.csv >> test.txt
 ```
 \
 
+If you are interested in only creating a list with all file names or folder names from a directory you can use the `ls` command and write the output to a text file:
+```
+ls >> Out_file.txt
+```
+\
+
 ## File order and length of files\
 While being in a directory you can save everything in that directory as an object. Below we have called that object `files`, where the `(*)` symbolise to save everything in `pwd`. To call this object you must use `$` prior to the name. Any element of an array may be referenced using following syntax: `${ArrayName[subscript]}`. You can also make up an array `ArrayName=("element 1" "element 2" "element 3")`. Lets imagine that `files` contain `files=("1_data" "2_analysis" "3_script")`. Now we can display anything in the object `files` by using the order of them (starting with 0 as the first element).
 ```

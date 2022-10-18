@@ -86,6 +86,14 @@ file.
 
   
 
+If you are interested in only creating a list with all file names or
+folder names from a directory you can use the `ls` command and write the
+output to a text file:
+
+    ls >> Out_file.txt
+
+  
+
 ## 1.8 File order and length of files
 
 While being in a directory you can save everything in that directory as

@@ -55,6 +55,19 @@ mv file.txt new_file.txt
 ```
 \
 
+## Copy or move files
+You can copy and/or move files by using `cp` or `mv`, respectively. To move a file you write `mv file1 /this/folder/directory`. You do the exact same for copying, where you start with the command and specify what file you want to copy and where you want to copy it to `cp file1 /this/folder/directory`. If you only want to copy certain files within many folders, but keep the folder structure you must add `--parents`. You can also use another copy function `rsync` to also exclude specific file names/extentions. Below are a few examples:
+```
+mv 4_kallisto /cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033
+
+cp 4_kallisto /cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033
+
+cp --parents 5_star_results/Sample_*/Aligned.out.bam /cluster/work/users/nis005
+
+rsync -av --exclude '*fq.gz' 5_star_results /cluster/work/users/nis005
+```
+\
+
 ## Write search hits to files\
 There are several ways you can search and retrieve specific information from a file, but the `grep` command is commonly used. If you want specific row numbers you can use `sed`. You can save the results to another textfile by using `search > filename`. However, this will overwrite anything existing in this file. You can append the search to this file by using two `>>` instead.\
 

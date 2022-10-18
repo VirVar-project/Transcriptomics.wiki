@@ -49,7 +49,28 @@ example of changing the filename of an existing file.
 
   
 
-## 1.6 Write search hits to files
+## 1.6 Copy or move files
+
+You can copy and/or move files by using `cp` or `mv`, respectively. To
+move a file you write `mv file1 /this/folder/directory`. You do the
+exact same for copying, where you start with the command and specify
+what file you want to copy and where you want to copy it to
+`cp file1 /this/folder/directory`. If you only want to copy certain
+files within many folders, but keep the folder structure you must add
+`--parents`. You can also use another copy function `rsync` to also
+exclude specific file names/extentions. Below are a few examples:
+
+    mv 4_kallisto /cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033
+
+    cp 4_kallisto /cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033
+
+    cp --parents 5_star_results/Sample_*/Aligned.out.bam /cluster/work/users/nis005
+
+    rsync -av --exclude '*fq.gz' 5_star_results /cluster/work/users/nis005
+
+  
+
+## 1.7 Write search hits to files
 
 There are several ways you can search and retrieve specific information
 from a file, but the `grep` command is commonly used. If you want
@@ -65,7 +86,7 @@ file.
 
   
 
-## 1.7 File order and length of files
+## 1.8 File order and length of files
 
 While being in a directory you can save everything in that directory as
 an object. Below we have called that object `files`, where the `(*)`
@@ -84,7 +105,7 @@ can display anything in the object `files` by using the order of them
 
   
 
-## 1.8 \# of elements
+## 1.9 \# of elements
 
 If you need to know how many elements that are present in your object
 you can use `${#ArrayName[@]}`
@@ -121,7 +142,7 @@ see that `$i` is just a number and will start with i=0, then 1 and then
 2 since we only have three elements.  
   
 
-## 1.9 For-loop and multiple file changes
+## 1.10 For-loop and multiple file changes
 
 Create a for-loop that makes changes to all files in a folder:  
 
@@ -138,7 +159,7 @@ extension you can just replace `cp` with `mv`.
   
   
 
-## 1.10 Common unix commands
+## 1.11 Common unix commands
 
 ![](UNIX.jpeg)  
   

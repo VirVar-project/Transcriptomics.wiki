@@ -794,6 +794,20 @@ another project or person. You can see group affiliation by typing
   
   
 
+### 4.3.8 Download results
+
+-   Once the files are cleaned up and of smaller size you can download
+    (`scp`) all this data to your computer to e.g. run `DESeq2` in R. To
+    do this you must go into the terminal and navigate on your own
+    computer (NOT ON SAGA) to where you want to download all these
+    files. You can also specify the filepath where you want to download,
+    but here we just download in “current” or present working directory
+    (pwd) by using the period symbol `.`.
+
+<!-- -->
+
+    scp -r nis005@saga.sigma2.no:/cluster/work/users/nis005/4_kallisto .
+
 ## 4.4 STAR - Map reads to transcriptome
 
 -   STAR is another mapper you can use as an alternative to kallisto.

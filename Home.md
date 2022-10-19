@@ -733,15 +733,15 @@ another project or person. You can see group affiliation by typing
 ### 4.3.6 Move results up one directory
 
 -   Kallisto will generate a new directory within each “Sample\_\*”
-    folder/directory called “kallisto_results”
+    directory called “kallisto_results”
     (e.g. `4_kallisto/Sample_01-c01va/kallisto_results`). To make it
     easier to import in R, it is nice to move all the results files
-    inside this folder up one level/directory path, so all results files
-    for each sample are directly inside the sample folder. We can create
-    another for-loop that will go into all “kallisto_results” folders,
-    take all its content and move it one level up so they are no longer
-    “in a folder within a folder”. Move to 4_kallisto folder/directory
-    and run the following script:
+    inside this folder up one level or directory path, so all results
+    files for each sample are directly inside the sample folder. We can
+    create another for-loop that will go into all “kallisto_results”
+    directories, take all its content and move it one level up so they
+    are no longer “in a folder within a folder”. Move to 4_kallisto
+    directory and run the following script:
 
 <!-- -->
 

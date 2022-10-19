@@ -70,7 +70,7 @@ exclude specific file names/extentions. Below are a few examples:
 
   
 
-## 1.7 Write search hits to files
+## 1.7 Search and retrieve info
 
 There are several ways you can search and retrieve specific information
 from a file, but the `grep` command is commonly used. If you want

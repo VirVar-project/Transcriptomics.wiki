@@ -68,7 +68,7 @@ rsync -av --exclude '*fq.gz' 5_star_results /cluster/work/users/nis005
 ```
 \
 
-## Write search hits to files\
+## Search and retrieve info\
 There are several ways you can search and retrieve specific information from a file, but the `grep` command is commonly used. If you want specific row numbers you can use `sed`. You can save the results to another textfile by using `search > filename`. However, this will overwrite anything existing in this file. You can append the search to this file by using two `>>` instead.\
 
 This find line 7 to 10 in the test.csv file and then append to test.txt file.

@@ -585,6 +585,37 @@ grep -w "gene_195" Sample_*/kallisto_results/abundance.tsv
 &emsp;
 \
 
+### Move results up one directory
+
+- Kallisto will generate a new directory within each "Sample_*" folder/directory called "kallisto_results" (e.g. `4_kallisto/Sample_01-c01va/kallisto_results`). To make it easier to import in R, it is nice to move all the results files inside this folder up one level/directory path, so all results files for each sample are directly inside the sample folder. We can create another for-loop that will go into all "kallisto_results" folders, take all its content and move it one level up so they are no longer "in a folder within a folder". Move to 4_kallisto folder/directory and run the following script:
+```
+for f in Sample_*; do
+BACK=$(pwd);
+cd $f;
+cd kallisto_results;
+mv * ..;
+echo "${PWD}";
+cd $BACK;
+done
+```
+
+### Removing unnecessary files
+
+- Before you download the kallisto results to your computer, you want to remove any unnecessary files so it takes shorter time to download and takes up much less space on your computer. Before you do this I would recommend copying the kallisto results to your work environment, this way nothing is accidentally removed.
+- One option is to copy the files using `rsync`, which can exclude certain files upon transfer. We don't want to copy the trimmed data as these files are quite large, so we can exclude these file extensions. The files look something like this `1-c01va_S4_L001_R1_001_val_1.fq.gz  1-c01va_S4_L001_R2_001_val_2.fq.gz`, then we can exclude all files (*) ending with `fq.gz`:
+```
+rsync -av --exclude '*fq.gz' 4_kallisto /cluster/work/users/nis005
+```
+- Now we can change directory (cd) to your work environment and remove files we don't need.
+- We can remove the script (kallisto.slurm), saga output statistics (slurm-4312668.base) and the empty folder (kallisto_results). We use the `rm` command to remove filed and add `-r` when we need to remove folders/directories. Since the script and saga statistics both contain the word "slurm", we can use this to remove both files by including`*slurm*`. The `*` will overlook anything following before or after this symbol, depending on if it is placed in the beginning or at the end respectively. We will also use this symbol to go through all our sample folders. Below we show how to remove the script and saga output, and the folder:
+```
+rm Sample_*/*slurm*
+
+rm -r Sample_*/kallisto_results
+```
+\
+\
+
 ## STAR - Map reads to transcriptome
 
 - STAR is another mapper you can use as an alternative to kallisto.
@@ -693,37 +724,6 @@ sbatch star.slurm *R1* *R2*;
 cd ..; 
 done
 ```
-&emsp;
-\
-
-# Other notes
-
-- Final step prior to analysis in R is to unzip the kallisto files
-
-- DESeq do normalization of samples
-
-
-- Substract the virus mapping reads from the complete reads to get all host reads\
-See differences of host reads between infected vs control
-
-
-- samtools go into manual, to change mapping cutoff, do not need to rerun analysis\
-- sam file textfile (larger file)\
-- bam file compressed samfile, only readable by machine\
-
-- RDA to explain the variation over time, or night vs day etc.
-
-
-- Combat-seq
-R package to normalize data when for instance you have data that are not from the same experiment or the data between replicates is "bulky". For instance we should use this package if we want to compare data from two different infection experiment.
-https://github.com/zhangyuqing/ComBat-seq
-
-- WGCNA: weighted gene co-expression network analyses. Can be used to correlate genes.
-- Google WGCNA with DeSeq2, to use the normalized data from Deseq2.
-- WGCNA can also normalize data, but should be avoided as it is better to use the already normalized data from DESeq2
-- Possibly generate a table that can be used in network analysis in `cytoscape`
-- Look into `exportNetworkToCytoscape` in WGCNA
-
 &emsp;
 \
 
@@ -1468,6 +1468,35 @@ git rebase -p --onto SHA^ SHA
 - Obviously replace "SHA" with the reference you want to get rid of. The "^" in that command is literal.
 
 - However, please be warned. If some of the commits between SHA and the tip of your branch are merge commits, it is possible that git rebase -p will be unable to properly recreate them. Please inspect the resulting merge topology gitk --date-order HEAD ORIG_HEAD and contents to ensure that git did want you wanted. If it did not, there is not really any automated recourse. You can reset back to the commit before the SHA you want to get rid of, and then cherry-pick the normal commits and manually re-merge the "bad" merges. Or you can just suffer with the inappropriate topology (perhaps creating fake merges git merge --ours otherbranch so that subsequent development work on those branches will be properly merged in with the correct merge-base).
+&emsp;
+\
 
+# Other notes
+
+- Final step prior to analysis in R is to unzip the kallisto files
+
+- DESeq do normalization of samples
+
+
+- Substract the virus mapping reads from the complete reads to get all host reads\
+See differences of host reads between infected vs control
+
+
+- samtools go into manual, to change mapping cutoff, do not need to rerun analysis\
+- sam file textfile (larger file)\
+- bam file compressed samfile, only readable by machine\
+
+- RDA to explain the variation over time, or night vs day etc.
+
+
+- Combat-seq
+R package to normalize data when for instance you have data that are not from the same experiment or the data between replicates is "bulky". For instance we should use this package if we want to compare data from two different infection experiment.
+https://github.com/zhangyuqing/ComBat-seq
+
+- WGCNA: weighted gene co-expression network analyses. Can be used to correlate genes.
+- Google WGCNA with DeSeq2, to use the normalized data from Deseq2.
+- WGCNA can also normalize data, but should be avoided as it is better to use the already normalized data from DESeq2
+- Possibly generate a table that can be used in network analysis in `cytoscape`
+- Look into `exportNetworkToCytoscape` in WGCNA
 
 

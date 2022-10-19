@@ -730,6 +730,70 @@ another project or person. You can see group affiliation by typing
     data. This can be done ine `R` using a package called DESeq2 (See
     sections below with R).    
 
+### 4.3.6 Move results up one directory
+
+-   Kallisto will generate a new directory within each “Sample\_\*”
+    folder/directory called “kallisto_results”
+    (e.g. `4_kallisto/Sample_01-c01va/kallisto_results`). To make it
+    easier to import in R, it is nice to move all the results files
+    inside this folder up one level/directory path, so all results files
+    for each sample are directly inside the sample folder. We can create
+    another for-loop that will go into all “kallisto_results” folders,
+    take all its content and move it one level up so they are no longer
+    “in a folder within a folder”. Move to 4_kallisto folder/directory
+    and run the following script:
+
+<!-- -->
+
+    for f in Sample_*; do
+    BACK=$(pwd);
+    cd $f;
+    cd kallisto_results;
+    mv * ..;
+    echo "${PWD}";
+    cd $BACK;
+    done
+
+### 4.3.7 Removing unnecessary files
+
+-   Before you download the kallisto results to your computer, you want
+    to remove any unnecessary files so it takes shorter time to download
+    and takes up much less space on your computer. Before you do this I
+    would recommend copying the kallisto results to your work
+    environment, this way nothing is accidentally removed.
+-   One option is to copy the files using `rsync`, which can exclude
+    certain files upon transfer. We don’t want to copy the trimmed data
+    as these files are quite large, so we can exclude these file
+    extensions. The files look something like this
+    `1-c01va_S4_L001_R1_001_val_1.fq.gz  1-c01va_S4_L001_R2_001_val_2.fq.gz`,
+    then we can exclude all files (\*) ending with `fq.gz`:
+
+<!-- -->
+
+    rsync -av --exclude '*fq.gz' 4_kallisto /cluster/work/users/nis005
+
+-   Now we can change directory (cd) to your work environment and remove
+    files we don’t need.
+-   We can remove the script (kallisto.slurm), saga output statistics
+    (slurm-4312668.base) and the empty folder (kallisto_results). We use
+    the `rm` command to remove filed and add `-r` when we need to remove
+    folders/directories. Since the script and saga statistics both
+    contain the word “slurm”, we can use this to remove both files by
+    including`*slurm*`. The `*` will overlook anything following before
+    or after this symbol, depending on if it is placed in the beginning
+    or at the end respectively. We will also use this symbol to go
+    through all our sample folders. Below we show how to remove the
+    script and saga output, and the folder:
+
+<!-- -->
+
+    rm Sample_*/*slurm*
+
+    rm -r Sample_*/kallisto_results
+
+  
+  
+
 ## 4.4 STAR - Map reads to transcriptome
 
 -   STAR is another mapper you can use as an alternative to kallisto.
@@ -857,47 +921,7 @@ another project or person. You can see group affiliation by typing
 
    
 
-# 5 Other notes
-
--   Final step prior to analysis in R is to unzip the kallisto files
-
--   DESeq do normalization of samples
-
--   Substract the virus mapping reads from the complete reads to get all
-    host reads  
-    See differences of host reads between infected vs control
-
--   samtools go into manual, to change mapping cutoff, do not need to
-    rerun analysis  
-
--   sam file textfile (larger file)  
-
--   bam file compressed samfile, only readable by machine  
-
--   RDA to explain the variation over time, or night vs day etc.
-
--   Combat-seq R package to normalize data when for instance you have
-    data that are not from the same experiment or the data between
-    replicates is “bulky”. For instance we should use this package if we
-    want to compare data from two different infection experiment.
-    <https://github.com/zhangyuqing/ComBat-seq>
-
--   WGCNA: weighted gene co-expression network analyses. Can be used to
-    correlate genes.
-
--   Google WGCNA with DeSeq2, to use the normalized data from Deseq2.
-
--   WGCNA can also normalize data, but should be avoided as it is better
-    to use the already normalized data from DESeq2
-
--   Possibly generate a table that can be used in network analysis in
-    `cytoscape`
-
--   Look into `exportNetworkToCytoscape` in WGCNA
-
-   
-
-# 6 R - Normalize and visualize data
+# 5 R - Normalize and visualize data
 
 -   Please click
     [here](http://bioconductor.org/help/course-materials/2016/CSAMA/lab-3-rnaseq/rnaseq_gene_CSAMA2016.html)
@@ -937,7 +961,7 @@ another project or person. You can see group affiliation by typing
   
  
 
-## 6.1 DESeq - normalize data
+## 5.1 DESeq - normalize data
 
 -   In order to make all data comparable we must start by normalizing
     it. We will be using a package called `DESeq2` to do this.
@@ -960,7 +984,7 @@ another project or person. You can see group affiliation by typing
     directory to current directory by the period symbol `.`.  
      
 
-### 6.1.1 Kallisto - Import dataset to R
+### 5.1.1 Kallisto - Import dataset to R
 
 **I. IMPORTING**  
 - We must start by reading all the abundance files (from Kallisto
@@ -1123,7 +1147,7 @@ used.
   
  
 
-### 6.1.2 STAR - Import dataset to R
+### 5.1.2 STAR - Import dataset to R
 
 **I. INTERACTIVE R ON SAGA**  
 - Loading the data in STAR is slightly different compared to Kallisto,
@@ -1233,12 +1257,12 @@ names of “fc\$counts”.
     now be the same for both STAR and kallisto results.  
      
 
-## 6.2 Extracting data
+## 5.2 Extracting data
 
 -   The data is now normalized and we can have a closer look at specific
     time points, p-values, genes etc.
 
-### 6.2.1 Comparing time points
+### 5.2.1 Comparing time points
 
 -   We can start by comparing different time points and we therefor
     import the comparisons based on the design from the metadata
@@ -1295,13 +1319,13 @@ names of “fc\$counts”.
   
  
 
-## 6.3 Visualize data
+## 5.3 Visualize data
 
 -   The next step is to visualize the data and visually evaluate how the
     normalized data looks.  
      
 
-### 6.3.1 Mean of normalized counts
+### 5.3.1 Mean of normalized counts
 
 -   We can use a simple helper function that makes a so-called
     “MA-plot”, i.e. a scatter plot of log2 fold changes (on the y-axis)
@@ -1321,7 +1345,7 @@ names of “fc\$counts”.
     appear evenly spread.  
      
 
-### 6.3.2 Normalized expressed genes
+### 5.3.2 Normalized expressed genes
 
 -   Next we can look at specific genes and how the expression changes
     over time or compare treatments or replicates.
@@ -1360,7 +1384,7 @@ names of “fc\$counts”.
   
  
 
-### 6.3.3 Change plot esthetics
+### 5.3.3 Change plot esthetics
 
 -   To make your plot look better visually you can use a package called
     `ggplot2`.
@@ -1399,7 +1423,7 @@ names of “fc\$counts”.
   
  
 
-### 6.3.4 Display multiple plots
+### 5.3.4 Display multiple plots
 
 -   You can use a for-loop to display multiple plots. Below we exemplify
     this by displaying a matrix of 9 plots side by side of 9 different
@@ -1457,7 +1481,7 @@ names of “fc\$counts”.
   
  
 
-### 6.3.5 Adding SE to plot
+### 5.3.5 Adding SE to plot
 
 -   We can calculate the mean of the replicates and display standard
     error as error bars in the plot. For this we need to load `Rmisc`.
@@ -1507,7 +1531,7 @@ names of “fc\$counts”.
   
  
 
-### 6.3.6 Volcanoplot
+### 5.3.6 Volcanoplot
 
 -   It is possible to display the log2 fold change in gene expression
     against its adjusted p-value. Note that the y-axis (-log10(padj)) is
@@ -1535,7 +1559,7 @@ names of “fc\$counts”.
   
  
 
-### 6.3.7 Build table
+### 5.3.7 Build table
 
 -   Reading the data you can include an additional argumen that
     specifies what comparison to extract from the object to build a
@@ -1549,7 +1573,7 @@ names of “fc\$counts”.
   
  
 
-### 6.3.8 meanSdPlot
+### 5.3.8 meanSdPlot
 
 -   You can evaluate the data by plotting the row standard deviations
     versus the row means.
@@ -1564,7 +1588,7 @@ names of “fc\$counts”.
   
  
 
-### 6.3.9 Heatmap
+### 5.3.9 Heatmap
 
 -   We can use `pheatmap` to visualize gene expression, where the
     function will cluster and aggregate rows.
@@ -1620,7 +1644,7 @@ names of “fc\$counts”.
              #kmeans_k = 20, # 5
              annotation_col=df) # 6
 
-### 6.3.10 Principal Component Analysis (PCA)
+### 5.3.10 Principal Component Analysis (PCA)
 
 -   We can run a Principal Component Analysis (PCA) to visualize the in
     a simpler format. You must define the dataset `ntd`, the intgroup
@@ -1636,7 +1660,7 @@ names of “fc\$counts”.
     plotPCA(ntd, intgroup="Timepoints",ntop = 500) 
     plotPCA(ntd, intgroup="Replicate",ntop = 1100) #Replicate and all genes
 
-### 6.3.11 Excluding the control
+### 5.3.11 Excluding the control
 
 -   We can remove the control from our sample and subset only to the
     infected cultures. This is done by looking for “v” in our metadata:
@@ -1689,7 +1713,7 @@ names of “fc\$counts”.
 
     plotPCA(ntd_vir, intgroup="Timepoints",ntop = 1100)
 
-# 7 R - Extract genome sequences from annotations
+# 6 R - Extract genome sequences from annotations
 
 -   Introduction to stringr:
     <https://cran.r-project.org/web/packages/stringr/vignettes/stringr.html>
@@ -1811,9 +1835,9 @@ names of “fc\$counts”.
   
   
 
-# 8 GIT
+# 7 GIT
 
-## 8.1 Clone git repository
+## 7.1 Clone git repository
 
 -   Go to github and find the repository you want to dowload/clone.
     Click on the green `Code` button and copy HHTPS link and paste it as
@@ -1823,7 +1847,7 @@ names of “fc\$counts”.
 
     git clone https://github.com/krabberod/VirVar_transcriptomes.git
 
-## 8.2 Clone git wiki page
+## 7.2 Clone git wiki page
 
 Start by making the
 [wikipage](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages)
@@ -1841,7 +1865,7 @@ do the following:
     git commit -m "new files"
     git push
 
-## 8.3 Removing previous commits
+## 7.3 Removing previous commits
 
 -   <https://www.youtube.com/watch?v=lVpLoUecZYY>
 
@@ -1897,4 +1921,42 @@ do the following:
     merges. Or you can just suffer with the inappropriate topology
     (perhaps creating fake merges git merge –ours otherbranch so that
     subsequent development work on those branches will be properly
-    merged in with the correct merge-base).
+    merged in with the correct merge-base).    
+
+# 8 Other notes
+
+-   Final step prior to analysis in R is to unzip the kallisto files
+
+-   DESeq do normalization of samples
+
+-   Substract the virus mapping reads from the complete reads to get all
+    host reads  
+    See differences of host reads between infected vs control
+
+-   samtools go into manual, to change mapping cutoff, do not need to
+    rerun analysis  
+
+-   sam file textfile (larger file)  
+
+-   bam file compressed samfile, only readable by machine  
+
+-   RDA to explain the variation over time, or night vs day etc.
+
+-   Combat-seq R package to normalize data when for instance you have
+    data that are not from the same experiment or the data between
+    replicates is “bulky”. For instance we should use this package if we
+    want to compare data from two different infection experiment.
+    <https://github.com/zhangyuqing/ComBat-seq>
+
+-   WGCNA: weighted gene co-expression network analyses. Can be used to
+    correlate genes.
+
+-   Google WGCNA with DeSeq2, to use the normalized data from Deseq2.
+
+-   WGCNA can also normalize data, but should be avoided as it is better
+    to use the already normalized data from DESeq2
+
+-   Possibly generate a table that can be used in network analysis in
+    `cytoscape`
+
+-   Look into `exportNetworkToCytoscape` in WGCNA

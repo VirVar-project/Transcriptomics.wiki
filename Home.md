@@ -198,7 +198,8 @@ extension you can just replace `cp` with `mv`.
 
     ssh -i PERSONAL_ID@newstor.cbu.uib.no.key PERSONAL_ID@newstor.cbu.uib.no
 
-  
+NOTE: You might be asked if you are sure you want to continue
+connecting. Write “yes” and you should then connect to NeLS  
   
 
 8.  **Transferring files to personal space in NeLS:**  

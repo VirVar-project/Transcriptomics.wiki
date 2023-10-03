@@ -17,11 +17,11 @@ Use `more` or `less` command followed by filename to view text-files
 
 `vim` to edit text file  
 
--   press `i` to insert, start writing
--   press`esc` followed by `:` to insert command
--   press `:wq` to write and quit
--   press `:q` or `:q` to quit or forcequit without saving  
-      
+- press `i` to insert, start writing
+- press`esc` followed by `:` to insert command
+- press `:wq` to write and quit
+- press `:q` or `:q` to quit or forcequit without saving  
+    
 
 ## 1.3 Display a nice table
 
@@ -181,46 +181,54 @@ extension you can just replace `cp` with `mv`.
 4.  Click on Download key
 5.  Place key in any folder on you computer and navigate there through
     terminal
-6.  login using ID from nels (Same place you downloaded key)
-7.  ssh -i <u150d@nelstor0.cbu.uib.no.key> <u150d@nelstor0.cbu.uib.no>
+6.  Make sure you have access to the file by running the command below.
+    Remember to change the filename to your key. These commands will
+    also be shown on NeLS where you downloaded the key.
 
--   **Transferring files to personal space in NeLS:**  
-    scp -i <u150d@nelstor0.cbu.uib.no.key> file-to-send-to-nels
-    <u150d@nelstor0.cbu.uib.no>:Personal/
+- chmod 600 <u150d@newstor.cbu.uib.no.key>
 
--   **Transfering files to another remote server example:**  
-    scp -r \* -i <u150d@nelstor0.cbu.uib.no.key>
-    210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
-    <USERNAME@saga.sigma2.no>:/cluster/projects/nn9845k/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/
+7.  In the same directory as key, log into NeLS by using similar code as
+    below:
+
+- ssh -i <u150d@nelstor0.cbu.uib.no.key> <u150d@nelstor0.cbu.uib.no>
+
+- **Transferring files to personal space in NeLS:**  
+  scp -i <u150d@nelstor0.cbu.uib.no.key> file-to-send-to-nels
+  <u150d@nelstor0.cbu.uib.no>:Personal/
+
+- **Transfering files to another remote server example:**  
+  scp -r \* -i <u150d@nelstor0.cbu.uib.no.key>
+  210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
+  <USERNAME@saga.sigma2.no>:/cluster/projects/nn9845k/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/
 
 # 3 SAGA
 
 ## 3.1 Common commands
 
--   **login:** ssh <USERNAME@saga.sigma2.no>  
+- **login:** ssh <USERNAME@saga.sigma2.no>  
 
--   **Project folder:** /cluster/projects/nn9845k  
-      
-      
+- **Project folder:** /cluster/projects/nn9845k  
+    
+    
 
--   **Go to home directory:** `cd $HOME OR cd OR ~`  
+- **Go to home directory:** `cd $HOME OR cd OR ~`  
 
--   **See allocated storage:** `dusage`  
+- **See allocated storage:** `dusage`  
 
--   **See CPU hours used/remaining:** `cost`  
+- **See CPU hours used/remaining:** `cost`  
 
--   **Work space:** `cd $USERWORK`  
-    Personal allocated temporary space, deleted after 42 days  
+- **Work space:** `cd $USERWORK`  
+  Personal allocated temporary space, deleted after 42 days  
 
--   **View computing nodes:** `freepe`  
-    View computing nodes, see if there are free allocated spaces and
-    view workload  
+- **View computing nodes:** `freepe`  
+  View computing nodes, see if there are free allocated spaces and view
+  workload  
 
--   **View current CPU hours:** `qsumm`  
+- **View current CPU hours:** `qsumm`  
 
--   **Watch the queue system:** `squeue -u MyUsername` OR
-    `squeue -j JobId`  
-      
+- **Watch the queue system:** `squeue -u MyUsername` OR
+  `squeue -j JobId`  
+    
 
 ## 3.2 Cancelling jobs
 
@@ -261,8 +269,7 @@ script as you want within that time limit and cpu hours.
 
 ## 3.6 Creating alias on saga
 
--   In your home directory (where you start when you login to saga)
-    type:
+- In your home directory (where you start when you login to saga) type:
 
 <!-- -->
 
@@ -270,8 +277,8 @@ script as you want within that time limit and cpu hours.
 
   
 
--   Under `User specific environment and startup programs` you can add
-    as many aliases as you want. Below you will find a few examples:
+- Under `User specific environment and startup programs` you can add as
+  many aliases as you want. Below you will find a few examples:
 
 <!-- -->
 
@@ -292,14 +299,14 @@ script as you want within that time limit and cpu hours.
 
     export PATH
 
--   In the above example we can now use these aliases as commands. So
-    when I type:  
+- In the above example we can now use these aliases as commands. So when
+  I type:  
 
-    -   virvar, go to project folder
-    -   home, go to home folder
-    -   work, go to personal working environment
-    -   sq, see jobs running  
-          
+  - virvar, go to project folder
+  - home, go to home folder
+  - work, go to personal working environment
+  - sq, see jobs running  
+      
 
 ## 3.7 Change group affiliation on files
 
@@ -316,36 +323,36 @@ another project or person. You can see group affiliation by typing
 
 # 4 VirVar transcriptomics
 
--   **Anders Krabberød description:**
-    <a href="https://github.com/krabberod/VirVar_transcriptomes\"
-    class="uri">https://github.com/krabberod/VirVar_transcriptomes\</a>
+- **Anders Krabberød description:**
+  <a href="https://github.com/krabberod/VirVar_transcriptomes\"
+  class="uri">https://github.com/krabberod/VirVar_transcriptomes\</a>
 
--   **Visualize the sequence quality:**  
+- **Visualize the sequence quality:**  
 
-    -   Look at the quaility of the data by opening the FASTQ PDF file  
-    -   Sequence report: phred score table  
-    -   Sequencing forming a bridge that is read forward and reverse,
-        but since it it deteriorates/get damaged quickly the reverse
-        (R2) is always worse than forward strand (R1).  
-          
-
--   **View the first line in the zip file:**  
-    `zcat NAME.fastq.gz | head`  
+  - Look at the quaility of the data by opening the FASTQ PDF file  
+  - Sequence report: phred score table  
+  - Sequencing forming a bridge that is read forward and reverse, but
+    since it it deteriorates/get damaged quickly the reverse (R2) is
+    always worse than forward strand (R1).  
       
-      
+
+- **View the first line in the zip file:**  
+  `zcat NAME.fastq.gz | head`  
+    
+    
 
 ## 4.1 Clean Raw data
 
--   Here you can choose from using `Cutadapt`, `Trimmomatic` and
-    `Trim_galore`. For our analysis below we used `Trim_galore`.
-    `Trim_galore` will remove adapters and primers (if present) and
-    remove low quality sequences. (Trimmomatic can be run as a part of
-    the Trinity!).  
+- Here you can choose from using `Cutadapt`, `Trimmomatic` and
+  `Trim_galore`. For our analysis below we used `Trim_galore`.
+  `Trim_galore` will remove adapters and primers (if present) and remove
+  low quality sequences. (Trimmomatic can be run as a part of the
+  Trinity!).  
 
 ### 4.1.1 The SAGA Script
 
--   Made a script for `Trim_galore` that we called `trim_galore.slurm`
-    and contained the following script:
+- Made a script for `Trim_galore` that we called `trim_galore.slurm` and
+  contained the following script:
 
 <!-- -->
 
@@ -383,12 +390,12 @@ another project or person. You can see group affiliation by typing
 
 ### 4.1.2 For-loop
 
--   Place the script together with all the samples (in our example it
-    will be in the folder `1_data`). This directory is located in:
-    `/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/1_data`  
+- Place the script together with all the samples (in our example it will
+  be in the folder `1_data`). This directory is located in:
+  `/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/1_data`  
 
--   While being `pwd` in this folder with the `Trim_galore.slurm` script
-    you can run the following command in the terminal:  
+- While being `pwd` in this folder with the `Trim_galore.slurm` script
+  you can run the following command in the terminal:  
 
 <!-- -->
 
@@ -399,42 +406,42 @@ another project or person. You can see group affiliation by typing
     cd ..; 
     done
 
--   This code will do the following prior to each semicolon `;`
+- This code will do the following prior to each semicolon `;`
 
-    1.  For every folder (f) that is called Sample\_…
-    2.  Copy script called trim_galore.slurm to this current folder (f),
-    3.  Change directory to this folder (f),
-    4.  Run the script in this folder (f) using the two fastq files R1
-        and R2,
-    5.  Go back to the main folder
-    6.  done  
-          
+  1.  For every folder (f) that is called Sample\_…
+  2.  Copy script called trim_galore.slurm to this current folder (f),
+  3.  Change directory to this folder (f),
+  4.  Run the script in this folder (f) using the two fastq files R1 and
+      R2,
+  5.  Go back to the main folder
+  6.  done  
+        
 
--   Remember that any for-loops must start and end with `do` and `done`,
-    respectively. Every command is seperated by `;` or line-shift (above
-    we did both).  
+- Remember that any for-loops must start and end with `do` and `done`,
+  respectively. Every command is seperated by `;` or line-shift (above
+  we did both).  
 
--   `R1` og `R2` in the script refer to `*R1_001.fastq*` and
-    `*R2_001.fastq*`  
+- `R1` og `R2` in the script refer to `*R1_001.fastq*` and
+  `*R2_001.fastq*`  
 
--   More info about trim_galore:
-    <https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/>
+- More info about trim_galore:
+  <https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/>
 
--   After loading `trim_galore` (module load) you can run:
-    `trim_galore -help`  
-    This might be helpful if you need to specify some parameters other
-    than the standards given.  
-      
-      
-      
+- After loading `trim_galore` (module load) you can run:
+  `trim_galore -help`  
+  This might be helpful if you need to specify some parameters other
+  than the standards given.  
+    
+    
+    
 
 ### 4.1.3 Copy files
 
--   Copy the trimmed sequences to a new folder and keep the folder
-    structure. This code will go into the folder directory `data`, go
-    into all folders/directories that starts with `Sample_` and look for
-    all files that contain `val` and copy the file and folder structure
-    to new directory called `trimmed_sequences`.
+- Copy the trimmed sequences to a new folder and keep the folder
+  structure. This code will go into the folder directory `data`, go into
+  all folders/directories that starts with `Sample_` and look for all
+  files that contain `val` and copy the file and folder structure to new
+  directory called `trimmed_sequences`.
 
 <!-- -->
 
@@ -444,9 +451,9 @@ another project or person. You can see group affiliation by typing
 
 ### 4.1.4 Creating softlinks (shortcuts)
 
--   This loop creates new directories and softlinks (shortcuts) to the
-    trimmed reads. You can use this instead of copying if you want to
-    save space and avoid having to copy the same files multiple times.  
+- This loop creates new directories and softlinks (shortcuts) to the
+  trimmed reads. You can use this instead of copying if you want to save
+  space and avoid having to copy the same files multiple times.  
 
 <!-- -->
 
@@ -481,16 +488,16 @@ another project or person. You can see group affiliation by typing
 
 ## 4.2 Bowtie - Map reads to viral genome
 
--   Several mapping programs can be used, but for now we will use
-    `bowtie` to map to the genome and `kallisto` (next section) to map
-    to the orfs (predicted genes). `Kallisto` allows quantification.  
-      
+- Several mapping programs can be used, but for now we will use `bowtie`
+  to map to the genome and `kallisto` (next section) to map to the orfs
+  (predicted genes). `Kallisto` allows quantification.  
+    
 
--   Bowtie cannot be used to map to host genome because it is not a
-    **splice aware** mapper, which is an issue when using eukaryote
-    genomes as reference. `STAR` is a good **splice aware** alternative.
+- Bowtie cannot be used to map to host genome because it is not a
+  **splice aware** mapper, which is an issue when using eukaryote
+  genomes as reference. `STAR` is a good **splice aware** alternative.
 
--   Download the reference genome of PkV RF01 with annotation from:
+- Download the reference genome of PkV RF01 with annotation from:
 
 <!-- -->
 
@@ -503,12 +510,12 @@ another project or person. You can see group affiliation by typing
 
 ### 4.2.1 Map to reference genome
 
--   After sequences have been trimmed by `trim_galore` we want to
-    link/map the sequences to the virus genome by using `bowtie`.
+- After sequences have been trimmed by `trim_galore` we want to link/map
+  the sequences to the virus genome by using `bowtie`.
 
--   Mapping requires that the reference is indexed. This command is
-    performed in the folder where the genome is located. A couple of new
-    files will be made starting with `PkV-RF01_final_genome*`.
+- Mapping requires that the reference is indexed. This command is
+  performed in the folder where the genome is located. A couple of new
+  files will be made starting with `PkV-RF01_final_genome*`.
 
 <!-- -->
 
@@ -521,18 +528,16 @@ another project or person. You can see group affiliation by typing
 
 ### 4.2.2 The SAGA script
 
--   Next step is to place the bowtie.slurm script in the folder
-    containing either a copy of trimmed galore sequences or softlinks to
-    the trimmed galore sequences (see previous section of how we did
-    this).
+- Next step is to place the bowtie.slurm script in the folder containing
+  either a copy of trimmed galore sequences or softlinks to the trimmed
+  galore sequences (see previous section of how we did this).
 
--   In the bowtie.slurm script you must set the location of the
-    reference genome and the name you set in the bowtie-build command.
-    Here we set the name as `PkV-RF01_final_genome`. The full location
-    is
-    `/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/Genome/PkV-RF01_final_genome`
+- In the bowtie.slurm script you must set the location of the reference
+  genome and the name you set in the bowtie-build command. Here we set
+  the name as `PkV-RF01_final_genome`. The full location is
+  `/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/Genome/PkV-RF01_final_genome`
 
--   This is how your bowtie.slurm script should look like:
+- This is how your bowtie.slurm script should look like:
 
 <!-- -->
 
@@ -562,7 +567,7 @@ another project or person. You can see group affiliation by typing
 
 ### 4.2.3 For-loop
 
--   Now you must run this script for each sample with another for-loop
+- Now you must run this script for each sample with another for-loop
 
 <!-- -->
 
@@ -575,31 +580,31 @@ another project or person. You can see group affiliation by typing
 
 ### 4.2.4 Results
 
--   For each sample the results will include:
+- For each sample the results will include:
 
-    -   **sorted.bam**: file with reads mapped/aligned to the reference
-        genome
-    -   **counts.txt**: a simple summary of the number of reads mapping
-        to the reference  
-          
-          
+  - **sorted.bam**: file with reads mapped/aligned to the reference
+    genome
+  - **counts.txt**: a simple summary of the number of reads mapping to
+    the reference  
+      
+      
 
 ## 4.3 Kallisto - Map reads to transcriptome
 
--   Mapping the reads to the CDSs using Kallisto.
+- Mapping the reads to the CDSs using Kallisto.
 
--   kallisto will map to your predicted genes and allows quantification.
-    (kallisto also runs/uses bowtie for mapping)
+- kallisto will map to your predicted genes and allows quantification.
+  (kallisto also runs/uses bowtie for mapping)
 
--   **Help section**  
+- **Help section**  
 
-    -   <a href="https://pachterlab.github.io/kallisto/manual\"
-        class="uri">https://pachterlab.github.io/kallisto/manual\</a>
-    -   <a href="https://pachterlab.github.io/kallisto/starting\"
-        class="uri">https://pachterlab.github.io/kallisto/starting\</a>
+  - <a href="https://pachterlab.github.io/kallisto/manual\"
+    class="uri">https://pachterlab.github.io/kallisto/manual\</a>
+  - <a href="https://pachterlab.github.io/kallisto/starting\"
+    class="uri">https://pachterlab.github.io/kallisto/starting\</a>
 
--   If you only have the sequence position on genome, but not the
-    sequences themselves, please see section below on `R`.
+- If you only have the sequence position on genome, but not the
+  sequences themselves, please see section below on `R`.
 
   
   
@@ -607,9 +612,9 @@ another project or person. You can see group affiliation by typing
 
 ### 4.3.1 Map to CDSs
 
--   First we must make the database required for Kallisto to run. Use
-    the CDS (Coding Domain Sequences) file of the genome (containing
-    predicted ORFs).
+- First we must make the database required for Kallisto to run. Use the
+  CDS (Coding Domain Sequences) file of the genome (containing predicted
+  ORFs).
 
 <!-- -->
 
@@ -622,10 +627,10 @@ another project or person. You can see group affiliation by typing
 
 ### 4.3.2 Softlinks
 
--   Next step is to place the kallisto.slurm script in the folder
-    containing either a copy of trimmed galore sequences or softlinks to
-    the trimmed galore sequences (see section
-    `4.1.4 Creating softlinks`). Example of softlink:
+- Next step is to place the kallisto.slurm script in the folder
+  containing either a copy of trimmed galore sequences or softlinks to
+  the trimmed galore sequences (see section `4.1.4 Creating softlinks`).
+  Example of softlink:
 
 <!-- -->
 
@@ -636,12 +641,12 @@ another project or person. You can see group affiliation by typing
 
 ### 4.3.3 The SAGA script
 
--   In the kallisto.slurm script you must set the location of the
-    reference genome and the name you set in the kallisto-build command.
-    Here we set the name as `PkV-RF01_final_cds`. The full location is
-    `/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/PkV-RF01_final_cds`  
+- In the kallisto.slurm script you must set the location of the
+  reference genome and the name you set in the kallisto-build command.
+  Here we set the name as `PkV-RF01_final_cds`. The full location is
+  `/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/PkV-RF01_final_cds`  
 
--   This is how your kallisto.slurm script should look like:
+- This is how your kallisto.slurm script should look like:
 
 <!-- -->
 
@@ -665,18 +670,18 @@ another project or person. You can see group affiliation by typing
 
     kallisto quant -i $REF -t "$SLURM_CPUS_PER_TASK" -o $OUT $R1 $R2
 
--   Instead of specifying the number of cores in the kallisto script you
-    can write a shortcut/reference instead. This way you will only need
-    to change `cpus-per-task` without having to also change this number
-    in the kallisto script. This is done by writing
-    `-t "$SLURM_CPUS_PER_TASK"`
+- Instead of specifying the number of cores in the kallisto script you
+  can write a shortcut/reference instead. This way you will only need to
+  change `cpus-per-task` without having to also change this number in
+  the kallisto script. This is done by writing
+  `-t "$SLURM_CPUS_PER_TASK"`
 
   
   
 
 ### 4.3.4 For-loop
 
--   Now you must run this script for each sample with another for-loop
+- Now you must run this script for each sample with another for-loop
 
 <!-- -->
 
@@ -692,32 +697,32 @@ another project or person. You can see group affiliation by typing
 
 ### 4.3.5 Results
 
--   For each sample these output files are provided:
+- For each sample these output files are provided:
 
-    -   abundance.h5: a binary file with abundance estimates (used in
-        the R analysis)
-    -   abundance.tsv: a plaintext table of the abundance estimate for
-        each gene
-    -   run_info.json: information about the run  
-         
+  - abundance.h5: a binary file with abundance estimates (used in the R
+    analysis)
+  - abundance.tsv: a plaintext table of the abundance estimate for each
+    gene
+  - run_info.json: information about the run  
+     
 
--   **The abundance file (TSV)** will display the two columns `length`
-    and `eff_length`. The `length` column displays the full length of a
-    specific CDS, while the `eff_length` displays the lenght that is
-    unique/specific to that CDS. Many CDSs have several repetitive
-    regions (eg. ATATATATATAT) which is not distinct/specific to that
-    CDS. This is the reason why the mapped region (`length`) is often
-    shorter than gene itself (`eff_length`).  
+- **The abundance file (TSV)** will display the two columns `length` and
+  `eff_length`. The `length` column displays the full length of a
+  specific CDS, while the `eff_length` displays the lenght that is
+  unique/specific to that CDS. Many CDSs have several repetitive regions
+  (eg. ATATATATATAT) which is not distinct/specific to that CDS. This is
+  the reason why the mapped region (`length`) is often shorter than gene
+  itself (`eff_length`).  
 
--   **The abundance file (H5)** is just a binary file that can only be
-    read by computers. The reason for this file is that is much more
-    efficient for a computer to read such a file compared to a normal
-    text-file that we can read.  
+- **The abundance file (H5)** is just a binary file that can only be
+  read by computers. The reason for this file is that is much more
+  efficient for a computer to read such a file compared to a normal
+  text-file that we can read.  
 
--   It is also possible to set bootstrap values for kallisto  
-      
+- It is also possible to set bootstrap values for kallisto  
+    
 
--   Now you can use the grep command to fish out specific genes. e.g.:
+- Now you can use the grep command to fish out specific genes. e.g.:
 
 <!-- -->
 
@@ -726,22 +731,22 @@ another project or person. You can see group affiliation by typing
   
   
 
--   To visualize the data from kallisto you will have to normalize the
-    data. This can be done ine `R` using a package called DESeq2 (See
-    sections below with R).    
+- To visualize the data from kallisto you will have to normalize the
+  data. This can be done ine `R` using a package called DESeq2 (See
+  sections below with R).    
 
 ### 4.3.6 Move results up one directory
 
--   Kallisto will generate a new directory within each “Sample\_\*”
-    directory called “kallisto_results”
-    (e.g. `4_kallisto/Sample_01-c01va/kallisto_results`). To make it
-    easier to import in R, it is nice to move all the results files
-    inside this folder up one level or directory path, so all results
-    files for each sample are directly inside the sample folder. We can
-    create another for-loop that will go into all “kallisto_results”
-    directories, take all its content and move it one level up so they
-    are no longer “in a folder within a folder”. Move to 4_kallisto
-    directory and run the following script:
+- Kallisto will generate a new directory within each “Sample\_\*”
+  directory called “kallisto_results”
+  (e.g. `4_kallisto/Sample_01-c01va/kallisto_results`). To make it
+  easier to import in R, it is nice to move all the results files inside
+  this folder up one level or directory path, so all results files for
+  each sample are directly inside the sample folder. We can create
+  another for-loop that will go into all “kallisto_results” directories,
+  take all its content and move it one level up so they are no longer
+  “in a folder within a folder”. Move to 4_kallisto directory and run
+  the following script:
 
 <!-- -->
 
@@ -756,34 +761,34 @@ another project or person. You can see group affiliation by typing
 
 ### 4.3.7 Removing unnecessary files
 
--   Before you download the kallisto results to your computer, you want
-    to remove any unnecessary files so it takes shorter time to download
-    and takes up much less space on your computer. Before you do this I
-    would recommend copying the kallisto results to your work
-    environment, this way nothing is accidentally removed.
--   One option is to copy the files using `rsync`, which can exclude
-    certain files upon transfer. We don’t want to copy the trimmed data
-    as these files are quite large, so we can exclude these file
-    extensions. The files look something like this
-    `1-c01va_S4_L001_R1_001_val_1.fq.gz  1-c01va_S4_L001_R2_001_val_2.fq.gz`,
-    then we can exclude all files (\*) ending with `fq.gz`:
+- Before you download the kallisto results to your computer, you want to
+  remove any unnecessary files so it takes shorter time to download and
+  takes up much less space on your computer. Before you do this I would
+  recommend copying the kallisto results to your work environment, this
+  way nothing is accidentally removed.
+- One option is to copy the files using `rsync`, which can exclude
+  certain files upon transfer. We don’t want to copy the trimmed data as
+  these files are quite large, so we can exclude these file extensions.
+  The files look something like this
+  `1-c01va_S4_L001_R1_001_val_1.fq.gz  1-c01va_S4_L001_R2_001_val_2.fq.gz`,
+  then we can exclude all files (\*) ending with `fq.gz`:
 
 <!-- -->
 
     rsync -av --exclude '*fq.gz' 4_kallisto /cluster/work/users/nis005
 
--   Now we can change directory (cd) to your work environment and remove
-    files we don’t need.
--   We can remove the script (kallisto.slurm), saga output statistics
-    (slurm-4312668.base) and the empty folder (kallisto_results). We use
-    the `rm` command to remove filed and add `-r` when we need to remove
-    folders/directories. Since the script and saga statistics both
-    contain the word “slurm”, we can use this to remove both files by
-    including`*slurm*`. The `*` will overlook anything following before
-    or after this symbol, depending on if it is placed in the beginning
-    or at the end respectively. We will also use this symbol to go
-    through all our sample folders. Below we show how to remove the
-    script and saga output, and the folder:
+- Now we can change directory (cd) to your work environment and remove
+  files we don’t need.
+- We can remove the script (kallisto.slurm), saga output statistics
+  (slurm-4312668.base) and the empty folder (kallisto_results). We use
+  the `rm` command to remove filed and add `-r` when we need to remove
+  folders/directories. Since the script and saga statistics both contain
+  the word “slurm”, we can use this to remove both files by
+  including`*slurm*`. The `*` will overlook anything following before or
+  after this symbol, depending on if it is placed in the beginning or at
+  the end respectively. We will also use this symbol to go through all
+  our sample folders. Below we show how to remove the script and saga
+  output, and the folder:
 
 <!-- -->
 
@@ -796,13 +801,13 @@ another project or person. You can see group affiliation by typing
 
 ### 4.3.8 Download results
 
--   Once the files are cleaned up and of smaller size you can download
-    (`scp`) all this data to your computer to e.g. run `DESeq2` in R. To
-    do this you must go into the terminal and navigate on your own
-    computer (NOT ON SAGA) to where you want to download all these
-    files. You can also specify the filepath where you want to download,
-    but here we just download in “current” or present working directory
-    (pwd) by using the period symbol `.`.
+- Once the files are cleaned up and of smaller size you can download
+  (`scp`) all this data to your computer to e.g. run `DESeq2` in R. To
+  do this you must go into the terminal and navigate on your own
+  computer (NOT ON SAGA) to where you want to download all these files.
+  You can also specify the filepath where you want to download, but here
+  we just download in “current” or present working directory (pwd) by
+  using the period symbol `.`.
 
 <!-- -->
 
@@ -810,17 +815,17 @@ another project or person. You can see group affiliation by typing
 
 ## 4.4 STAR - Map reads to transcriptome
 
--   STAR is another mapper you can use as an alternative to kallisto.
--   The reason you might want to choose STAR over kallisto is that STAR
-    is a **splice-aware** software that you need in order to map reads
-    to eukaryotic transcriptomes (due to introns and exons).
+- STAR is another mapper you can use as an alternative to kallisto.
+- The reason you might want to choose STAR over kallisto is that STAR is
+  a **splice-aware** software that you need in order to map reads to
+  eukaryotic transcriptomes (due to introns and exons).
 
 ### 4.4.1 STAR database
 
--   The first step of running star is to make a star-database of the
-    genome. The script is slightly different depending on if the genome
-    is annotated or not. Below we show an example script for genome with
-    annotation file.
+- The first step of running star is to make a star-database of the
+  genome. The script is slightly different depending on if the genome is
+  annotated or not. Below we show an example script for genome with
+  annotation file.
 
 <!-- -->
 
@@ -857,8 +862,8 @@ another project or person. You can see group affiliation by typing
     printf '%dd:%dh:%02dm:%02ds\n' $(($secs/86400)) $(($secs%86400/3600)) $(($secs%3600/60)) $(($secs%60)) 
     echo "######################"
 
--   If you only have a genome without annotation, you can use the same
-    script as above, but change the STAR command line with:
+- If you only have a genome without annotation, you can use the same
+  script as above, but change the STAR command line with:
 
 <!-- -->
 
@@ -866,16 +871,16 @@ another project or person. You can see group affiliation by typing
 
 ### 4.4.2 STAR slurm
 
--   Start by making softlinks of your transcriptome data, same as you
-    did in section `4.1.4 Creating softlinks`. Here is an example
+- Start by making softlinks of your transcriptome data, same as you did
+  in section `4.1.4 Creating softlinks`. Here is an example
 
 <!-- -->
 
     for f in Sample_*; do mkdir -p ./../5_star_results/$f; REF=$(readlink -f $f); echo $REF; BACK=$(pwd); cd ./../5_star_results/$f; ln -s $REF/*val* .; cd $BACK; done
 
--   Copy your STAR script to your `5_star_results` directory or generate
-    a new with `vim star.slurm` and copy the script below. Remember to
-    change the `GENOME` directory of the star database
+- Copy your STAR script to your `5_star_results` directory or generate a
+  new with `vim star.slurm` and copy the script below. Remember to
+  change the `GENOME` directory of the star database
 
 <!-- -->
 
@@ -922,7 +927,7 @@ another project or person. You can see group affiliation by typing
     printf '%dd:%dh:%02dm:%02ds\n' $(($secs/86400)) $(($secs%86400/3600)) $(($secs%3600/60)) $(($secs%60)) 
     echo "######################"
 
--   Now you must run this script for each sample with another for-loop
+- Now you must run this script for each sample with another for-loop
 
 <!-- -->
 
@@ -937,17 +942,17 @@ another project or person. You can see group affiliation by typing
 
 # 5 R - Normalize and visualize data
 
--   Please click
-    [here](http://bioconductor.org/help/course-materials/2016/CSAMA/lab-3-rnaseq/rnaseq_gene_CSAMA2016.html)
-    for more information about RNA sequences.
+- Please click
+  [here](http://bioconductor.org/help/course-materials/2016/CSAMA/lab-3-rnaseq/rnaseq_gene_CSAMA2016.html)
+  for more information about RNA sequences.
 
--   Please download the R codes
-    [here](https://github.com/VirVar-project/Transcriptomics/archive/refs/heads/main.zip).
+- Please download the R codes
+  [here](https://github.com/VirVar-project/Transcriptomics/archive/refs/heads/main.zip).
 
--   Extract folder and go into the R_data and open `DESeq2_updated.R`
-    and use `Metadata_2.xlsx`.
+- Extract folder and go into the R_data and open `DESeq2_updated.R` and
+  use `Metadata_2.xlsx`.
 
--   Start by loading all necessary packages.
+- Start by loading all necessary packages.
 
 <!-- -->
 
@@ -963,8 +968,8 @@ another project or person. You can see group affiliation by typing
     library("rhdf5")
     library("apeglm")
 
--   If installation of packages is required, use the command below and
-    enter the packages that are missing in your library.
+- If installation of packages is required, use the command below and
+  enter the packages that are missing in your library.
 
 <!-- -->
 
@@ -977,26 +982,26 @@ another project or person. You can see group affiliation by typing
 
 ## 5.1 DESeq - normalize data
 
--   In order to make all data comparable we must start by normalizing
-    it. We will be using a package called `DESeq2` to do this.
+- In order to make all data comparable we must start by normalizing it.
+  We will be using a package called `DESeq2` to do this.
 
--   In the following two sections we have shown how to import dataset
-    from both `Kallisto` and `STAR` outputs.
+- In the following two sections we have shown how to import dataset from
+  both `Kallisto` and `STAR` outputs.
 
--   The import step are slightly different between `Kallisto` and
-    `STAR`, but the rest of the analyses should be the same.
+- The import step are slightly different between `Kallisto` and `STAR`,
+  but the rest of the analyses should be the same.
 
--   If you need to download the dataset from Saga you can use the
-    following command, but remember to change to your username and
-    correct file path.
+- If you need to download the dataset from Saga you can use the
+  following command, but remember to change to your username and correct
+  file path.
 
 <!-- -->
 
     scp -r USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/4_kallisto_results .
 
--   The `-r` tell the `scp` to copy all files and folder from the given
-    directory to current directory by the period symbol `.`.  
-     
+- The `-r` tell the `scp` to copy all files and folder from the given
+  directory to current directory by the period symbol `.`.  
+   
 
 ### 5.1.1 Kallisto - Import dataset to R
 
@@ -1007,8 +1012,8 @@ sample names and the directories for each abundance file:
 
     files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
 
--   The above command will make a list of every file path for each
-    abundance file and should look like this:
+- The above command will make a list of every file path for each
+  abundance file and should look like this:
 
 <!-- -->
 
@@ -1020,15 +1025,15 @@ sample names and the directories for each abundance file:
   
  
 
--   We then make another list containing only the sample/folder name for
-    each abundance file by removing the string before and after the `/`
-    symbol:
+- We then make another list containing only the sample/folder name for
+  each abundance file by removing the string before and after the `/`
+  symbol:
 
 <!-- -->
 
     samples <- str_remove(files, "/abundance.h5") %>% str_remove("kallisko_results/")
 
--   This list will look like this:
+- This list will look like this:
 
 <!-- -->
 
@@ -1037,14 +1042,14 @@ sample names and the directories for each abundance file:
   
  
 
--   Then we can link all these sample names (`samples`) to each file
-    path (`files`)
+- Then we can link all these sample names (`samples`) to each file path
+  (`files`)
 
 <!-- -->
 
     names(files) <- samples
 
--   And `files` should look like this:
+- And `files` should look like this:
 
 <!-- -->
 
@@ -1059,17 +1064,17 @@ sample names and the directories for each abundance file:
   
  
 
--   With the file path information from `files` we can import the
-    dataset by using `tximport`. `tximport` can also take other input
-    data than Kallisto. Please see `?tximport` for full documentation.
+- With the file path information from `files` we can import the dataset
+  by using `tximport`. `tximport` can also take other input data than
+  Kallisto. Please see `?tximport` for full documentation.
 
 <!-- -->
 
     txi.kallisto <- tximport(files, type = "kallisto", 
                              txOut = TRUE, ignoreAfterBar = T)
 
--   `txi.kallisto` contains all sample names, genes and their
-    abundances, and should look like this:
+- `txi.kallisto` contains all sample names, genes and their abundances,
+  and should look like this:
 
 <!-- -->
 
@@ -1118,12 +1123,12 @@ gives the experimental design:
   
  
 
--   Next step is to **create** the DESeq2 object.
--   We define the **design** of the experiment based on the metadataset,
-    which in our case is:
-    -   Treatment, Replicate and Timepoints
--   DESeq will automatically detect and treat replicates as replicates
-    and will also make the data normalized per library.
+- Next step is to **create** the DESeq2 object.
+- We define the **design** of the experiment based on the metadataset,
+  which in our case is:
+  - Treatment, Replicate and Timepoints
+- DESeq will automatically detect and treat replicates as replicates and
+  will also make the data normalized per library.
 
 <!-- -->
 
@@ -1134,18 +1139,18 @@ gives the experimental design:
   
  
 
--   The data can now be normalized by this function:
+- The data can now be normalized by this function:
 
 <!-- -->
 
     dds <- DESeq(dds)
 
--   The function uses generalized linear model to do differential
-    expression on the data.
--   Note that this is the first step in normalization and it might not
-    handle/capture really low/high input values that well. For this you
-    would need a more complex model.  
-     
+- The function uses generalized linear model to do differential
+  expression on the data.
+- Note that this is the first step in normalization and it might not
+  handle/capture really low/high input values that well. For this you
+  would need a more complex model.  
+   
 
 **IV. TIPS**  
 - To avoid having to run all the above commands every time you enter R,
@@ -1167,16 +1172,16 @@ used.
 - Loading the data in STAR is slightly different compared to Kallisto,
 but the final step of normalization is the same.
 
--   If you are performing STAR normalization for the host genome, the
-    files will probably be too big to run the analyses on your own
-    computer. Fear not, we can start an interactive computing node on
-    SAGA that will allow us to run R-script on saga:
+- If you are performing STAR normalization for the host genome, the
+  files will probably be too big to run the analyses on your own
+  computer. Fear not, we can start an interactive computing node on SAGA
+  that will allow us to run R-script on saga:
 
 <!-- -->
 
     srun --account=nn9845k --mem-per-cpu=10G --time=10:00:00 --cpus-per-task=8 --pty bash -i
 
--   Once the job has gone through the queue you can load R on SAGA:
+- Once the job has gone through the queue you can load R on SAGA:
 
 <!-- -->
 
@@ -1189,8 +1194,8 @@ but the final step of normalization is the same.
 - Whether you run the R-script on your computer or on SAGA, the
 following steps will be the same.
 
--   You start by loading `library("Rsubread")`
--   If library is **not** installed, please run:
+- You start by loading `library("Rsubread")`
+- If library is **not** installed, please run:
 
 <!-- -->
 
@@ -1206,8 +1211,8 @@ Next step is to make a list of the file directory of each
 
     files <- list.dirs("star_bam_results") %>% .[-1] %>% file.path(.,"Aligned.out.bam")
 
--   We use featureCounts to read the in both the annotation file and all
-    the “Aligned.out.bam” files:
+- We use featureCounts to read the in both the annotation file and all
+  the “Aligned.out.bam” files:
 
 <!-- -->
 
@@ -1229,18 +1234,18 @@ names of “fc\$counts”.
 
     colnames(fc$counts) <- samples
 
--   We can also change row names to its specific gene number. We can do
-    this either:
-    1.  by using the rownames from the kallisto dataset
-    2.  **or** we can manually insert gene numbers as shown below.
+- We can also change row names to its specific gene number. We can do
+  this either:
+  1.  by using the rownames from the kallisto dataset
+  2.  **or** we can manually insert gene numbers as shown below.
 
-    <!-- -->
+  <!-- -->
 
-        rownames(fc$counts) <- rownames(dds) # 1
-        rownames(fc$counts) <- paste0("gene_",1:nrow(fc2$counts)) # 2
+      rownames(fc$counts) <- rownames(dds) # 1
+      rownames(fc$counts) <- paste0("gene_",1:nrow(fc2$counts)) # 2
 
-      
-     
+    
+   
 
 **IV. VISUALIZING**  
 - The pseudocounts can be visualized, same as for kallisto.
@@ -1257,7 +1262,7 @@ names of “fc\$counts”.
 
     metadata <- readxl::read_xlsx("Metadata_2.xlsx")
 
--   Now you can create the DESeq object and normalize the data:
+- Now you can create the DESeq object and normalize the data:
 
 <!-- -->
 
@@ -1267,61 +1272,61 @@ names of “fc\$counts”.
 
     dds <- DESeq(dds)
 
--   The following sections on visualizing and extracting the data should
-    now be the same for both STAR and kallisto results.  
-     
+- The following sections on visualizing and extracting the data should
+  now be the same for both STAR and kallisto results.  
+   
 
 ## 5.2 Extracting data
 
--   The data is now normalized and we can have a closer look at specific
-    time points, p-values, genes etc.
+- The data is now normalized and we can have a closer look at specific
+  time points, p-values, genes etc.
 
 ### 5.2.1 Comparing time points
 
--   We can start by comparing different time points and we therefor
-    import the comparisons based on the design from the metadata
+- We can start by comparing different time points and we therefor import
+  the comparisons based on the design from the metadata
 
 <!-- -->
 
     resultsNames(dds)
 
--   Now we pick two timepoints we want to compare based on the above
-    list e.g. “Timepoints_13_vs_0”. This will generate a list with all
-    genes and show whether or not these are differentially expressed
-    based on the p-values
+- Now we pick two timepoints we want to compare based on the above list
+  e.g. “Timepoints_13_vs_0”. This will generate a list with all genes
+  and show whether or not these are differentially expressed based on
+  the p-values
 
 <!-- -->
 
     res <- results(dds, name = "Timepoints_13_vs_0")
     res
 
--   Next we can log form data to remove any extreme values (both high
-    and low).
+- Next we can log form data to remove any extreme values (both high and
+  low).
 
 <!-- -->
 
     resLFC <- lfcShrink(dds, coef="Timepoints_13_vs_01", type="apeglm")
     resLFC
 
--   Then we can reorder these results to show the smallest p-values at
-    top and compare `resLFC` with `res`. Note that these are the most
-    differentially expressed genes between time point 0 and 13
+- Then we can reorder these results to show the smallest p-values at top
+  and compare `resLFC` with `res`. Note that these are the most
+  differentially expressed genes between time point 0 and 13
 
 <!-- -->
 
     resOrdered <- res[order(res$pvalue),]
     resOrdered_2 <- resLFC[order(resLFC$pvalue),]
 
--   We can also see how many adjusted p-values that were less than 0.01
+- We can also see how many adjusted p-values that were less than 0.01
 
 <!-- -->
 
     sum(res$padj < 0.01, na.rm=TRUE)
     sum(resLFC$padj < 0.01, na.rm=TRUE)
 
--   Additionally it is possible to apply custom functions for performing
-    independent filtering and p-value adjustment using `results`.
--   Below we add `Independent Hypothesis Weighting` (ihw) as filtering:
+- Additionally it is possible to apply custom functions for performing
+  independent filtering and p-value adjustment using `results`.
+- Below we add `Independent Hypothesis Weighting` (ihw) as filtering:
 
 <!-- -->
 
@@ -1335,44 +1340,44 @@ names of “fc\$counts”.
 
 ## 5.3 Visualize data
 
--   The next step is to visualize the data and visually evaluate how the
-    normalized data looks.  
-     
+- The next step is to visualize the data and visually evaluate how the
+  normalized data looks.  
+   
 
 ### 5.3.1 Mean of normalized counts
 
--   We can use a simple helper function that makes a so-called
-    “MA-plot”, i.e. a scatter plot of log2 fold changes (on the y-axis)
-    versus the mean of normalized counts (on the x-axis).
+- We can use a simple helper function that makes a so-called “MA-plot”,
+  i.e. a scatter plot of log2 fold changes (on the y-axis) versus the
+  mean of normalized counts (on the x-axis).
 
--   Below we plot both the `res` data and the log formed data `resLFC`
+- Below we plot both the `res` data and the log formed data `resLFC`
 
 <!-- -->
 
     plotMA(res, ylim=c(-2,2)) # Scewed because only looking at viral data, should filter out control
     plotMA(resLFC, ylim=c(-2,2))
 
--   If the data looks skewed it is likely because you only look at part
-    of the data. E.g. if you look at the viral transcriptome it will
-    also include the control data, which should not contain much viral
-    signals. Filtering out your controls should help make the plot
-    appear evenly spread.  
-     
+- If the data looks skewed it is likely because you only look at part of
+  the data. E.g. if you look at the viral transcriptome it will also
+  include the control data, which should not contain much viral signals.
+  Filtering out your controls should help make the plot appear evenly
+  spread.  
+   
 
 ### 5.3.2 Normalized expressed genes
 
--   Next we can look at specific genes and how the expression changes
-    over time or compare treatments or replicates.
--   We start by plotting the gene that changes the most over time
-    (lowest p-value).
+- Next we can look at specific genes and how the expression changes over
+  time or compare treatments or replicates.
+- We start by plotting the gene that changes the most over time (lowest
+  p-value).
 
 <!-- -->
 
     plotCounts(dds, gene=which.min(res$padj), intgroup="Timepoints")
 
--   We can also input a specific gene number to see how the normalized
-    expressed gene changes over time. Below we looked at genes 892, 940
-    and 637.
+- We can also input a specific gene number to see how the normalized
+  expressed gene changes over time. Below we looked at genes 892, 940
+  and 637.
 
 <!-- -->
 
@@ -1380,16 +1385,16 @@ names of “fc\$counts”.
     plotCounts(dds, 940, intgroup="Timepoints")
     plotCounts(dds, 637, intgroup="Timepoints")
 
--   To compare treatments of a specific gene you just change
-    “Timepoints” with “Treatment”. Below compare control with infected
-    culture using gene 637.
+- To compare treatments of a specific gene you just change “Timepoints”
+  with “Treatment”. Below compare control with infected culture using
+  gene 637.
 
 <!-- -->
 
     plotCounts(dds, 637, intgroup="Treatment")
 
--   You can also include multiple parameters such as both `Treatment`
-    and `Replicates`
+- You can also include multiple parameters such as both `Treatment` and
+  `Replicates`
 
 <!-- -->
 
@@ -1400,11 +1405,11 @@ names of “fc\$counts”.
 
 ### 5.3.3 Change plot esthetics
 
--   To make your plot look better visually you can use a package called
-    `ggplot2`.
--   We start by saving the previous plot to an object and add this to
-    `ggplot`. Below we show example of the most differentially expressed
-    gene and a specific gene (gene_637).
+- To make your plot look better visually you can use a package called
+  `ggplot2`.
+- We start by saving the previous plot to an object and add this to
+  `ggplot`. Below we show example of the most differentially expressed
+  gene and a specific gene (gene_637).
 
 <!-- -->
 
@@ -1418,8 +1423,8 @@ names of “fc\$counts”.
       geom_point(position=position_jitter(w=0.1,h=0.0)) + 
       scale_y_log10(breaks=c(25,100,400))
 
--   We can build further to these plots by adding color to treatment.
--   We need to load two packages `ggeasy` and `ggpubr`.
+- We can build further to these plots by adding color to treatment.
+- We need to load two packages `ggeasy` and `ggpubr`.
 
 <!-- -->
 
@@ -1439,15 +1444,15 @@ names of “fc\$counts”.
 
 ### 5.3.4 Display multiple plots
 
--   You can use a for-loop to display multiple plots. Below we exemplify
-    this by displaying a matrix of 9 plots side by side of 9 different
-    genes.
--   First we must make a list of the genes of interest. We show example
-    of using the top 9 most differentially expressed genes and a
-    selection of genes.
--   We use the ordered genes (`resOrdered`) and extract all the gene
-    numbers in chronological order from most to least differentially
-    expressed.
+- You can use a for-loop to display multiple plots. Below we exemplify
+  this by displaying a matrix of 9 plots side by side of 9 different
+  genes.
+- First we must make a list of the genes of interest. We show example of
+  using the top 9 most differentially expressed genes and a selection of
+  genes.
+- We use the ordered genes (`resOrdered`) and extract all the gene
+  numbers in chronological order from most to least differentially
+  expressed.
 
 <!-- -->
 
@@ -1456,16 +1461,16 @@ names of “fc\$counts”.
       
     genes_of_interest <- ordered_genes[1:9] # Change to e.g. 10:19 to get the next 9 genes in the ordered list
 
--   To select specific genes you simply make a data frame with these
-    genes. Here we picked the four genes 32, 556, 25 and 50
+- To select specific genes you simply make a data frame with these
+  genes. Here we picked the four genes 32, 556, 25 and 50
 
 <!-- -->
 
     genes_of_interest_2 <-  c(32,556,25,50)
 
--   Now we can create a list of our plots, and we do this by first
-    creating an empty list followed by the for-loop that generates the
-    desired plots and add them chronological to this list.
+- Now we can create a list of our plots, and we do this by first
+  creating an empty list followed by the for-loop that generates the
+  desired plots and add them chronological to this list.
 
 <!-- -->
 
@@ -1486,7 +1491,7 @@ names of “fc\$counts”.
     ### Change the ncol and nrow if you have more/less plots
     ggarrange(plotlist=list_of_plots, ncol = 3, nrow = 3)
 
--   You can save this plot by using ggsave
+- You can save this plot by using ggsave
 
 <!-- -->
 
@@ -1497,19 +1502,19 @@ names of “fc\$counts”.
 
 ### 5.3.5 Adding SE to plot
 
--   We can calculate the mean of the replicates and display standard
-    error as error bars in the plot. For this we need to load `Rmisc`.
--   We use a function called summarySE on our data and define column
-    name of the variable (gene count) and which columns that can be
-    grouped (Time and Treatment).
+- We can calculate the mean of the replicates and display standard error
+  as error bars in the plot. For this we need to load `Rmisc`.
+- We use a function called summarySE on our data and define column name
+  of the variable (gene count) and which columns that can be grouped
+  (Time and Treatment).
 
 <!-- -->
 
     library(Rmisc)
     p1.1 <- p1 %>% summarySE(measurevar="count", groupvars=c("Timepoints","Treatment"))
 
--   Now we can plot the data with SE and we only need to add one
-    function to the plot called `geom_errorbar()`.
+- Now we can plot the data with SE and we only need to add one function
+  to the plot called `geom_errorbar()`.
 
 <!-- -->
 
@@ -1520,8 +1525,8 @@ names of “fc\$counts”.
       ggtitle(paste("Gene xxx")) +
       theme_classic() #Optional to make the plot look nicer
 
--   We can SE to the matrix of plots using the for-loop as previously
-    shown
+- We can SE to the matrix of plots using the for-loop as previously
+  shown
 
 <!-- -->
 
@@ -1547,12 +1552,12 @@ names of “fc\$counts”.
 
 ### 5.3.6 Volcanoplot
 
--   It is possible to display the log2 fold change in gene expression
-    against its adjusted p-value. Note that the y-axis (-log10(padj)) is
-    inverse, meaning the higher the value, the more differentially
-    expressed the gene is.
--   The plot should display a nice correlation between log2 fold change
-    and adjusted p-value.
+- It is possible to display the log2 fold change in gene expression
+  against its adjusted p-value. Note that the y-axis (-log10(padj)) is
+  inverse, meaning the higher the value, the more differentially
+  expressed the gene is.
+- The plot should display a nice correlation between log2 fold change
+  and adjusted p-value.
 
 <!-- -->
 
@@ -1575,9 +1580,8 @@ names of “fc\$counts”.
 
 ### 5.3.7 Build table
 
--   Reading the data you can include an additional argumen that
-    specifies what comparison to extract from the object to build a
-    results table.
+- Reading the data you can include an additional argumen that specifies
+  what comparison to extract from the object to build a results table.
 
 <!-- -->
 
@@ -1589,10 +1593,10 @@ names of “fc\$counts”.
 
 ### 5.3.8 meanSdPlot
 
--   You can evaluate the data by plotting the row standard deviations
-    versus the row means.
--   You have to start by transforming the DESeq2 matrix to a format that
-    is possible to plot.
+- You can evaluate the data by plotting the row standard deviations
+  versus the row means.
+- You have to start by transforming the DESeq2 matrix to a format that
+  is possible to plot.
 
 <!-- -->
 
@@ -1604,20 +1608,20 @@ names of “fc\$counts”.
 
 ### 5.3.9 Heatmap
 
--   We can use `pheatmap` to visualize gene expression, where the
-    function will cluster and aggregate rows.
--   The function also allows to aggregate the rows using **k-means**
-    clustering. Click [here](http://edu.sablab.net/rp2019/scripts4.html)
-    for more information about k-mean clustering
--   This is advisable if number of rows is so big that R cannot handle
-    their hierarchical clustering anymore, roughly *more than* 1000.
--   We start by visualizing the top 20 most expressed genes by
-    1.  Extracting count data
-    2.  Order gene expression in decreasing order and picking top 20
-        most expressed genes.
-    3.  We can also use **all** genes, but cluster using k-means and
-        selecting all genes
-    4.  and finally make a metadata overview for `pheatmap`
+- We can use `pheatmap` to visualize gene expression, where the function
+  will cluster and aggregate rows.
+- The function also allows to aggregate the rows using **k-means**
+  clustering. Click [here](http://edu.sablab.net/rp2019/scripts4.html)
+  for more information about k-mean clustering
+- This is advisable if number of rows is so big that R cannot handle
+  their hierarchical clustering anymore, roughly *more than* 1000.
+- We start by visualizing the top 20 most expressed genes by
+  1.  Extracting count data
+  2.  Order gene expression in decreasing order and picking top 20 most
+      expressed genes.
+  3.  We can also use **all** genes, but cluster using k-means and
+      selecting all genes
+  4.  and finally make a metadata overview for `pheatmap`
 
 <!-- -->
 
@@ -1629,25 +1633,25 @@ names of “fc\$counts”.
                     
     df <- as.data.frame(colData(dds)[,c("Replicates","Timepoints")]) # 4
 
--   Now we can display the heatmap and adjust the following:
-    1.  Reads in the transformed data from previous section `ntd` and
-        extracts only the top 20 genes from the object `select`. Here we
-        can change `select` with `select.all`, but the we also must add
-        k-means (see point 5). We can also change `select` with
-        `gene_of_interest`, which we created earlier. This will show the
-        most differentially expressed genes instead of the most
-        expressed genes.
-    2.  Clusters the rows, which will group expressed genes and you can
-        possibly include 100s of genes in this type of cluster.
-    3.  Displays/hides gene/cluster names, change to `FALSE` if you want
-        to hide it
-    4.  Clusters the columns, which will group the time points. If the
-        time scale order is the same as before grouping, then you can
-        have good confidence in your data ;)
-    5.  If you use object `select.all` there are too many genes for R to
-        handle and we must cluster the genes using `kmeans_k`. The
-        number can be set to the desired number of clusters.
-    6.  Annotation names from the recently created metadata `df`
+- Now we can display the heatmap and adjust the following:
+  1.  Reads in the transformed data from previous section `ntd` and
+      extracts only the top 20 genes from the object `select`. Here we
+      can change `select` with `select.all`, but the we also must add
+      k-means (see point 5). We can also change `select` with
+      `gene_of_interest`, which we created earlier. This will show the
+      most differentially expressed genes instead of the most expressed
+      genes.
+  2.  Clusters the rows, which will group expressed genes and you can
+      possibly include 100s of genes in this type of cluster.
+  3.  Displays/hides gene/cluster names, change to `FALSE` if you want
+      to hide it
+  4.  Clusters the columns, which will group the time points. If the
+      time scale order is the same as before grouping, then you can have
+      good confidence in your data ;)
+  5.  If you use object `select.all` there are too many genes for R to
+      handle and we must cluster the genes using `kmeans_k`. The number
+      can be set to the desired number of clusters.
+  6.  Annotation names from the recently created metadata `df`
 
 <!-- -->
 
@@ -1660,14 +1664,13 @@ names of “fc\$counts”.
 
 ### 5.3.10 Principal Component Analysis (PCA)
 
--   We can run a Principal Component Analysis (PCA) to visualize the in
-    a simpler format. You must define the dataset `ntd`, the intgroup
-    that is the group and can be `Timepoints`, `Replicate`, `Treatment`
-    etc, and you must define ntop that is the number of top genes to use
-    for principal components, selected by highest row variance.
--   You should hopefully see a clustering of early, mid and late
-    expressed genes. If so you can make an elipse around the different
-    time phases.
+- We can run a Principal Component Analysis (PCA) to visualize the in a
+  simpler format. You must define the dataset `ntd`, the intgroup that
+  is the group and can be `Timepoints`, `Replicate`, `Treatment` etc,
+  and you must define ntop that is the number of top genes to use for
+  principal components, selected by highest row variance.
+- You should hopefully see a clustering of early, mid and late expressed
+  genes. If so you can make an elipse around the different time phases.
 
 <!-- -->
 
@@ -1676,31 +1679,31 @@ names of “fc\$counts”.
 
 ### 5.3.11 Excluding the control
 
--   We can remove the control from our sample and subset only to the
-    infected cultures. This is done by looking for “v” in our metadata:
+- We can remove the control from our sample and subset only to the
+  infected cultures. This is done by looking for “v” in our metadata:
 
 <!-- -->
 
     dds_vir <- dds[, dds$Treatment %in% "v"]
 
--   It is also possible to extract specific timepoints using the above
-    command:
+- It is also possible to extract specific timepoints using the above
+  command:
 
 <!-- -->
 
     dds_01_and_14 <- dds[, dds$Timepoints %in% c("01", "14")]
 
--   We can also exclude the resistant cultures `ar` from our dataset and
-    `dds_vir` will now only contain infected cultures in the active
-    infection cycle:
+- We can also exclude the resistant cultures `ar` from our dataset and
+  `dds_vir` will now only contain infected cultures in the active
+  infection cycle:
 
 <!-- -->
 
     `%notin%` <- Negate(`%in%`)
     dds_vir<-dds_vir[, dds_vir$Timepoints %notin% "ar"]
 
--   Now we can run all of the above analyses and plots, but without the
-    data from controls and resistant cultures.
+- Now we can run all of the above analyses and plots, but without the
+  data from controls and resistant cultures.
 
 <!-- -->
 
@@ -1729,23 +1732,22 @@ names of “fc\$counts”.
 
 # 6 R - Extract genome sequences from annotations
 
--   Introduction to stringr:
-    <https://cran.r-project.org/web/packages/stringr/vignettes/stringr.html>
+- Introduction to stringr:
+  <https://cran.r-project.org/web/packages/stringr/vignettes/stringr.html>
 
--   If you only have the sequence position of the CDS regions, but not
-    the sequences themselves you can extract them yourself.  
+- If you only have the sequence position of the CDS regions, but not the
+  sequences themselves you can extract them yourself.  
 
--   First we must load tidyverse `library(tidyverse)`
+- First we must load tidyverse `library(tidyverse)`
 
--   Then you must load the full sequence genome and the data sheet where
-    you have your CDS sequence position numbers. You might have an excel
-    sheet containing a column with gene number, sequence position,
-    pos/neg strand etc like this: `gene_1|GeneMark.hmm|629_aa|-|2|1888`.
-    Here you will find the sequence position starts at 2 and ends
-    at 1888. You need to save this excel sheet as a csv file in order
-    for R to read it properly. Below I have shown this together with
-    selecting only the column that contains the neccessary info about
-    the CSD regions.
+- Then you must load the full sequence genome and the data sheet where
+  you have your CDS sequence position numbers. You might have an excel
+  sheet containing a column with gene number, sequence position, pos/neg
+  strand etc like this: `gene_1|GeneMark.hmm|629_aa|-|2|1888`. Here you
+  will find the sequence position starts at 2 and ends at 1888. You need
+  to save this excel sheet as a csv file in order for R to read it
+  properly. Below I have shown this together with selecting only the
+  column that contains the neccessary info about the CSD regions.
 
 <!-- -->
 
@@ -1756,14 +1758,14 @@ names of “fc\$counts”.
   
   
 
--   Next step is to isolate the numbers inside each row containing the
-    CDS regions. Below we use the function `separate` to do this, and
-    since we do not specify the separator symbol it will separate on any
-    common separator type (- / \| . , \_ etc). If we take the first row
-    as an example, it will split `gene_1|GeneMark.hmm|629_aa|-|2|1888`
-    into eight new columns “Gene”,“Nr”, “Gmark”, “Hmm”, “aa”, “pos_neg”,
-    “from”, “to”. Then we `select` only the `from` and `to` column that
-    contains the position data.
+- Next step is to isolate the numbers inside each row containing the CDS
+  regions. Below we use the function `separate` to do this, and since we
+  do not specify the separator symbol it will separate on any common
+  separator type (- / \| . , \_ etc). If we take the first row as an
+  example, it will split `gene_1|GeneMark.hmm|629_aa|-|2|1888` into
+  eight new columns “Gene”,“Nr”, “Gmark”, “Hmm”, “aa”, “pos_neg”,
+  “from”, “to”. Then we `select` only the `from` and `to` column that
+  contains the position data.
 
 1.  Gene - `gene`
 2.  Nr - `1`
@@ -1783,14 +1785,14 @@ names of “fc\$counts”.
   
   
 
--   Now we have isolated the CDS regions into one table and we can look
-    into the genome sequence. To start with you should check that he
-    whole genome sequence is listed as one continuous line or string.
-    Often the sequence will listed over multiple lines with a
-    `line shift` and then you will need to remove this `line shift` in
-    order to easily access the position on the whole sequence. We can
-    remove all line shifts by using a for-loop where we will go into
-    every line and save/concatenate it as a continuous string/line.
+- Now we have isolated the CDS regions into one table and we can look
+  into the genome sequence. To start with you should check that he whole
+  genome sequence is listed as one continuous line or string. Often the
+  sequence will listed over multiple lines with a `line shift` and then
+  you will need to remove this `line shift` in order to easily access
+  the position on the whole sequence. We can remove all line shifts by
+  using a for-loop where we will go into every line and save/concatenate
+  it as a continuous string/line.
 
 <!-- -->
 
@@ -1818,10 +1820,10 @@ names of “fc\$counts”.
   
   
 
--   Now we have a continuous genome sequence and the table with CDS
-    regions/positions. In this step we will make an fnn file that
-    contains the name of the the sequence followed by the nucleotide
-    sequence itself.
+- Now we have a continuous genome sequence and the table with CDS
+  regions/positions. In this step we will make an fnn file that contains
+  the name of the the sequence followed by the nucleotide sequence
+  itself.
 
 <!-- -->
 
@@ -1853,9 +1855,8 @@ names of “fc\$counts”.
 
 ## 7.1 Clone git repository
 
--   Go to github and find the repository you want to dowload/clone.
-    Click on the green `Code` button and copy HHTPS link and paste it as
-    below:
+- Go to github and find the repository you want to dowload/clone. Click
+  on the green `Code` button and copy HHTPS link and paste it as below:
 
 <!-- -->
 
@@ -1881,15 +1882,15 @@ do the following:
 
 ## 7.3 Removing previous commits
 
--   <https://www.youtube.com/watch?v=lVpLoUecZYY>
+- <https://www.youtube.com/watch?v=lVpLoUecZYY>
 
--   Clone git repository in the Github app.
+- Clone git repository in the Github app.
 
--   In the Terminal window move or `cd` to git folder.
-    e.g. Documents/Github/Transcriptomics.
+- In the Terminal window move or `cd` to git folder.
+  e.g. Documents/Github/Transcriptomics.
 
--   Remove the two last commits. Change number if you want to remove
-    more/less
+- Remove the two last commits. Change number if you want to remove
+  more/less
 
 <!-- -->
 
@@ -1897,8 +1898,8 @@ do the following:
 
   
 
--   Then force push this commit to the relevant branch (in our example
-    its the `main` branch)
+- Then force push this commit to the relevant branch (in our example its
+  the `main` branch)
 
 <!-- -->
 
@@ -1906,71 +1907,70 @@ do the following:
 
   
 
--   OR <a href="https://sethrobertson.github.io/GitFixUm/fixup.html\"
-    class="uri">https://sethrobertson.github.io/GitFixUm/fixup.html\</a>  
+- OR <a href="https://sethrobertson.github.io/GitFixUm/fixup.html\"
+  class="uri">https://sethrobertson.github.io/GitFixUm/fixup.html\</a>  
 
--   **Removing an entire commit**  
-    I call this operation “cherry-pit” since it is the inverse of a
-    “cherry-pick”. You must first identify the SHA of the commit you
-    wish to remove. You can do this using gitk –date-order or using git
-    log –graph –decorate –oneline You are looking for the 40 character
-    SHA-1 hash ID (or the 7 character abbreviation). Yes, if you know
-    the “^” or “\~” shortcuts you may use those.
+- **Removing an entire commit**  
+  I call this operation “cherry-pit” since it is the inverse of a
+  “cherry-pick”. You must first identify the SHA of the commit you wish
+  to remove. You can do this using gitk –date-order or using git log
+  –graph –decorate –oneline You are looking for the 40 character SHA-1
+  hash ID (or the 7 character abbreviation). Yes, if you know the “^” or
+  “~” shortcuts you may use those.
 
 <!-- -->
 
     git rebase -p --onto SHA^ SHA
 
--   Obviously replace “SHA” with the reference you want to get rid of.
-    The “^” in that command is literal.
+- Obviously replace “SHA” with the reference you want to get rid of. The
+  “^” in that command is literal.
 
--   However, please be warned. If some of the commits between SHA and
-    the tip of your branch are merge commits, it is possible that git
-    rebase -p will be unable to properly recreate them. Please inspect
-    the resulting merge topology gitk –date-order HEAD ORIG_HEAD and
-    contents to ensure that git did want you wanted. If it did not,
-    there is not really any automated recourse. You can reset back to
-    the commit before the SHA you want to get rid of, and then
-    cherry-pick the normal commits and manually re-merge the “bad”
-    merges. Or you can just suffer with the inappropriate topology
-    (perhaps creating fake merges git merge –ours otherbranch so that
-    subsequent development work on those branches will be properly
-    merged in with the correct merge-base).    
+- However, please be warned. If some of the commits between SHA and the
+  tip of your branch are merge commits, it is possible that git rebase
+  -p will be unable to properly recreate them. Please inspect the
+  resulting merge topology gitk –date-order HEAD ORIG_HEAD and contents
+  to ensure that git did want you wanted. If it did not, there is not
+  really any automated recourse. You can reset back to the commit before
+  the SHA you want to get rid of, and then cherry-pick the normal
+  commits and manually re-merge the “bad” merges. Or you can just suffer
+  with the inappropriate topology (perhaps creating fake merges git
+  merge –ours otherbranch so that subsequent development work on those
+  branches will be properly merged in with the correct merge-base).    
 
 # 8 Other notes
 
--   Final step prior to analysis in R is to unzip the kallisto files
+- Final step prior to analysis in R is to unzip the kallisto files
 
--   DESeq do normalization of samples
+- DESeq do normalization of samples
 
--   Substract the virus mapping reads from the complete reads to get all
-    host reads  
-    See differences of host reads between infected vs control
+- Substract the virus mapping reads from the complete reads to get all
+  host reads  
+  See differences of host reads between infected vs control
 
--   samtools go into manual, to change mapping cutoff, do not need to
-    rerun analysis  
+- samtools go into manual, to change mapping cutoff, do not need to
+  rerun analysis  
 
--   sam file textfile (larger file)  
+- sam file textfile (larger file)  
 
--   bam file compressed samfile, only readable by machine  
+- bam file compressed samfile, only readable by machine  
 
--   RDA to explain the variation over time, or night vs day etc.
+- RDA to explain the variation over time, or night vs day etc.
 
--   Combat-seq R package to normalize data when for instance you have
-    data that are not from the same experiment or the data between
-    replicates is “bulky”. For instance we should use this package if we
-    want to compare data from two different infection experiment.
-    <https://github.com/zhangyuqing/ComBat-seq>
+- Combat-seq R package to normalize data when for instance you have data
+  that are not from the same experiment or the data between replicates
+  is “bulky”. For instance we should use this package if we want to
+  compare data from two different infection experiment.
+  <https://github.com/zhangyuqing/ComBat-seq>
 
--   WGCNA: weighted gene co-expression network analyses. Can be used to
-    correlate genes.
+- WGCNA: weighted gene co-expression network analyses. Can be used to
+  correlate genes.
 
--   Google WGCNA with DeSeq2, to use the normalized data from Deseq2.
+- Google WGCNA with DeSeq2, to use the normalized data from Deseq2.
 
--   WGCNA can also normalize data, but should be avoided as it is better
-    to use the already normalized data from DESeq2
+- WGCNA can also normalize data, but should be avoided as it is better
+  to use the already normalized data from DESeq2
 
--   Possibly generate a table that can be used in network analysis in
-    `cytoscape`
+- Possibly generate a table that can be used in network analysis in
+  `cytoscape`
 
--   Look into `exportNetworkToCytoscape` in WGCNA
+- Look into `exportNetworkToCytoscape` in WGCNA

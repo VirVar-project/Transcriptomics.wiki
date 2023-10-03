@@ -187,7 +187,7 @@ extension you can just replace `cp` with `mv`.
 
 <!-- -->
 
-    chmod 600 u150d@newstor.cbu.uib.no.key
+    chmod 600 PERSONAL_ID@newstor.cbu.uib.no.key
 
   
 
@@ -196,7 +196,7 @@ extension you can just replace `cp` with `mv`.
 
 <!-- -->
 
-    ssh -i u150d@nelstor0.cbu.uib.no.key u150d@nelstor0.cbu.uib.no
+    ssh -i PERSONAL_ID@newstor.cbu.uib.no.key PERSONAL_ID@newstor.cbu.uib.no
 
   
   
@@ -205,7 +205,7 @@ extension you can just replace `cp` with `mv`.
 
 <!-- -->
 
-    scp -i u150d@nelstor0.cbu.uib.no.key file-to-send-to-nels u150d@nelstor0.cbu.uib.no:Personal/
+    scp -i PERSONAL_ID@newstor.cbu.uib.no.key file-to-send-to-nels PERSONAL_ID@newstor.cbu.uib.no:Personal
 
   
 
@@ -213,7 +213,12 @@ extension you can just replace `cp` with `mv`.
 
 <!-- -->
 
-    scp -r * -i u150d@nelstor0.cbu.uib.no.key 210126_A00943.B.Project_Sandaa-RNA1-2020-12-04 USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/
+    scp -r * -i PERSONAL_ID@newstor.cbu.uib.no.key  PERSONAL_ID@newstor.cbu.uib.no:Personal/210126_A00943.B.Project_Sandaa-RNA1-2020-12-04 USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/
+
+Note: if you change directory to relevant folder in NeLS you do not
+neccessarily need to specify the full file path:
+
+    scp -r * -i PERSONAL_ID@newstor.cbu.uib.no.key  210126_A00943.B.Project_Sandaa-RNA1-2020-12-04 USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/
 
   
   

@@ -150,8 +150,10 @@ done
 3. Click on Connection details
 4. Click on Download key
 5. Place key in any folder on you computer and navigate there through terminal
-6. login using ID from nels (Same place you downloaded key)
-7. ssh -i u150d@nelstor0.cbu.uib.no.key u150d@nelstor0.cbu.uib.no
+6. Make sure you have access to the file by running the command below. Remember to change the filename to your key. These commands will also be shown on NeLS where you downloaded the key.
+  - chmod 600 u150d@newstor.cbu.uib.no.key
+7. In the same directory as key, log into NeLS by using similar code as below:
+  - ssh -i u150d@nelstor0.cbu.uib.no.key u150d@nelstor0.cbu.uib.no
 
 - **Transferring files to personal space in NeLS:**\
 scp -i u150d@nelstor0.cbu.uib.no.key file-to-send-to-nels u150d@nelstor0.cbu.uib.no:Personal/

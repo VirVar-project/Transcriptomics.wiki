@@ -201,15 +201,17 @@ extension you can just replace `cp` with `mv`.
 <br>
 
 7.  In the same directory as the key, **log in** to NeLS by using
-    similar code as below:
+    similar code as below.
 
-<!-- -->
+    - NOTE: You might be asked if **you are sure you want to continue
+      connecting**. Type `yes` and you should automatically connect to
+      NeLS
 
-    ssh -i PERSONAL_ID@newstor.cbu.uib.no.key PERSONAL_ID@newstor.cbu.uib.no
+    <!-- -->
 
-    - NOTE: You might be asked if **you are sure you want to continue connecting**. Type `yes` and you should automatically connect to NeLS
+        ssh -i PERSONAL_ID@newstor.cbu.uib.no.key PERSONAL_ID@newstor.cbu.uib.no
 
-<br><br>
+    <br>
 
 8.  **Transferring files to personal space in NeLS:**  
     You can transfer files to your personal space within NeLS, but it is

@@ -203,6 +203,9 @@ connecting. Write “yes” and you should then become connected to NeLS
   
 
 8.  **Transferring files to personal space in NeLS:**  
+    You can transfer files to your personal space within NeLS, but it is
+    not necessary to do this. You can transfer files directly from
+    projects to a remote server such as SAGA.
 
 <!-- -->
 
@@ -210,16 +213,25 @@ connecting. Write “yes” and you should then become connected to NeLS
 
   
 
-9.  **Transfering files to another remote server example:**  
+9.  **Transferring files to another remote server example:**  
+    Below is an example on how to transfer a file from a project on
+    NeLS, to a remote server such as SAGA:
 
 <!-- -->
 
-    scp -r * -i PERSONAL_ID@newstor.cbu.uib.no.key  PERSONAL_ID@newstor.cbu.uib.no:Personal/210126_A00943.B.Project_Sandaa-RNA1-2020-12-04 USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/
+    scp -r * -i PERSONAL_ID@newstor.cbu.uib.no.key 
+    PERSONAL_ID@newstor.cbu.uib.no:Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
+    USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/FOLDERNAME
 
-Note: if you change directory to relevant folder in NeLS you do not
-neccessarily need to specify the full file path:
+Note: if you change directory (cd) to relevant folder in NeLS you do not
+need to specify the full file path, only the specific file(s) you want
+to transfer:
 
-    scp -r * -i PERSONAL_ID@newstor.cbu.uib.no.key  210126_A00943.B.Project_Sandaa-RNA1-2020-12-04 USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/
+    cd Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020
+
+    scp -r * -i PERSONAL_ID@newstor.cbu.uib.no.key 
+    210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
+    USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/FOLDERNAME
 
   
   

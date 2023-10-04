@@ -175,24 +175,19 @@ extension you can just replace `cp` with `mv`.
 
 # 2 NeLS
 
-1.  Start with loging into NeLS website <br>  
-    <br>  
+1.  Start with loging into NeLS website <br>
 
-2.  Hold you mouse over your name in upper left corner <br>  
-    <br>  
+2.  Hold you mouse over your name in upper left corner <br>
 
-3.  Click on Connection details <br>  
-    <br>  
+3.  Click on Connection details <br>
 
 4.  Click on **Download** key
 
-- OBS: In the **new version** of NeLS you will find the key under
-  `My Profile` <br>  
-  <br>  
+    - OBS: In the **new version** of NeLS you will find the key under
+      `My Profile` <br>
 
 5.  **Place key** in any folder on you computer and navigate (cd: change
-    directory) to this location through your terminal. <br>  
-    <br>  
+    directory) to this location through your terminal. <br>
 
 6.  Make sure you have **correct access** to the key by running the
     command below. Remember to adjust the code below to fit your key
@@ -203,8 +198,7 @@ extension you can just replace `cp` with `mv`.
 
     chmod 600 PERSONAL_ID@newstor.cbu.uib.no.key
 
-<br>  
-<br>  
+<br>
 
 7.  In the same directory as the key, **log in** to NeLS by using
     similar code as below:
@@ -213,10 +207,9 @@ extension you can just replace `cp` with `mv`.
 
     ssh -i PERSONAL_ID@newstor.cbu.uib.no.key PERSONAL_ID@newstor.cbu.uib.no
 
-- NOTE: You might be asked if you are sure you want to continue
-  connecting. Write “yes” and you should then become connected to NeLS
-  <br>  
-  <br>  
+- NOTE: You might be asked if **you are sure you want to continue
+  connecting**. Type `yes` and you should automatically connect to NeLS
+  <br><br>
 
 8.  **Transferring files to personal space in NeLS:**  
     You can transfer files to your personal space within NeLS, but it is
@@ -227,8 +220,7 @@ extension you can just replace `cp` with `mv`.
 
     scp -i PERSONAL_ID@newstor.cbu.uib.no.key file-to-send-to-nels PERSONAL_ID@newstor.cbu.uib.no:Personal
 
-<br>  
-<br>  
+<br>
 
 9.  **Transferring files to another remote server example:**  
     Below is an example on how to transfer a file from a project on
@@ -252,11 +244,7 @@ extension you can just replace `cp` with `mv`.
     210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
     USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/FOLDERNAME
 
-<br>  
-
-<br>  
-
-<br>  
+<br><br><br>
 
 # 3 SAGA
 

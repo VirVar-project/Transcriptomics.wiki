@@ -181,14 +181,16 @@ scp -i PERSONAL_ID@newstor.cbu.uib.no.key file-to-send-to-nels PERSONAL_ID@newst
 ```
 <br>
 
-9. **Transferring files to another remote server example:** \
+9.1 **Transferring files to another remote server example:** \
 Below is an example on how to transfer a file from a project on NeLS, to a remote server, such as SAGA:
 ```
 scp -r * -i PERSONAL_ID@newstor.cbu.uib.no.key 
 PERSONAL_ID@newstor.cbu.uib.no:Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
 USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/FOLDERNAME
 ```
-    - Note: if you change directory (cd) to relevant folder in NeLS you do not need to specify the full file path, only the specific file(s) you want to transfer:
+<br>
+
+9.2 If you change directory (cd) to relevant folder in NeLS you do not need to specify the full file path, only the specific file(s) you want to transfer:
 ```
 cd Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020
 

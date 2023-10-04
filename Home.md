@@ -207,9 +207,9 @@ extension you can just replace `cp` with `mv`.
 
     ssh -i PERSONAL_ID@newstor.cbu.uib.no.key PERSONAL_ID@newstor.cbu.uib.no
 
-- NOTE: You might be asked if **you are sure you want to continue
-  connecting**. Type `yes` and you should automatically connect to NeLS
-  <br><br>
+    - NOTE: You might be asked if **you are sure you want to continue connecting**. Type `yes` and you should automatically connect to NeLS
+
+<br><br>
 
 8.  **Transferring files to personal space in NeLS:**  
     You can transfer files to your personal space within NeLS, but it is
@@ -232,11 +232,7 @@ extension you can just replace `cp` with `mv`.
     PERSONAL_ID@newstor.cbu.uib.no:Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
     USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/FOLDERNAME
 
-- Note: if you change directory (cd) to relevant folder in NeLS you do
-  not need to specify the full file path, only the specific file(s) you
-  want to transfer:
-
-<!-- -->
+    - Note: if you change directory (cd) to relevant folder in NeLS you do not need to specify the full file path, only the specific file(s) you want to transfer:
 
     cd Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020
 

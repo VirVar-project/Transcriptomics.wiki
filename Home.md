@@ -175,7 +175,7 @@ extension you can just replace `cp` with `mv`.
 
 # 2 NeLS
 
-1.  Start with loging into NeLS website <br>
+1.  Start with logging into NeLS website <br>
 
 2.  Hold you mouse over your name in upper left corner <br>
 

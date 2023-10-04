@@ -145,7 +145,7 @@ done
 
 # NeLS
 
-1. Start with logging into NeLS website
+1. Start with logging into [NeLS website](https://nels.bioinfo.no/)
 <br>
 
 2. Hold you mouse over your name in upper left corner

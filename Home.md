@@ -178,7 +178,11 @@ extension you can just replace `cp` with `mv`.
 1.  Start with loging into NeLS website
 2.  Hold you mouse over your name in upper left corner
 3.  Click on Connection details
-4.  Click on **Download** key (or find it under “My Profile”)
+4.  Click on **Download** key
+
+- OBS: In the new version of NeLS you will find the key under “My
+  Profile”
+
 5.  **Place key** in any folder on you computer and navigate there
     through terminal
 6.  Make sure you have **correct access** to the key by running the

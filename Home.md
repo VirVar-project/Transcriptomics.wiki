@@ -175,16 +175,16 @@ extension you can just replace `cp` with `mv`.
 
 # 2 NeLS
 
-1.  Start with loging into NeLS website
-2.  Hold you mouse over your name in upper left corner
-3.  Click on Connection details
+1.  Start with loging into NeLS website <br>  
+2.  Hold you mouse over your name in upper left corner <br>  
+3.  Click on Connection details <br>  
 4.  Click on **Download** key
 
 - OBS: In the **new version** of NeLS you will find the key under
-  `My Profile`
+  `My Profile` <br>  
 
 5.  **Place key** in any folder on you computer and navigate (cd: change
-    directory) to this location through your terminal.
+    directory) to this location through your terminal. <br>  
 6.  Make sure you have **correct access** to the key by running the
     command below. Remember to adjust the code below to fit your key
     (add personal ID). These commands are also available on NeLS (where
@@ -194,7 +194,7 @@ extension you can just replace `cp` with `mv`.
 
     chmod 600 PERSONAL_ID@newstor.cbu.uib.no.key
 
-  
+<br>  
 
 7.  In the same directory as the key, **log in** to NeLS by using
     similar code as below:
@@ -204,8 +204,8 @@ extension you can just replace `cp` with `mv`.
     ssh -i PERSONAL_ID@newstor.cbu.uib.no.key PERSONAL_ID@newstor.cbu.uib.no
 
 - NOTE: You might be asked if you are sure you want to continue
-  connecting. Write “yes” and you should then become connected to NeLS  
-    
+  connecting. Write “yes” and you should then become connected to NeLS
+  <br>  
 
 8.  **Transferring files to personal space in NeLS:**  
     You can transfer files to your personal space within NeLS, but it is
@@ -216,7 +216,7 @@ extension you can just replace `cp` with `mv`.
 
     scp -i PERSONAL_ID@newstor.cbu.uib.no.key file-to-send-to-nels PERSONAL_ID@newstor.cbu.uib.no:Personal
 
-  
+<br>  
 
 9.  **Transferring files to another remote server example:**  
     Below is an example on how to transfer a file from a project on
@@ -228,16 +228,11 @@ extension you can just replace `cp` with `mv`.
     PERSONAL_ID@newstor.cbu.uib.no:Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
     USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/FOLDERNAME
 
-<br>  
-
-<br>  
-
-<br>  
-
-<br>  
 - Note: if you change directory (cd) to relevant folder in NeLS you do
-not need to specify the full file path, only the specific file(s) you
-want to transfer:
+  not need to specify the full file path, only the specific file(s) you
+  want to transfer:
+
+<!-- -->
 
     cd Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020
 
@@ -245,8 +240,11 @@ want to transfer:
     210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
     USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/FOLDERNAME
 
-  
-  
+<br>  
+
+<br>  
+
+<br>  
 
 # 3 SAGA
 

@@ -149,9 +149,9 @@ done
 2. Hold you mouse over your name in upper left corner
 3. Click on Connection details
 4. Click on **Download** key
- - OBS: In the new version of NeLS you will find the key under "My Profile"
-5. **Place key** in any folder on you computer and navigate there through terminal
-6. Make sure you have **correct access** to the key by running the command below. Remember to change the filename to your key. You can also find the same commands on NeLS where you downloaded the key.
+ - OBS: In the **new version** of NeLS you will find the key under `My Profile`
+5. **Place key** in any folder on you computer and navigate (cd: change directory) to this location through your terminal.
+6. Make sure you have **correct access** to the key by running the command below. Remember to adjust the code below to fit your key (add personal ID). These commands are also available on NeLS (where you donwloaded the key) and are adjusted to your specific key.
 ```
 chmod 600 PERSONAL_ID@newstor.cbu.uib.no.key
 ```
@@ -161,26 +161,32 @@ chmod 600 PERSONAL_ID@newstor.cbu.uib.no.key
 ```
 ssh -i PERSONAL_ID@newstor.cbu.uib.no.key PERSONAL_ID@newstor.cbu.uib.no
 ```
-NOTE: You might be asked if you are sure you want to continue connecting. Write "yes" and you should then become connected to NeLS
+  - NOTE: You might be asked if you are sure you want to continue connecting. Write "yes" and you should then become connected to NeLS
 \
 \
 
 8. **Transferring files to personal space in NeLS:**\
-You can transfer files to your personal space within NeLS, but it is not necessary to do this. You can transfer files directly from projects to a remote server such as SAGA.
+You can transfer files to your personal space within NeLS, but it is **not necessary** to do this. You can transfer files directly from projects to a remote server, such as SAGA.
 ```
 scp -i PERSONAL_ID@newstor.cbu.uib.no.key file-to-send-to-nels PERSONAL_ID@newstor.cbu.uib.no:Personal
 ```
 \
 
 9. **Transferring files to another remote server example:** \
-Below is an example on how to transfer a file from a project on NeLS, to a remote server such as SAGA:
+Below is an example on how to transfer a file from a project on NeLS, to a remote server, such as SAGA:
 ```
 scp -r * -i PERSONAL_ID@newstor.cbu.uib.no.key 
 PERSONAL_ID@newstor.cbu.uib.no:Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
 USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/FOLDERNAME
 ```
+<br> \
 
-Note: if you change directory (cd) to relevant folder in NeLS you do not need to specify the full file path, only the specific file(s) you want to transfer:
+<br> \
+
+<br> \
+
+<br> \
+  - Note: if you change directory (cd) to relevant folder in NeLS you do not need to specify the full file path, only the specific file(s) you want to transfer:
 ```
 cd Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020
 

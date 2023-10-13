@@ -1,0 +1,60 @@
+---
+title: ''
+---
+
+# NeLS
+
+1. Start with logging into [NeLS website](https://nels.bioinfo.no/)
+<br>
+
+2. Hold you mouse over your name in upper left corner
+<br>
+
+3. Click on Connection details
+<br>
+
+4. Click on **Download** key
+    - OBS: In the **new version** of NeLS you will find the key under `My Profile`
+<br>
+ 
+5. **Place key** in any folder on you computer and navigate (cd: change directory) to this location through your terminal.
+<br>
+
+6. Make sure you have **correct access** to the key by running the command below. Remember to adjust the code below to fit your key (add personal ID). These commands are also available on NeLS (where you donwloaded the key) and are adjusted to your specific key.
+```
+chmod 600 PERSONAL_ID@newstor.cbu.uib.no.key
+```
+<br>
+
+7. In the same directory as the key, **log in** to NeLS by using similar code as below.
+    - NOTE: You might be asked if **you are sure you want to continue connecting**. Type `yes` and you should automatically connect to NeLS
+
+```
+ssh -i PERSONAL_ID@newstor.cbu.uib.no.key PERSONAL_ID@newstor.cbu.uib.no
+```
+<br>
+
+8. **Transferring files to personal space in NeLS:**\
+You can transfer files to your personal space within NeLS, but it is **not necessary** to do this. You can transfer files directly from projects to a remote server, such as SAGA.
+```
+scp -i PERSONAL_ID@newstor.cbu.uib.no.key file-to-send-to-nels PERSONAL_ID@newstor.cbu.uib.no:Personal
+```
+<br>
+
+9.1 **Transferring files to another remote server example:** \
+Below is an example on how to transfer a file from a project on NeLS, to a remote server, such as SAGA:
+```
+scp -r * -i PERSONAL_ID@newstor.cbu.uib.no.key 
+PERSONAL_ID@newstor.cbu.uib.no:Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020/210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
+USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/FOLDERNAME
+```
+<br>
+
+9.2 If you change directory (cd) to relevant folder in NeLS you do not need to specify the full file path, only the specific file(s) you want to transfer:
+```
+cd Projects/UiB_Sandaa_VirVar_Marine_phytoplankton_NGS_2020
+
+scp -r * -i PERSONAL_ID@newstor.cbu.uib.no.key 
+210126_A00943.B.Project_Sandaa-RNA1-2020-12-04
+USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/FOLDERNAME
+```

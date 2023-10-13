@@ -5,13 +5,13 @@ Marius Saltvedt
 
 # 1 UNIX
 
-  
-  
+<br>
 
 ## 1.1 View text files
 
-Use `more` or `less` command followed by filename to view text-files  
-  
+Use `more` or `less` command followed by filename to view text-files
+
+<br>
 
 ## 1.2 Edit text files
 
@@ -20,8 +20,9 @@ Use `more` or `less` command followed by filename to view text-files
 - press `i` to insert, start writing
 - press`esc` followed by `:` to insert command
 - press `:wq` to write and quit
-- press `:q` or `:q` to quit or forcequit without saving  
-    
+- press `:q` or `:q!` to quit or forcequit without saving, respectively
+
+<br>
 
 ## 1.3 Display a nice table
 
@@ -31,13 +32,13 @@ followed by number of rows (by default its only 10 rows).
 
     <tablefile head -n 100 | column -t
 
-  
+<br>
 
 ## 1.4 See disk usage of files
 
     du -sh filename
 
-  
+<br>
 
 ## 1.5 Change filename
 
@@ -47,7 +48,7 @@ example of changing the filename of an existing file.
 
     mv file.txt new_file.txt
 
-  
+<br>
 
 ## 1.6 Copy or move files
 
@@ -68,7 +69,7 @@ exclude specific file names/extentions. Below are a few examples:
 
     rsync -av --exclude '*fq.gz' 5_star_results /cluster/work/users/nis005
 
-  
+<br>
 
 ## 1.7 Search and retrieve info
 
@@ -84,7 +85,7 @@ file.
 
     sed -n '7,10p' test.csv >> test.txt
 
-  
+<br>
 
 If you are interested in only creating a list with all file names or
 folder names from a directory you can use the `ls` command and write the
@@ -92,7 +93,7 @@ output to a text file:
 
     ls >> Out_file.txt
 
-  
+<br>
 
 ## 1.8 File order and length of files
 
@@ -111,7 +112,7 @@ can display anything in the object `files` by using the order of them
     echo "${files[0]}" #will print 1_data
     echo "${files[2]}" #will print 3_script
 
-  
+<br>
 
 ## 1.9 \# of elements
 
@@ -123,7 +124,7 @@ you can use `${#ArrayName[@]}`
     #will print out the number 3
     # Because it contains three elements (1_data 2_analysis 3_script)
 
-  
+<br>
 
 If subscript is `@` or `*`, the word expands to all members of name. By
 prefixing `#` to variable you will find length of an array (i.e number
@@ -148,7 +149,7 @@ This for-loop will the run through every element position in `files` and
 echo/print this for this position. If you also add `; echo $i;` you will
 see that `$i` is just a number and will start with i=0, then 1 and then
 2 since we only have three elements.  
-  
+<br>
 
 ## 1.10 For-loop and multiple file changes
 
@@ -163,15 +164,11 @@ extension you can just replace `cp` with `mv`.
     cp -- "$i" "${i%.csv}.txt"; 
     done
 
-  
-  
-  
+<br>
 
 ## 1.11 Common unix commands
 
-![](UNIX.jpeg)  
-  
-  
+![](UNIX.jpeg) <br><br><br>
 
 # 2 NeLS
 
@@ -347,10 +344,10 @@ script as you want within that time limit and cpu hours.
 - In the above example we can now use these aliases as commands. So when
   I type:  
 
-  - virvar, go to project folder
-  - home, go to home folder
-  - work, go to personal working environment
-  - sq, see jobs running  
+  - `virvar`, go to project folder
+  - `home`, go to home folder
+  - `work`, go to personal working environment
+  - `sq`, see jobs running  
       
 
 ## 3.7 Change group affiliation on files
@@ -362,9 +359,7 @@ another project or person. You can see group affiliation by typing
 
     chgrp -R nn9845k /cluster/projects/nn9845k/
 
-  
-  
-  
+<br><br><br>
 
 # 4 VirVar transcriptomics
 
@@ -382,9 +377,7 @@ another project or person. You can see group affiliation by typing
       
 
 - **View the first line in the zip file:**  
-  `zcat NAME.fastq.gz | head`  
-    
-    
+  `zcat NAME.fastq.gz | head` <br><br>
 
 ## 4.1 Clean Raw data
 
@@ -393,6 +386,7 @@ another project or person. You can see group affiliation by typing
   `Trim_galore` will remove adapters and primers (if present) and remove
   low quality sequences. (Trimmomatic can be run as a part of the
   Trinity!).  
+  <br>
 
 ### 4.1.1 The SAGA Script
 
@@ -428,10 +422,8 @@ another project or person. You can see group affiliation by typing
     module purge
     module load Trim_Galore/0.6.2-foss-2018b-Python-3.6.6
     trim_galore $R1 $R2 --paired -j 6 #paired to R1 and R2, Tallet 6 må være det samme som cpus per task j = jobs/cpus.
-     ESC
 
-  
-  
+<br>
 
 ### 4.1.2 For-loop
 
@@ -459,8 +451,7 @@ another project or person. You can see group affiliation by typing
   4.  Run the script in this folder (f) using the two fastq files R1 and
       R2,
   5.  Go back to the main folder
-  6.  done  
-        
+  6.  done <br>
 
 - Remember that any for-loops must start and end with `do` and `done`,
   respectively. Every command is seperated by `;` or line-shift (above
@@ -476,9 +467,7 @@ another project or person. You can see group affiliation by typing
   `trim_galore -help`  
   This might be helpful if you need to specify some parameters other
   than the standards given.  
-    
-    
-    
+  <br>
 
 ### 4.1.3 Copy files
 
@@ -492,7 +481,7 @@ another project or person. You can see group affiliation by typing
 
     rsync -avR data/Sample_*/*val* trimmed_sequences
 
-  
+<br>
 
 ### 4.1.4 Creating softlinks (shortcuts)
 
@@ -527,9 +516,7 @@ another project or person. You can see group affiliation by typing
     files called *val* in this current directory (`.`).
 8.  Change directory back to the starting folder.
 
-  
-  
-  
+<br>
 
 ## 4.2 Bowtie - Map reads to viral genome
 
@@ -551,7 +538,7 @@ another project or person. You can see group affiliation by typing
     wget https://raw.githubusercontent.com/RomainBlancMathieu/PkV-RF01/master/PkV-RF01_final.fasta
     wget https://raw.githubusercontent.com/RomainBlancMathieu/PkV-RF01/master/PkV-RF01_final.faa
 
-  
+<br>
 
 ### 4.2.1 Map to reference genome
 
@@ -568,8 +555,7 @@ another project or person. You can see group affiliation by typing
     ml Bowtie2/2.4.4-GCC-10.3.0
     bowtie2-build PkV-RF01_final.fasta PkV-RF01_final_genome
 
-  
-  
+<br>
 
 ### 4.2.2 The SAGA script
 
@@ -608,7 +594,7 @@ another project or person. You can see group affiliation by typing
     samtools index sorted.bam
     samtools view -h sorted.bam | cut -f 3,3 | grep 'PkV-RF01' | sort | uniq -c > counts.txt
 
-  
+<br>
 
 ### 4.2.3 For-loop
 
@@ -623,6 +609,8 @@ another project or person. You can see group affiliation by typing
     cd ..; 
     done
 
+<br>
+
 ### 4.2.4 Results
 
 - For each sample the results will include:
@@ -630,9 +618,9 @@ another project or person. You can see group affiliation by typing
   - **sorted.bam**: file with reads mapped/aligned to the reference
     genome
   - **counts.txt**: a simple summary of the number of reads mapping to
-    the reference  
-      
-      
+    the reference
+
+<br>
 
 ## 4.3 Kallisto - Map reads to transcriptome
 
@@ -651,9 +639,7 @@ another project or person. You can see group affiliation by typing
 - If you only have the sequence position on genome, but not the
   sequences themselves, please see section below on `R`.
 
-  
-  
-  
+<br>
 
 ### 4.3.1 Map to CDSs
 
@@ -667,8 +653,7 @@ another project or person. You can see group affiliation by typing
     ml kallisto/0.46.1-foss-2020a
     kallisto index PkV-RF01_final.fnn -i PkV-RF01_final_cds
 
-  
-  
+<br>
 
 ### 4.3.2 Softlinks
 
@@ -681,8 +666,7 @@ another project or person. You can see group affiliation by typing
 
     for f in Sample_*; do mkdir -p ./../4_kallisto/$f; REF=$(readlink -f $f); echo $REF; BACK=$(pwd); cd ./../4_kallisto/$f; ln -s $REF/*val* .; cd $BACK; done
 
-  
-  
+<br>
 
 ### 4.3.3 The SAGA script
 
@@ -721,8 +705,7 @@ another project or person. You can see group affiliation by typing
   the kallisto script. This is done by writing
   `-t "$SLURM_CPUS_PER_TASK"`
 
-  
-  
+<br>
 
 ### 4.3.4 For-loop
 
@@ -737,18 +720,17 @@ another project or person. You can see group affiliation by typing
     cd ..; 
     done
 
-  
-  
+<br>
 
 ### 4.3.5 Results
 
 - For each sample these output files are provided:
 
-  - abundance.h5: a binary file with abundance estimates (used in the R
-    analysis)
-  - abundance.tsv: a plaintext table of the abundance estimate for each
-    gene
-  - run_info.json: information about the run  
+  - `abundance.h5`: a binary file with abundance estimates (used in the
+    R analysis)
+  - `abundance.tsv`: a plaintext table of the abundance estimate for
+    each gene
+  - `run_info.json`: information about the run  
      
 
 - **The abundance file (TSV)** will display the two columns `length` and
@@ -764,21 +746,24 @@ another project or person. You can see group affiliation by typing
   efficient for a computer to read such a file compared to a normal
   text-file that we can read.  
 
-- It is also possible to set bootstrap values for kallisto  
-    
+- Note: It is also possible to set bootstrap values for kallisto
 
-- Now you can use the grep command to fish out specific genes. e.g.:
+<br>
+
+- Now you can use the `grep` command to **fish out specific genes**.
+  e.g.:
 
 <!-- -->
 
     grep -w "gene_195" Sample_*/kallisto_results/abundance.tsv
 
-  
-  
+<br>
 
-- To visualize the data from kallisto you will have to normalize the
+- To **visualize** the data from kallisto you will have to normalize the
   data. This can be done ine `R` using a package called DESeq2 (See
-  sections below with R).    
+  sections below with R).
+
+<br>
 
 ### 4.3.6 Move results up one directory
 
@@ -803,6 +788,8 @@ another project or person. You can see group affiliation by typing
     echo "${PWD}";
     cd $BACK;
     done
+
+<br>
 
 ### 4.3.7 Removing unnecessary files
 
@@ -841,8 +828,7 @@ another project or person. You can see group affiliation by typing
 
     rm -r Sample_*/kallisto_results
 
-  
-  
+<br>
 
 ### 4.3.8 Download results
 
@@ -858,12 +844,16 @@ another project or person. You can see group affiliation by typing
 
     scp -r nis005@saga.sigma2.no:/cluster/work/users/nis005/4_kallisto .
 
+<br>
+
 ## 4.4 STAR - Map reads to transcriptome
 
 - STAR is another mapper you can use as an alternative to kallisto.
 - The reason you might want to choose STAR over kallisto is that STAR is
   a **splice-aware** software that you need in order to map reads to
   eukaryotic transcriptomes (due to introns and exons).
+
+<br>
 
 ### 4.4.1 STAR database
 
@@ -914,6 +904,8 @@ another project or person. You can see group affiliation by typing
 
     STAR --runMode genomeGenerate --genomeDir --genomeFastaFiles Haptolina_ericina_var_UIO028.mainGenome.fasta --genomeSAindexNbases 9 --runThreadN $SLURM_CPUS_PER_TASK
 
+<br>
+
 ### 4.4.2 STAR slurm
 
 - Start by making softlinks of your transcriptome data, same as you did
@@ -922,6 +914,8 @@ another project or person. You can see group affiliation by typing
 <!-- -->
 
     for f in Sample_*; do mkdir -p ./../5_star_results/$f; REF=$(readlink -f $f); echo $REF; BACK=$(pwd); cd ./../5_star_results/$f; ln -s $REF/*val* .; cd $BACK; done
+
+<br>
 
 - Copy your STAR script to your `5_star_results` directory or generate a
   new with `vim star.slurm` and copy the script below. Remember to
@@ -972,6 +966,8 @@ another project or person. You can see group affiliation by typing
     printf '%dd:%dh:%02dm:%02ds\n' $(($secs/86400)) $(($secs%86400/3600)) $(($secs%3600/60)) $(($secs%60)) 
     echo "######################"
 
+<br>
+
 - Now you must run this script for each sample with another for-loop
 
 <!-- -->
@@ -983,7 +979,7 @@ another project or person. You can see group affiliation by typing
     cd ..; 
     done
 
-   
+<br><br><br>
 
 # 5 R - Normalize and visualize data
 
@@ -1022,8 +1018,7 @@ another project or person. You can see group affiliation by typing
     install.packages("BiocManager")
     BiocManager::install("INSERT_PACKAGENAME_HERE")
 
-  
- 
+<br>
 
 ## 5.1 DESeq - normalize data
 
@@ -1045,8 +1040,9 @@ another project or person. You can see group affiliation by typing
     scp -r USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/4_kallisto_results .
 
 - The `-r` tell the `scp` to copy all files and folder from the given
-  directory to current directory by the period symbol `.`.  
-   
+  directory to current directory by the period symbol `.`.
+
+<br>
 
 ### 5.1.1 Kallisto - Import dataset to R
 
@@ -1067,8 +1063,7 @@ sample names and the directories for each abundance file:
     "kallisko_results/Sample_03-a01vc/abundance.h5"
     ...
 
-  
- 
+<br>
 
 - We then make another list containing only the sample/folder name for
   each abundance file by removing the string before and after the `/`
@@ -1084,8 +1079,7 @@ sample names and the directories for each abundance file:
 
     Sample_01-a01va" "Sample_02-a01vb" "Sample_03-a01vc" ...
 
-  
- 
+<br>
 
 - Then we can link all these sample names (`samples`) to each file path
   (`files`)
@@ -1106,8 +1100,7 @@ sample names and the directories for each abundance file:
     "kallisko_results/Sample_03-a01vc/abundance.h5"
     ...
 
-  
- 
+<br>
 
 - With the file path information from `files` we can import the dataset
   by using `tximport`. `tximport` can also take other input data than
@@ -1139,8 +1132,7 @@ sample names and the directories for each abundance file:
     gene_13          780.0528        830.5036
     ...
 
-  
- 
+<br>
 
 **II. VISUALIZE PSEUDOCOUNTS**  
 1. You can visualize the pseudocounts **before** the data is normalized
@@ -1155,8 +1147,7 @@ pseudocounts
 
     heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA) # 3
 
-  
- 
+<br>
 
 **III. NORMALIZING DATA**  
 - Before we normalize the data in DESeq2, we load in a metadataset that
@@ -1165,8 +1156,7 @@ gives the experimental design:
     metadata<-readxl::read_xlsx("Metadata.xlsx") # Read in metadata
     metadata<-readxl::read_xlsx("Metadata_2.xlsx") # Read in metadata
 
-  
- 
+<br>
 
 - Next step is to **create** the DESeq2 object.
 - We define the **design** of the experiment based on the metadataset,
@@ -1181,8 +1171,7 @@ gives the experimental design:
                                     colData = metadata, #Read metadataset by above object
                                     design=~Treatment+Replicates+Timepoints) #The experimental design
 
-  
- 
+<br>
 
 - The data can now be normalized by this function:
 
@@ -1194,8 +1183,7 @@ gives the experimental design:
   expression on the data.
 - Note that this is the first step in normalization and it might not
   handle/capture really low/high input values that well. For this you
-  would need a more complex model.  
-   
+  would need a more complex model. <br>
 
 **IV. TIPS**  
 - To avoid having to run all the above commands every time you enter R,
@@ -1208,8 +1196,7 @@ used.
     save.image("all.Rdata") #save data-working environment
     load("all.Rdata") #If you have cleared environment you can just load it here!
 
-  
- 
+<br>
 
 ### 5.1.2 STAR - Import dataset to R
 
@@ -1232,8 +1219,7 @@ but the final step of normalization is the same.
 
     module load R/4.1.2-foss-2021b
 
-  
- 
+<br>
 
 **II. IMPORTING**  
 - Whether you run the R-script on your computer or on SAGA, the
@@ -1248,8 +1234,7 @@ following steps will be the same.
       install.packages("BiocManager")
     BiocManager::install("Rsubread")
 
-  
- 
+<br>
 
 Next step is to make a list of the file directory of each
 “Aligned.out.bam” file from STAR:
@@ -1289,8 +1274,7 @@ names of “fc\$counts”.
       rownames(fc$counts) <- rownames(dds) # 1
       rownames(fc$counts) <- paste0("gene_",1:nrow(fc2$counts)) # 2
 
-    
-   
+  <br>
 
 **IV. VISUALIZING**  
 - The pseudocounts can be visualized, same as for kallisto.
@@ -1299,8 +1283,7 @@ names of “fc\$counts”.
     heatmap(txi.kallisto$counts)
     heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA)
 
-  
- 
+<br>
 
 **V. NORMALIZING**  
 - The next step is to load the metadata:
@@ -1319,12 +1302,13 @@ names of “fc\$counts”.
 
 - The following sections on visualizing and extracting the data should
   now be the same for both STAR and kallisto results.  
-   
+  <br>
 
 ## 5.2 Extracting data
 
 - The data is now normalized and we can have a closer look at specific
-  time points, p-values, genes etc.
+  time points, p-values, genes etc.  
+  <br>
 
 ### 5.2.1 Comparing time points
 
@@ -1380,14 +1364,13 @@ names of “fc\$counts”.
     sum(resIHW$padj < 0.05, na.rm=TRUE)
     metadata(resIHW)$ihwResult
 
-  
- 
+<br>
 
 ## 5.3 Visualize data
 
 - The next step is to visualize the data and visually evaluate how the
   normalized data looks.  
-   
+  <br>
 
 ### 5.3.1 Mean of normalized counts
 
@@ -1407,7 +1390,7 @@ names of “fc\$counts”.
   include the control data, which should not contain much viral signals.
   Filtering out your controls should help make the plot appear evenly
   spread.  
-   
+  <br>
 
 ### 5.3.2 Normalized expressed genes
 
@@ -1445,8 +1428,7 @@ names of “fc\$counts”.
 
     plotCounts(dds, 637, intgroup=c("Replicates", "Treatment"))
 
-  
- 
+<br>
 
 ### 5.3.3 Change plot esthetics
 
@@ -1484,8 +1466,7 @@ names of “fc\$counts”.
     # + 
     #scale_y_log10(breaks=c(25,100,400))
 
-  
- 
+<br>
 
 ### 5.3.4 Display multiple plots
 
@@ -1542,8 +1523,7 @@ names of “fc\$counts”.
 
     ggsave("top9genes.pdf", width = 15, height = 15)
 
-  
- 
+<br>
 
 ### 5.3.5 Adding SE to plot
 
@@ -1592,8 +1572,7 @@ names of “fc\$counts”.
 
     ggarrange(plotlist=list_of_plots, ncol = 3, nrow = 3)
 
-  
- 
+<br>
 
 ### 5.3.6 Volcanoplot
 
@@ -1620,8 +1599,7 @@ names of “fc\$counts”.
             legend.position="right", 
             legend.title = element_blank())
 
-  
- 
+<br>
 
 ### 5.3.7 Build table
 
@@ -1633,8 +1611,7 @@ names of “fc\$counts”.
     colData(dds)
     resMFType <- results(dds, contrast=c("Timepoints","02","ar"))
 
-  
- 
+<br>
 
 ### 5.3.8 meanSdPlot
 
@@ -1648,8 +1625,7 @@ names of “fc\$counts”.
     ntd <- normTransform(dds) #Transforming data
     meanSdPlot(assay(ntd)) #plotting sd against means
 
-  
- 
+<br>
 
 ### 5.3.9 Heatmap
 
@@ -1707,6 +1683,8 @@ names of “fc\$counts”.
              #kmeans_k = 20, # 5
              annotation_col=df) # 6
 
+<br>
+
 ### 5.3.10 Principal Component Analysis (PCA)
 
 - We can run a Principal Component Analysis (PCA) to visualize the in a
@@ -1721,6 +1699,8 @@ names of “fc\$counts”.
 
     plotPCA(ntd, intgroup="Timepoints",ntop = 500) 
     plotPCA(ntd, intgroup="Replicate",ntop = 1100) #Replicate and all genes
+
+<br>
 
 ### 5.3.11 Excluding the control
 
@@ -1775,6 +1755,8 @@ names of “fc\$counts”.
 
     plotPCA(ntd_vir, intgroup="Timepoints",ntop = 1100)
 
+<br><br><br>
+
 # 6 R - Extract genome sequences from annotations
 
 - Introduction to stringr:
@@ -1800,8 +1782,7 @@ names of “fc\$counts”.
 
     genome_seq.df <- read_lines("PkV-RF02_v2.fasta")
 
-  
-  
+<br>
 
 - Next step is to isolate the numbers inside each row containing the CDS
   regions. Below we use the function `separate` to do this, and since we
@@ -1827,8 +1808,7 @@ names of “fc\$counts”.
       separate(col=CDS_regions, into=c( "Gene","Nr", "Gmark", "Hmm", "aa", "pos_neg", "from", "to")) %>% 
       select(c("from", "to"))
 
-  
-  
+<br>
 
 - Now we have isolated the CDS regions into one table and we can look
   into the genome sequence. To start with you should check that he whole
@@ -1853,6 +1833,8 @@ names of “fc\$counts”.
       #} #end of if
     }
 
+<br>
+
 1.  Empty string, so we can use it to add strings to it
 2.  for every nr “i” from 2 (excludes heading) to total number of lines
     in genome_seq.df + 1 (to include last line)
@@ -1862,8 +1844,7 @@ names of “fc\$counts”.
 5.  save this concatenated string to genome_clean so it can be used in
     the next loop in step 4.
 
-  
-  
+<br>
 
 - Now we have a continuous genome sequence and the table with CDS
   regions/positions. In this step we will make an fnn file that contains
@@ -1893,8 +1874,7 @@ names of “fc\$counts”.
 6.  View output
 7.  Write to file
 
-  
-  
+<br><br><br>
 
 # 7 GIT
 
@@ -1906,6 +1886,8 @@ names of “fc\$counts”.
 <!-- -->
 
     git clone https://github.com/krabberod/VirVar_transcriptomes.git
+
+<br>
 
 ## 7.2 Clone git wiki page
 
@@ -1924,6 +1906,8 @@ do the following:
     git add .
     git commit -m "new files"
     git push
+
+<br>
 
 ## 7.3 Removing previous commits
 
@@ -1952,8 +1936,9 @@ do the following:
 
   
 
-- OR <a href="https://sethrobertson.github.io/GitFixUm/fixup.html\"
-  class="uri">https://sethrobertson.github.io/GitFixUm/fixup.html\</a>  
+- OR check out <https://sethrobertson.github.io/GitFixUm/fixup.html>
+
+<br>
 
 - **Removing an entire commit**  
   I call this operation “cherry-pit” since it is the inverse of a
@@ -1980,7 +1965,9 @@ do the following:
   commits and manually re-merge the “bad” merges. Or you can just suffer
   with the inappropriate topology (perhaps creating fake merges git
   merge –ours otherbranch so that subsequent development work on those
-  branches will be properly merged in with the correct merge-base).    
+  branches will be properly merged in with the correct merge-base).
+
+<br><br><br>
 
 # 8 Other notes
 

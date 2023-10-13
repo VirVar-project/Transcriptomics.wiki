@@ -1,0 +1,126 @@
+---
+title: ''
+---
+
+
+# UNIX
+<br>
+
+## View text files\
+Use `more` or `less` command followed by filename to view text-files
+
+<br>
+
+## Edit text files\
+`vim` to edit text file \
+
+  - press `i` to insert, start writing
+  - press`esc` followed by `:` to insert command
+  - press `:wq` to write and quit
+  - press `:q` or `:q!` to quit or forcequit without saving, respectively
+
+<br>
+
+## Display a nice table\
+`column -t` will help display a nice table, but if it is a long table you can choose to display only some of it by using the `head` command, followed by number of rows (by default its only 10 rows). 
+```
+<tablefile head -n 100 | column -t
+```
+<br>
+
+## See disk usage of files\
+```
+du -sh filename
+```
+<br>
+
+## Change filename\
+You can use the `mv` command to both just change filename, and use it to mve files from one location to another. Below I have just shown an example of changing the filename of an existing file.
+```
+mv file.txt new_file.txt
+```
+<br>
+
+## Copy or move files
+You can copy and/or move files by using `cp` or `mv`, respectively. To move a file you write `mv file1 /this/folder/directory`. You do the exact same for copying, where you start with the command and specify what file you want to copy and where you want to copy it to `cp file1 /this/folder/directory`. If you only want to copy certain files within many folders, but keep the folder structure you must add `--parents`. You can also use another copy function `rsync` to also exclude specific file names/extentions. Below are a few examples:
+```
+mv 4_kallisto /cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033
+
+cp 4_kallisto /cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033
+
+cp --parents 5_star_results/Sample_*/Aligned.out.bam /cluster/work/users/nis005
+
+rsync -av --exclude '*fq.gz' 5_star_results /cluster/work/users/nis005
+```
+<br>
+
+## Search and retrieve info\
+There are several ways you can search and retrieve specific information from a file, but the `grep` command is commonly used. If you want specific row numbers you can use `sed`. You can save the results to another textfile by using `search > filename`. However, this will overwrite anything existing in this file. You can append the search to this file by using two `>>` instead.\
+
+This find line 7 to 10 in the test.csv file and then append to test.txt file.
+```
+sed -n '7,10p' test.csv >> test.txt
+```
+<br>
+
+If you are interested in only creating a list with all file names or folder names from a directory you can use the `ls` command and write the output to a text file:
+```
+ls >> Out_file.txt
+```
+<br>
+
+## File order and length of files\
+While being in a directory you can save everything in that directory as an object. Below we have called that object `files`, where the `(*)` symbolise to save everything in `pwd`. To call this object you must use `$` prior to the name. Any element of an array may be referenced using following syntax: `${ArrayName[subscript]}`. You can also make up an array `ArrayName=("element 1" "element 2" "element 3")`. Lets imagine that `files` contain `files=("1_data" "2_analysis" "3_script")`. Now we can display anything in the object `files` by using the order of them (starting with 0 as the first element).
+```
+files=(*)
+
+echo "${files[0]}" #will print 1_data
+echo "${files[2]}" #will print 3_script
+```
+<br>
+
+## # of elements\
+If you need to know how many elements that are present in your object you can use `${#ArrayName[@]}`
+```
+echo ${#files[@]} 
+
+#will print out the number 3
+# Because it contains three elements (1_data 2_analysis 3_script)
+```
+<br>
+
+If subscript is `@` or `*`, the word expands to all members of name. By prefixing `#` to variable you will find length of an array (i.e number of elements). Now we can use bash for loop to read or print values from `$files`:
+
+```
+# define it
+files=("1_data" "2_analysis" "3_script")
+ 
+# get length of $distro array
+len=${#files[@]}
+ 
+# Use bash for loop 
+for (( i=0; i<$len; i++ )); do echo "${files[$i]}" ; done
+
+# Print from for-loop
+1_data
+2_analysis
+3_script
+```
+This for-loop will the run through every element position in `files` and echo/print this for this position. If you also add `; echo $i;` you will see that `$i` is just a number and will start with i=0, then 1 and then 2 since we only have three elements.\
+<br>
+
+## For-loop and multiple file changes\
+Create a for-loop that makes changes to all files in a folder:\
+
+This for-loop will find all csv files, copy this csv file and change the file extension to txt instead while keeping the original name of the file. If you want to just replace the original file with the new extension you can just replace `cp` with `mv`.
+```
+for i in *.csv; do 
+cp -- "$i" "${i%.csv}.txt"; 
+done
+```
+<br>
+
+
+## Common unix commands\
+
+![](UNIX.jpeg)

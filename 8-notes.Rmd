@@ -1,0 +1,33 @@
+---
+title: ''
+---
+
+# Other notes
+
+- Final step prior to analysis in R is to unzip the kallisto files
+
+- DESeq do normalization of samples
+
+
+- Substract the virus mapping reads from the complete reads to get all host reads\
+See differences of host reads between infected vs control
+
+
+- samtools go into manual, to change mapping cutoff, do not need to rerun analysis\
+- sam file textfile (larger file)\
+- bam file compressed samfile, only readable by machine\
+
+- RDA to explain the variation over time, or night vs day etc.
+
+
+- Combat-seq
+R package to normalize data when for instance you have data that are not from the same experiment or the data between replicates is "bulky". For instance we should use this package if we want to compare data from two different infection experiment.
+https://github.com/zhangyuqing/ComBat-seq
+
+- WGCNA: weighted gene co-expression network analyses. Can be used to correlate genes.
+- Google WGCNA with DeSeq2, to use the normalized data from Deseq2.
+- WGCNA can also normalize data, but should be avoided as it is better to use the already normalized data from DESeq2
+- Possibly generate a table that can be used in network analysis in `cytoscape`
+- Look into `exportNetworkToCytoscape` in WGCNA
+
+

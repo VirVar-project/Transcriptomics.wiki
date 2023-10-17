@@ -490,3 +490,8 @@ cd ..;
 done
 ```
 
+### Download results
+
+To download the star result, we recommend first deleting unneccessarry files (as some can be quite large) before you download. See sections `4.3.7 Remove files (before download)` and `4.3.8 Download results`. 
+
+

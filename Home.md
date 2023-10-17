@@ -1014,6 +1014,12 @@ another project or person. You can see group affiliation by typing
     cd ..; 
     done
 
+### 4.4.3 Download results
+
+To download the star result, we recommend first deleting unneccessarry
+files (as some can be quite large) before you download. See sections
+`4.3.7 Remove files (before download)` and `4.3.8 Download results`.
+
 <br><br><br>
 
 # 5 R - Normalize and visualize data
@@ -1076,6 +1082,10 @@ another project or person. You can see group affiliation by typing
   from Saga and onto your own computer. Below is an example of
   downloading the results from `Kallisto`, but remember to change to
   your own **username** and correct **file path**.
+
+- **OBS**: It might be necessary to remove certain files before
+  download, as some files can be quite big. Please see sections
+  `4.3.7 Remove files (before download)` and `4.3.8 Download results`.
 
 <!-- -->
 

@@ -15,7 +15,7 @@ title: ''
 - In the following sections we will use the file `Metadata_2.xlsx` that contains the metadata of experiment 1 with He028 infected with PkV RF01.
 
 - Start by loading all necessary packages.
-```
+```{r, eval=FALSE}
 library("tximport")
 library("DESeq2")
 library("tximportData")
@@ -28,8 +28,10 @@ library("readxl")
 library("rhdf5")
 library("apeglm")
 ```
+<br>
+
 - If installation of packages is required, use the command below and enter the packages that are missing in your library.
-```
+```{r, eval=FALSE}
 if (!requireNamespace("BiocManager", quietly = TRUE))
 install.packages("BiocManager")
 BiocManager::install("INSERT_PACKAGENAME_HERE")
@@ -45,6 +47,7 @@ BiocManager::install("INSERT_PACKAGENAME_HERE")
 - The **import** steps are slightly **different** between `Kallisto` and `STAR`, but the rest of the analyses should be the same.
 
 - First we must **download** the results from `Kallisto` and/or `STAR` from Saga and onto your own computer. Below is an example of downloading the results from `Kallisto`, but remember to change to your own **username** and correct **file path**.
+
 - **OBS**: It might be necessary to remove certain files before download, as some files can be quite big. Please see sections `4.3.7 Remove files (before download)` and `4.3.8 Download results`. 
 ```
 scp -r USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/4_kallisto_results .
@@ -61,7 +64,7 @@ scp -r USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/transcriptomics/1_PkVRF
 
 - In order to do this we have to make a **list** of all the **sample names** and the **directories** for each abundance file:
 
-```
+```{r, eval=FALSE}
 files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
 ```
 <br>
@@ -76,9 +79,10 @@ files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
 <br>
 
 - We then make a separate list containing only the sample/folder name for each abundance file by removing the string (or letters) before and after the `/` symbol:
-```
+```{r, eval=FALSE}
 samples <- str_remove(files, "/abundance.h5") %>% str_remove("kallisko_results/")
 ```
+<br>
 
 - This list will look like this:
 ```
@@ -88,9 +92,11 @@ Sample_01-a01va" "Sample_02-a01vb" "Sample_03-a01vc" ...
 
 
 - Then we can link all these sample names (`samples`) to each file path (`files`)
-```
+```{r, eval=FALSE}
 names(files) <- samples
 ```
+<br>
+
 - And `files` should look like this:
 ```
 Sample_01-a01va
@@ -104,10 +110,12 @@ Sample_03-a01vc
 <br>
 
 - With the file path information from `files`, we can import the dataset by using the package `tximport`. `tximport` can also take other input data than Kallisto. Please see `?tximport` for full documentation.
-```
+```{r, eval=FALSE}
 txi.kallisto <- tximport(files, type = "kallisto", 
                          txOut = TRUE, ignoreAfterBar = T)
 ```
+<br>
+
 - `txi.kallisto` contains all sample names, genes and their abundances, and should look like this:
 ```
 Sample_01-a01va Sample_02-a01vb Sample_03-a01vc ...
@@ -130,9 +138,12 @@ gene_13          780.0528        830.5036
 
 **II. VISUALIZE PSEUDOCOUNTS**\
 1. You can visualize the pseudocounts **before** the data is normalized by using the base heatmap in R.
+
 2. You can also look at clustering based on similarities of expression levels. This can be done by excluding `Colv` and `Rowv`.
+
 3. Additionally you can look at abundances instead of pseudocounts
-```
+
+```{r, eval=FALSE}
 heatmap(txi.kallisto$counts, Colv=NA, Rowv = NA) # 1
 
 heatmap(txi.kallisto$counts) # 2
@@ -142,11 +153,13 @@ heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA) # 3
 <br>
 
 **III. NORMALIZING DATA**\
-- Before we normalize the data in DESeq2, we load in a metadataset that gives the experimental design:
+- Before we normalize the data in `DESeq2`, we load in a metadataset that gives the experimental design:\
+
+```{r, eval=FALSE}
+metadata<-readxl::read_xlsx("Metadata.xlsx") # Read in metadata (old version)
+metadata<-readxl::read_xlsx("Metadata_2.xlsx") # Read in metadata (new version)
 ```
-metadata<-readxl::read_xlsx("Metadata.xlsx") # Read in metadata
-metadata<-readxl::read_xlsx("Metadata_2.xlsx") # Read in metadata
-```
+
 <br>
 
 - Next step is to **create** the DESeq2 object.
@@ -155,7 +168,7 @@ metadata<-readxl::read_xlsx("Metadata_2.xlsx") # Read in metadata
   - Treatment, Replicate and Timepoints
   
 - DESeq will automatically detect and treat replicates as replicates and will also make the data normalized per library.
-```
+```{r, eval=FALSE}
 dds <- DESeqDataSetFromTximport(txi.kallisto, #the imported abundance files
                                 colData = metadata, #Read metadataset by above object
                                 design=~Treatment+Replicates+Timepoints) #The experimental design
@@ -163,16 +176,18 @@ dds <- DESeqDataSetFromTximport(txi.kallisto, #the imported abundance files
 <br>
 
 - The data can now be normalized by this function:
-```
+```{r, eval=FALSE}
 dds <- DESeq(dds)
 ```
+<br>
+
 - The function uses generalized linear model to do differential expression on the data.
 - Note that this is the first step in normalization and it might not handle/capture really low/high input values that well. For this you would need a more complex model.\
 <br>
 
 **IV. TIPS**\
 - To avoid having to run all the above commands every time you enter R, you can save the dataset instead. There are two methods that can be used.
-```
+```{r, eval=FALSE}
 saveRDS(dds, "dds.rds") # so you can load this datamatrix 
 
 #OR you can save Rdata (everything stored in the R-Environment):
@@ -189,6 +204,8 @@ load("all.Rdata") #If you have cleared environment you can just load it here!
 ```
 srun --account=nn9845k --mem-per-cpu=10G --time=10:00:00 --cpus-per-task=8 --pty bash -i
 ```
+<br>
+
 - Once the job has gone through the queue you can load R on SAGA:
 ```
 module load R/4.1.2-foss-2021b
@@ -200,7 +217,7 @@ module load R/4.1.2-foss-2021b
 
 - You start by loading `library("Rsubread")`
 - If library is **not** installed, please run:
-```
+```{r, eval=FALSE}
 if (!require("BiocManager", quietly = TRUE))
   install.packages("BiocManager")
 BiocManager::install("Rsubread")
@@ -208,32 +225,38 @@ BiocManager::install("Rsubread")
 <br>
 
 Next step is to make a list of the file directory of each "Aligned.out.bam" file from STAR:
-```
+```{r, eval=FALSE}
 files <- list.dirs("star_bam_results") %>% .[-1] %>% file.path(.,"Aligned.out.bam")
 ```
+<br>
 
 - We use featureCounts to read the in both the annotation file and all the "Aligned.out.bam" files:
-```
+```{r, eval=FALSE}
 fc <- featureCounts(files,
                     annot.ext = "star_bam_results/PkV-RF01_final.gtf", 
                     isGTFAnnotationFile = TRUE,
                     isPairedEnd = TRUE)
 ```
+<br>
 
 **III. RENAMING**\
 - To make the data easier to interpret we can rename the rownames and column names to more logical names.
+
 - Instead of every column names being the full file path, we can rename it to just the file name.
-- The command below will remove the folder name "star_bam_result" and the file name "Aligned.out.bam" and contain only the unique file name "Sample_XX...". Then it will take this list and apply it to all column names of "fc$counts".
-```
+
+- The command below will remove the folder name `star_bam_result` and the file name `Aligned.out.bam` and contain only the unique file name `Sample_XX...`. Then it will take this list and apply it to all column names of `fc$counts`.
+
+```{r, eval=FALSE}
 samples <- str_remove(files, "/Aligned.out.bam") %>% str_remove("star_bam_results/")
 
 colnames(fc$counts) <- samples
 ```
+<br>
 
 - We can also change row names to its specific gene number. We can do this either: 
   1. by using the rownames from the kallisto dataset
   2. **or** we can manually insert gene numbers as shown below.
-```
+```{r, eval=FALSE}
 rownames(fc$counts) <- rownames(dds) # 1
 rownames(fc$counts) <- paste0("gene_",1:nrow(fc2$counts)) # 2
 ```
@@ -241,7 +264,7 @@ rownames(fc$counts) <- paste0("gene_",1:nrow(fc2$counts)) # 2
 
 **IV. VISUALIZING**\
 - The pseudocounts can be visualized, same as for kallisto.
-```
+```{r, eval=FALSE}
 heatmap(txi.kallisto$counts, Colv=NA, Rowv = NA)
 heatmap(txi.kallisto$counts)
 heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA)
@@ -250,12 +273,14 @@ heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA)
 
 **V. NORMALIZING**\
 - The next step is to load the metadata:
-```
+
+```{r, eval=FALSE}
 metadata <- readxl::read_xlsx("Metadata_2.xlsx")
 ```
+<br>
 
 - Now you can create the DESeq object and normalize the data:
-```
+```{r, eval=FALSE}
 dds <- DESeqDataSetFromMatrix(fc$counts, 
                               colData = metadata, 
                               design=~Treatment+Replicates+Timepoints)
@@ -272,33 +297,42 @@ dds <- DESeq(dds)
 
 ### Comparing time points
 - We can start by comparing different time points and we therefor import the comparisons based on the design from the metadata
-```
+```{r, eval=FALSE}
 resultsNames(dds)
 ```
+<br>
+
 - Now we pick two timepoints we want to compare based on the above list e.g. "Timepoints_13_vs_0". This will generate a list with all genes and show whether or not these are differentially expressed based on the p-values
-```
+```{r, eval=FALSE}
 res <- results(dds, name = "Timepoints_13_vs_0")
 res
 ```
+<br>
+
 - Next we can log form data to remove any extreme values (both high and low).
-```
+```{r, eval=FALSE}
 resLFC <- lfcShrink(dds, coef="Timepoints_13_vs_01", type="apeglm")
 resLFC
 ```
+<br>
+
 - Then we can reorder these results to show the smallest p-values at top and compare `resLFC` with `res`. Note that these are the most differentially expressed genes between time point 0 and 13
-```
+```{r, eval=FALSE}
 resOrdered <- res[order(res$pvalue),]
 resOrdered_2 <- resLFC[order(resLFC$pvalue),]
 ```
+<br>
+
 - We can also see how many adjusted p-values that were less than 0.01
-```
+```{r, eval=FALSE}
 sum(res$padj < 0.01, na.rm=TRUE)
 sum(resLFC$padj < 0.01, na.rm=TRUE)
 ```
+<br>
 
 - Additionally it is possible to apply custom functions for performing independent filtering and p-value adjustment using `results`.
 - Below we add `Independent Hypothesis Weighting` (ihw) as filtering:
-```
+```{r, eval=FALSE}
 resIHW <- results(dds, filterFun=ihw)
 summary(resIHW)
 sum(resIHW$padj < 0.05, na.rm=TRUE)
@@ -314,34 +348,39 @@ metadata(resIHW)$ihwResult
 - We can use a simple helper function that makes a so-called "MA-plot", i.e. a scatter plot of log2 fold changes (on the y-axis) versus the mean of normalized counts (on the x-axis).
 
 - Below we plot both the `res` data and the log formed data `resLFC`
-```
+```{r, eval=FALSE}
 plotMA(res, ylim=c(-2,2)) # Scewed because only looking at viral data, should filter out control
 plotMA(resLFC, ylim=c(-2,2))
 ```
+<br>
+
 - If the data looks skewed it is likely because you only look at part of the data. E.g. if you look at the viral transcriptome it will also include the control data, which should not contain much viral signals. Filtering out your controls should help make the plot appear evenly spread.\
 <br>
 
 ### Normalized expressed genes
 - Next we can look at specific genes and how the expression changes over time or compare treatments or replicates.
 - We start by plotting the gene that changes the most over time (lowest p-value).
-```
+```{r, eval=FALSE}
 plotCounts(dds, gene=which.min(res$padj), intgroup="Timepoints")
 ```
+<br>
 
 - We can also input a specific gene number to see how the normalized expressed gene changes over time. Below we looked at genes 892, 940 and 637.
-```
+```{r, eval=FALSE}
 plotCounts(dds, 892, intgroup="Timepoints")
 plotCounts(dds, 940, intgroup="Timepoints")
 plotCounts(dds, 637, intgroup="Timepoints")
 ```
+<br>
 
 - To compare treatments of a specific gene you just change "Timepoints" with "Treatment". Below compare control with infected culture using gene 637.
-```
+```{r, eval=FALSE}
 plotCounts(dds, 637, intgroup="Treatment")
 ```
+<br>
 
 - You can also include multiple parameters such as both `Treatment` and `Replicates`
-```
+```{r, eval=FALSE}
 plotCounts(dds, 637, intgroup=c("Replicates", "Treatment"))
 ```
 <br>
@@ -350,7 +389,7 @@ plotCounts(dds, 637, intgroup=c("Replicates", "Treatment"))
 
 - To make your plot look better visually you can use a package called `ggplot2`.
 - We start by saving the previous plot to an object and add this to `ggplot`. Below we show example of the most differentially expressed gene and a specific gene (gene_637).
-```
+```{r, eval=FALSE}
 p1 <- plotCounts(dds, gene=which.min(res$padj), intgroup="Timepoints", 
                 returnData=TRUE)
                 
@@ -361,10 +400,11 @@ ggplot(p1, aes(x=Timepoints, y=count)) + #swap p1 with p2 to see other plot
   geom_point(position=position_jitter(w=0.1,h=0.0)) + 
   scale_y_log10(breaks=c(25,100,400))
 ```
+<br>
 
 - We can build further to these plots by adding color to treatment.
 - We need to load two packages `ggeasy` and `ggpubr`.
-```
+```{r, eval=FALSE}
 library("ggeasy")
 library("ggpubr")
 ggplot(p1 , aes(x=Timepoints, y=count, color = factor(Treatment))) + # Can change Treatment to Replicate
@@ -383,19 +423,22 @@ ggplot(p1 , aes(x=Timepoints, y=count, color = factor(Treatment))) + # Can chang
 - You can use a for-loop to display multiple plots. Below we exemplify this by displaying a matrix of 9 plots side by side of 9 different genes.
 - First we must make a list of the genes of interest. We show example of using the top 9 most differentially expressed genes and a selection of genes.
 - We use the ordered genes (`resOrdered`) and extract all the gene numbers in chronological order from most to least differentially expressed.
-```
+```{r, eval=FALSE}
 ordered_genes <- rownames(resOrdered) %>% 
   str_split_fixed("_",2) %>% .[,2] %>%  as.numeric()
   
 genes_of_interest <- ordered_genes[1:9] # Change to e.g. 10:19 to get the next 9 genes in the ordered list
 ```
+<br>
+
 - To select specific genes you simply make a data frame with these genes. Here we picked the four genes 32, 556, 25 and 50
-```
+```{r, eval=FALSE}
 genes_of_interest_2 <-  c(32,556,25,50)
 ```
+<br>
 
 - Now we can create a list of our plots, and we do this by first creating an empty list followed by the for-loop that generates the desired plots and add them chronological to this list.
-```
+```{r, eval=FALSE}
 list_of_plots <-list()
 
 for(i in 1:length(genes_of_interest))
@@ -413,8 +456,10 @@ for(i in 1:length(genes_of_interest))
 ### Change the ncol and nrow if you have more/less plots
 ggarrange(plotlist=list_of_plots, ncol = 3, nrow = 3)
 ```
+<br>
+
 - You can save this plot by using ggsave
-```
+```{r, eval=FALSE}
 ggsave("top9genes.pdf", width = 15, height = 15)
 ```
 <br>
@@ -422,12 +467,14 @@ ggsave("top9genes.pdf", width = 15, height = 15)
 ### Adding SE to plot
 - We can calculate the mean of the replicates and display standard error as error bars in the plot. For this we need to load `Rmisc`.
 - We use a function called summarySE on our data and define column name of the variable (gene count) and which columns that can be grouped (Time and Treatment).
-```
+```{r, eval=FALSE}
 library(Rmisc)
 p1.1 <- p1 %>% summarySE(measurevar="count", groupvars=c("Timepoints","Treatment"))
 ```
+<br>
+
 - Now we can plot the data with SE and we only need to add one function to the plot called `geom_errorbar()`.
-```
+```{r, eval=FALSE}
 ggplot(p1.1 , aes(x=Timepoints, y=count, color = factor(Treatment))) + # Can change Treatment to Replicate
   geom_point() +
   geom_errorbar(aes(ymin=count-se, ymax=count+se, color = Treatment), width=1) +
@@ -435,9 +482,10 @@ ggplot(p1.1 , aes(x=Timepoints, y=count, color = factor(Treatment))) + # Can cha
   ggtitle(paste("Gene xxx")) +
   theme_classic() #Optional to make the plot look nicer
 ```
+<br>
 
 - We can SE to the matrix of plots using the for-loop as previously shown
-```
+```{r, eval=FALSE}
 list_of_plots <-list()
 
 for(i in 1:length(genes_of_interest))
@@ -461,7 +509,7 @@ ggarrange(plotlist=list_of_plots, ncol = 3, nrow = 3)
 - It is possible to display the log2 fold change in gene expression against its adjusted p-value. Note that the y-axis (-log10(padj)) is inverse, meaning the higher the value, the more differentially expressed the gene is.
 - The plot should display a nice correlation between log2 fold change and adjusted p-value. 
 
-```
+```{r, eval=FALSE}
 df <- resOrdered %>% as.data.frame()
 
 ggplot(df, (aes(x = log2FoldChange, y = -log10(padj)))) +
@@ -481,7 +529,7 @@ ggplot(df, (aes(x = log2FoldChange, y = -log10(padj)))) +
 ### Build table
 - Reading the data you can include an additional argumen that specifies what comparison to extract from the object to build a results table.
 
-```
+```{r, eval=FALSE}
 colData(dds)
 resMFType <- results(dds, contrast=c("Timepoints","02","ar"))
 ```
@@ -490,7 +538,7 @@ resMFType <- results(dds, contrast=c("Timepoints","02","ar"))
 ### meanSdPlot
 - You can evaluate the data by plotting the row standard deviations versus the row means.
 - You have to start by transforming the DESeq2 matrix to a format that is possible to plot.
-```
+```{r, eval=FALSE}
 ntd <- normTransform(dds) #Transforming data
 meanSdPlot(assay(ntd)) #plotting sd against means
 ```
@@ -506,7 +554,7 @@ meanSdPlot(assay(ntd)) #plotting sd against means
   3. We can also use **all** genes, but cluster using k-means and selecting all genes
   4. and finally make a metadata overview for `pheatmap`
 
-```
+```{r, eval=FALSE}
 select <- order(rowMeans(counts(dds,normalized=TRUE)), # 1
                 decreasing=TRUE)[1:20] # 2
                 
@@ -515,6 +563,7 @@ select.all <- order(rowMeans(counts(dds,normalized=TRUE)), # 3
                 
 df <- as.data.frame(colData(dds)[,c("Replicates","Timepoints")]) # 4
 ```
+<br>
 
 - Now we can display the heatmap and adjust the following:
   1. Reads in the transformed data from previous section `ntd` and extracts only the top 20 genes from the object `select`. Here we can change `select` with `select.all`, but the we also must add k-means (see point 5). We can also change `select` with `gene_of_interest`, which we created earlier. This will show the most differentially expressed genes instead of the most expressed genes.
@@ -524,7 +573,7 @@ df <- as.data.frame(colData(dds)[,c("Replicates","Timepoints")]) # 4
   5. If you use object `select.all` there are too many genes for R to handle and we must cluster the genes using `kmeans_k`. The number can be set to the desired number of clusters.
   6. Annotation names from the recently created metadata `df`
 
-```
+```{r, eval=FALSE}
 pheatmap(assay(ntd)[select,], # 1
          cluster_rows=FALSE, # 2
          show_rownames=TRUE, # 3
@@ -538,7 +587,7 @@ pheatmap(assay(ntd)[select,], # 1
 - We can run a Principal Component Analysis (PCA) to visualize the in a simpler format. You must define the dataset `ntd`, the intgroup that is the group and can be `Timepoints`, `Replicate`, `Treatment` etc, and you must define ntop that is the number of top genes to use for principal components, selected by highest row variance.
 - You should hopefully see a clustering of early, mid and late expressed genes. If so you can make an elipse around the different time phases.
 
-```
+```{r, eval=FALSE}
 plotPCA(ntd, intgroup="Timepoints",ntop = 500) 
 plotPCA(ntd, intgroup="Replicate",ntop = 1100) #Replicate and all genes
 ```
@@ -546,21 +595,26 @@ plotPCA(ntd, intgroup="Replicate",ntop = 1100) #Replicate and all genes
 
 ### Excluding the control
 - We can remove the control from our sample and subset only to the infected cultures. This is done by looking for "v" in our metadata:
-```
+```{r, eval=FALSE}
 dds_vir <- dds[, dds$Treatment %in% "v"]
 ```
+<br>
+
 - It is also possible to extract specific timepoints using the above command:
-```
+```{r, eval=FALSE}
 dds_01_and_14 <- dds[, dds$Timepoints %in% c("01", "14")]
 ```
+<br>
+
 - We can also exclude the resistant cultures `ar` from our dataset and `dds_vir` will now only contain infected cultures in the active infection cycle:
-```
+```{r, eval=FALSE}
 `%notin%` <- Negate(`%in%`)
 dds_vir<-dds_vir[, dds_vir$Timepoints %notin% "ar"]
 ```
+<br>
 
 - Now we can run all of the above analyses and plots, but without the data from controls and resistant cultures.
-```
+```{r, eval=FALSE}
 resultsNames(dds_vir)
 res_vir <- results(dds_vir, name = "Timepoints_13_vs_01")
 resLFC_vir <- lfcShrink(dds_vir, coef="Timepoints_13_vs_01", type="apeglm")

@@ -12,7 +12,7 @@ title: ''
 
 - Then you must load the full sequence genome and the data sheet where you have your CDS sequence position numbers. You might have an excel sheet containing a column with gene number, sequence position, pos/neg strand etc like this: `gene_1|GeneMark.hmm|629_aa|-|2|1888`. Here you will find the sequence position starts at 2 and ends at 1888. You need to save this excel sheet as a csv file in order for R to read it properly. Below I have shown this together with selecting only the column that contains the neccessary info about the CSD regions.
 
-```
+```{r, eval=FALSE}
 annotation.df <- read.csv("PkVRF02.csv", sep=";") %>% select(CDS_regions)
 
 genome_seq.df <- read_lines("PkV-RF02_v2.fasta")
@@ -30,7 +30,7 @@ genome_seq.df <- read_lines("PkV-RF02_v2.fasta")
 7. from - `2`
 8. to - `1888`
 
-```
+```{r, eval=FALSE}
 position.df <- annotation.df %>% 
   separate(col=CDS_regions, into=c( "Gene","Nr", "Gmark", "Hmm", "aa", "pos_neg", "from", "to")) %>% 
   select(c("from", "to"))
@@ -39,7 +39,7 @@ position.df <- annotation.df %>%
 
 - Now we have isolated the CDS regions into one table and we can look into the genome sequence. To start with you should check that he whole genome sequence is listed as one continuous line or string. Often the sequence will listed over multiple lines with a `line shift` and then you will need to remove this `line shift` in order to easily access the position on the whole sequence. We can remove all line shifts by using a for-loop where we will go into every line and save/concatenate it as a continuous string/line.
 
-```
+```{r, eval=FALSE}
 #nchar()
 #str_length()
 #str_sub(x, from, to)
@@ -64,7 +64,7 @@ for (i in 2:(length(genome_seq.df)+1) ) {                     #2
 
 - Now we have a continuous genome sequence and the table with CDS regions/positions. In this step we will make an fnn file that contains the name of the the sequence followed by the nucleotide sequence itself.
 
-```
+```{r, eval=FALSE}
 PkV_cds = ""                                                                          #1
 for (p in 1:(nrow(position.df) )) {                                                   #2
   temp.2 <- paste(PkV_cds, ">", annotation.df[p,1], " >PkV-RF02", "\n", sep = "")     #3

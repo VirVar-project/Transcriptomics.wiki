@@ -850,6 +850,10 @@ another project or person. You can see group affiliation by typing
 
     rm -r Sample_*/kallisto_results
 
+    ## Optional command
+    ## Run command if you did not exclude these files using rsync:
+    rm Sample_*/*fq.gz
+
 <br>
 
 ### 4.3.8 Download results
@@ -1088,9 +1092,9 @@ BiocManager::install("INSERT_PACKAGENAME_HERE")
   `STAR`, but the rest of the analyses should be the same.
 
 - First we must **download** the results from `Kallisto` and/or `STAR`
-  from Saga and onto your own computer. Below is an example of
-  downloading the results from `Kallisto`, but remember to change to
-  your own **username** and correct **file path**.  
+  from Saga and onto your own computer (if you haven’t already). Below
+  is an example of downloading the results from `Kallisto`, but remember
+  to change to your own **username** and correct **file path**.  
   <br>
 
 <!-- -->
@@ -1100,7 +1104,7 @@ BiocManager::install("INSERT_PACKAGENAME_HERE")
 - The `-r` tell the `scp` to copy all files and folder from the given
   directory to current directory by the period symbol `.`.
 
-- **OBS**: It might be necessary to remove certain files before
+- **OBS**: It might be necessary to remove certain files **before**
   download, as some files can be quite big. Please see sections
   `4.3.7 Remove files (before download)` and `4.3.8 Download results`.
 

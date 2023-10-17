@@ -50,7 +50,7 @@ BiocManager::install("INSERT_PACKAGENAME_HERE")
 
 - The **import** steps are slightly **different** between `Kallisto` and `STAR`, but the rest of the analyses should be the same.
 
-- First we must **download** the results from `Kallisto` and/or `STAR` from Saga and onto your own computer. Below is an example of downloading the results from `Kallisto`, but remember to change to your own **username** and correct **file path**.\
+- First we must **download** the results from `Kallisto` and/or `STAR` from Saga and onto your own computer (if you haven't already). Below is an example of downloading the results from `Kallisto`, but remember to change to your own **username** and correct **file path**.\
 <br>
 
 ```
@@ -58,7 +58,7 @@ scp -r USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/transcriptomics/1_PkVRF
 ```
 - The `-r` tell the `scp` to copy all files and folder from the given directory to current directory by the period symbol `.`.
 
-- **OBS**: It might be necessary to remove certain files before download, as some files can be quite big. Please see sections `4.3.7 Remove files (before download)` and `4.3.8 Download results`. 
+- **OBS**: It might be necessary to remove certain files **before** download, as some files can be quite big. Please see sections `4.3.7 Remove files (before download)` and `4.3.8 Download results`. 
 
 <br>
 

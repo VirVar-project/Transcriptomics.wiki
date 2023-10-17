@@ -353,6 +353,10 @@ rsync -av --exclude '*fq.gz' 4_kallisto /cluster/work/users/USERNAME
 rm Sample_*/*slurm*
 
 rm -r Sample_*/kallisto_results
+
+## Optional command
+## Run command if you did not exclude these files using rsync:
+rm Sample_*/*fq.gz
 ```
 
 <br>

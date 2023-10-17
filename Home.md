@@ -1031,17 +1031,21 @@ another project or person. You can see group affiliation by typing
   [here](http://bioconductor.org/help/course-materials/2016/CSAMA/lab-3-rnaseq/rnaseq_gene_CSAMA2016.html)
   for more information about RNA sequences.
 
-- Please download the R codes
+- **Please download the R scripts**
   [here](https://github.com/VirVar-project/Transcriptomics/archive/refs/heads/main.zip).  
   <br>
 
-- Extract zip file, navigate to `R_data` folder, open `R_data.Rproj` and
-  navigate to `DESeq2_updated.R` in the lower right panel.  
-  <br>
+- Then do the following:
 
-- In the following sections we will use the file `Metadata_2.xlsx` that
-  contains the metadata of experiment 1 with He028 infected with PkV
-  RF01.
+  1.  **Extract** zip file  
+  2.  **Navigate** to `R_data` folder  
+  3.  **Open** `R_data.Rproj`  
+  4.  **Open** `DESeq2_updated.R` in the lower right panel in RStudio  
+      <br>
+
+- **Note:** In the following sections we will use the file
+  `Metadata_2.xlsx` that contains the metadata of experiment 1 with
+  He028 infected with PkV RF01.
 
 - Start by loading all necessary packages.
 
@@ -1077,8 +1081,8 @@ BiocManager::install("INSERT_PACKAGENAME_HERE")
 - In order to make all data comparable we must start by **normalizing**
   it. We will be using a package called `DESeq2` to do this.
 
-- In the following two sections we have shown how to import dataset from
-  both `Kallisto` and `STAR` outputs.
+- In the **following two sections** we have shown how to import dataset
+  from both `Kallisto` and `STAR` outputs.
 
 - The **import** steps are slightly **different** between `Kallisto` and
   `STAR`, but the rest of the analyses should be the same.
@@ -1086,11 +1090,8 @@ BiocManager::install("INSERT_PACKAGENAME_HERE")
 - First we must **download** the results from `Kallisto` and/or `STAR`
   from Saga and onto your own computer. Below is an example of
   downloading the results from `Kallisto`, but remember to change to
-  your own **username** and correct **file path**.
-
-- **OBS**: It might be necessary to remove certain files before
-  download, as some files can be quite big. Please see sections
-  `4.3.7 Remove files (before download)` and `4.3.8 Download results`.
+  your own **username** and correct **file path**.  
+  <br>
 
 <!-- -->
 
@@ -1098,6 +1099,10 @@ BiocManager::install("INSERT_PACKAGENAME_HERE")
 
 - The `-r` tell the `scp` to copy all files and folder from the given
   directory to current directory by the period symbol `.`.
+
+- **OBS**: It might be necessary to remove certain files before
+  download, as some files can be quite big. Please see sections
+  `4.3.7 Remove files (before download)` and `4.3.8 Download results`.
 
 <br>
 
@@ -1107,8 +1112,8 @@ BiocManager::install("INSERT_PACKAGENAME_HERE")
 - We must start by **reading** all the **abundance files** (from
 Kallisto output) into R.
 
-- In order to do this we have to make a **list** of all the **sample
-  names** and the **directories** for each abundance file:
+- In order to do this we have to make a **list** containing all the
+  **sample names** and the **directories** for each abundance file:
 
 ``` r
 files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
@@ -1116,8 +1121,9 @@ files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
 
 <br>
 
-- The above command will make a list of every file path for each
-  abundance file and should look like this:
+- The above command will make a list of the file paths for each
+  abundance file and should look something like shown below. You can
+  check the file by typing `head(files)` in the R Console
 
 <!-- -->
 
@@ -1138,7 +1144,8 @@ samples <- str_remove(files, "/abundance.h5") %>% str_remove("kallisko_results/"
 
 <br>
 
-- This list will look like this:
+- The `samples` list will look similar to the below example when typing
+  `head(samples)` in the R Console:
 
 <!-- -->
 

@@ -423,6 +423,10 @@ another project or person. You can see group affiliation by typing
     module load Trim_Galore/0.6.2-foss-2018b-Python-3.6.6
     trim_galore $R1 $R2 --paired -j 6 #paired to R1 and R2, Tallet 6 må være det samme som cpus per task j = jobs/cpus.
 
+- **OBS**: New versions of Trim_Galore might be released and outdated on
+  SAGA. The newest version is today (17.10.23)
+  `Trim_Galore/0.6.10-GCCcore-11.2.0`.
+
 <br>
 
 ### 4.1.2 For-loop
@@ -472,38 +476,40 @@ another project or person. You can see group affiliation by typing
 ### 4.1.3 Copy files
 
 - Copy the trimmed sequences to a new folder and keep the folder
-  structure. This code will go into the folder directory `data`, go into
-  all folders/directories that starts with `Sample_` and look for all
-  files that contain `val` and copy the file and folder structure to new
-  directory called `trimmed_sequences`.
+  structure. This code will go into the folder directory `1_data`, go
+  into all folders/directories that starts with `Sample_` and look for
+  all files that contain `val` and copy the file and folder structure to
+  new directory called `2_trimmed_reads`.
 
 <!-- -->
 
-    rsync -avR data/Sample_*/*val* trimmed_sequences
+    rsync -avR data/Sample_*/*val* 2_trimmed_reads
 
 <br>
 
 ### 4.1.4 Creating softlinks (shortcuts)
 
-- This loop creates new directories and softlinks (shortcuts) to the
+- This loop creates new directories and softlinks (shortcuts) of the
   trimmed reads. You can use this instead of copying if you want to save
   space and avoid having to copy the same files multiple times.  
+- NB: This script generates a folder system for next step, which is
+  using `bowtie`
 
 <!-- -->
 
     for f in Sample_*; do
-    mkdir -p ./../3_genome_mapping/$f;
+    mkdir -p ./../3_bowtie_results/$f;
     REF=$(readlink -f $f);
     echo $REF;
     BACK=$(pwd);
-    cd ./../3_genome_mapping/$f;
+    cd ./../3_bowtie_results/$f;
     ln -s $REF/*val* .;
     cd $BACK;
     done
 
 1.  This code will into every folder that starts with `Sample_`
 2.  It will then go one up the folder structure `..` and create a new
-    directory `3_genome_mapping` and within this directory it will
+    directory `3_bowtie_results` and within this directory it will
     create the folder structure of `Sample_`.
 3.  It will then create a softlink of the files in `Sample_` and save it
     as an object called `REF`.
@@ -545,7 +551,7 @@ another project or person. You can see group affiliation by typing
 - After sequences have been trimmed by `trim_galore` we want to link/map
   the sequences to the virus genome by using `bowtie`.
 
-- Mapping requires that the reference is indexed. This command is
+- Mapping requires that the reference is **indexed**. This command is
   performed in the folder where the genome is located. A couple of new
   files will be made starting with `PkV-RF01_final_genome*`.
 
@@ -566,7 +572,7 @@ another project or person. You can see group affiliation by typing
 - In the bowtie.slurm script you must set the location of the reference
   genome and the name you set in the bowtie-build command. Here we set
   the name as `PkV-RF01_final_genome`. The full location is
-  `/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/Genome/PkV-RF01_final_genome`
+  `/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/PkVRF01_annotation/Genome/PkV-RF01_final_genome`
 
 - This is how your bowtie.slurm script should look like:
 
@@ -586,7 +592,7 @@ another project or person. You can see group affiliation by typing
     ml Bowtie2/2.4.4-GCC-10.3.0
     ml SAMtools/1.12-GCC-10.3.0
 
-    REF=/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/Genome/PkV-RF01_final_genome
+    REF=/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/PkVRF01_annotation/Genome/PkV-RF01_final_genome
 
     bowtie2 -p 16 --no-unal -x $REF -1 *R1* -2 *R2* > mapped.sam
 
@@ -643,9 +649,10 @@ another project or person. You can see group affiliation by typing
 
 ### 4.3.1 Map to CDSs
 
-- First we must make the database required for Kallisto to run. Use the
-  CDS (Coding Domain Sequences) file of the genome (containing predicted
-  ORFs).
+- First we must make the database required for Kallisto to run properly.
+  Use the CDS (Coding Domain Sequences) file of the genome (containing
+  predicted ORFs). This command needs to be run in the location where
+  you have your CDS-file: in this case `PkV-RF01_final.fnn`.
 
 <!-- -->
 
@@ -658,13 +665,20 @@ another project or person. You can see group affiliation by typing
 ### 4.3.2 Softlinks
 
 - Next step is to place the kallisto.slurm script in the folder
-  containing either a copy of trimmed galore sequences or softlinks to
-  the trimmed galore sequences (see section `4.1.4 Creating softlinks`).
-  Example of softlink:
+  containing either a copy or softlinks of **trimmed galore sequences**
+  (see section `4.1.4 Creating softlinks`). Example of softlink:
 
 <!-- -->
 
-    for f in Sample_*; do mkdir -p ./../4_kallisto/$f; REF=$(readlink -f $f); echo $REF; BACK=$(pwd); cd ./../4_kallisto/$f; ln -s $REF/*val* .; cd $BACK; done
+    for f in Sample_*; do 
+    mkdir -p ./../4_kallisto/$f; 
+    REF=$(readlink -f $f); 
+    echo $REF; 
+    BACK=$(pwd); 
+    cd ./../4_kallisto/$f; 
+    ln -s $REF/*val* .; 
+    cd $BACK; 
+    done
 
 <br>
 
@@ -673,7 +687,7 @@ another project or person. You can see group affiliation by typing
 - In the kallisto.slurm script you must set the location of the
   reference genome and the name you set in the kallisto-build command.
   Here we set the name as `PkV-RF01_final_cds`. The full location is
-  `/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/PkV-RF01_final_cds`  
+  `/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/PkVRF01_annotation/PkV-RF01_final_cds`  
 
 - This is how your kallisto.slurm script should look like:
 
@@ -691,7 +705,7 @@ another project or person. You can see group affiliation by typing
     module purge
     ml kallisto/0.46.1-foss-2020a
 
-    REF=/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/PkVRF01_annotation/PkV-RF01_final_cds
+    REF=/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/PkVRF01_annotation/PkV-RF01_final_cds
     OUT=kallisto_results
     R1=*R1_001_val_1*
     R2=*R2_001_val_2*
@@ -798,6 +812,7 @@ another project or person. You can see group affiliation by typing
   takes up much less space on your computer. Before you do this I would
   recommend copying the kallisto results to your work environment, this
   way nothing is accidentally removed.
+
 - One option is to copy the files using `rsync`, which can exclude
   certain files upon transfer. We don’t want to copy the trimmed data as
   these files are quite large, so we can exclude these file extensions.
@@ -807,20 +822,23 @@ another project or person. You can see group affiliation by typing
 
 <!-- -->
 
-    rsync -av --exclude '*fq.gz' 4_kallisto /cluster/work/users/nis005
+    rsync -av --exclude '*fq.gz' 4_kallisto /cluster/work/users/USERNAME
 
-- Now we can change directory (cd) to your work environment and remove
-  files we don’t need.
-- We can remove the script (kallisto.slurm), saga output statistics
+<br>
+
+- Now we can change directory (cd) to your work environment and **remove
+  files** we don’t need.
+
+- We can **remove** the script (kallisto.slurm), saga output statistics
   (slurm-4312668.base) and the empty folder (kallisto_results). We use
-  the `rm` command to remove filed and add `-r` when we need to remove
+  the `rm` command to remove files and add `-r` when we need to remove
   folders/directories. Since the script and saga statistics both contain
-  the word “slurm”, we can use this to remove both files by
-  including`*slurm*`. The `*` will overlook anything following before or
-  after this symbol, depending on if it is placed in the beginning or at
-  the end respectively. We will also use this symbol to go through all
-  our sample folders. Below we show how to remove the script and saga
-  output, and the folder:
+  the word “slurm”, we can use this to remove both files by including
+  `*slurm*`. The `*` will overlook anything following before or after
+  this symbol, depending on if it is placed in the beginning or at the
+  end, respectively. We will also use this symbol, `*`, to go through
+  all our sample folders. Below we show how to remove the script and
+  saga output (first command), and the folder (second commmand):
 
 <!-- -->
 
@@ -835,10 +853,10 @@ another project or person. You can see group affiliation by typing
 - Once the files are cleaned up and of smaller size you can download
   (`scp`) all this data to your computer to e.g. run `DESeq2` in R. To
   do this you must go into the terminal and navigate on your own
-  computer (NOT ON SAGA) to where you want to download all these files.
-  You can also specify the filepath where you want to download, but here
-  we just download in “current” or present working directory (pwd) by
-  using the period symbol `.`.
+  computer (**NOT ON SAGA**) to the location you want to download all
+  these files. You can also specify the filepath where you want to
+  download, but here we just download in “current” or **p**resent
+  **w**orking **d**irectory (pwd) by using the period symbol `.`.
 
 <!-- -->
 
@@ -897,6 +915,8 @@ another project or person. You can see group affiliation by typing
     printf '%dd:%dh:%02dm:%02ds\n' $(($secs/86400)) $(($secs%86400/3600)) $(($secs%3600/60)) $(($secs%60)) 
     echo "######################"
 
+<br>
+
 - If you only have a genome without annotation, you can use the same
   script as above, but change the STAR command line with:
 
@@ -908,18 +928,28 @@ another project or person. You can see group affiliation by typing
 
 ### 4.4.2 STAR slurm
 
-- Start by making softlinks of your transcriptome data, same as you did
-  in section `4.1.4 Creating softlinks`. Here is an example
+- Start by making softlinks of your **trimmed** transcriptomics data, in
+  the same manner as in section `4.1.4 Creating softlinks`. Here is an
+  example:
 
 <!-- -->
 
-    for f in Sample_*; do mkdir -p ./../5_star_results/$f; REF=$(readlink -f $f); echo $REF; BACK=$(pwd); cd ./../5_star_results/$f; ln -s $REF/*val* .; cd $BACK; done
+    for f in Sample_*; do 
+    mkdir -p ./../5_star_results/$f; 
+    REF=$(readlink -f $f); 
+    echo $REF; 
+    BACK=$(pwd); 
+    cd ./../5_star_results/$f; 
+    ln -s $REF/*val* .; 
+    cd $BACK; 
+    done
 
 <br>
 
 - Copy your STAR script to your `5_star_results` directory or generate a
   new with `vim star.slurm` and copy the script below. Remember to
-  change the `GENOME` directory of the star database
+  change the `GENOME=...` directory of the star database to match your
+  folder location.
 
 <!-- -->
 
@@ -943,7 +973,7 @@ another project or person. You can see group affiliation by typing
     module purge
     module load STAR/2.7.10a_alpha_220818-GCC-10.3.0 
 
-    GENOME=/cluster/projects/nn9845k/transcriptomics/3_PkVRF01_Pk033/star_database/PkV-RF01_stardb
+    GENOME=/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/star_database/PkV-RF01_stardb
     echo "GENOME is $GENOME"
 
     R1=$1

@@ -84,7 +84,7 @@ files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
 ```
 <br>
 
-- We then make a separate list containing only the sample/folder name for each abundance file by removing the string (or letters) before and after the `/` symbol:
+- We then make a separate list containing only the sample/folder name for each abundance file by removing the `string` (or characters) before and after the `/` symbol:
 ```{r, eval=FALSE}
 samples <- str_remove(files, "/abundance.h5") %>% str_remove("kallisko_results/")
 ```

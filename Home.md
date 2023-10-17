@@ -988,10 +988,16 @@ another project or person. You can see group affiliation by typing
   for more information about RNA sequences.
 
 - Please download the R codes
-  [here](https://github.com/VirVar-project/Transcriptomics/archive/refs/heads/main.zip).
+  [here](https://github.com/VirVar-project/Transcriptomics/archive/refs/heads/main.zip).  
+  <br>
 
-- Extract folder and go into the R_data and open `DESeq2_updated.R` and
-  use `Metadata_2.xlsx`.
+- Extract zip file, navigate to `R_data` folder, open `R_data.Rproj` and
+  navigate to `DESeq2_updated.R` in the lower right panel.  
+  <br>
+
+- In the following sections we will use the file `Metadata_2.xlsx` that
+  contains the metadata of experiment 1 with He028 infected with PkV
+  RF01.
 
 - Start by loading all necessary packages.
 
@@ -1022,18 +1028,19 @@ another project or person. You can see group affiliation by typing
 
 ## 5.1 DESeq - normalize data
 
-- In order to make all data comparable we must start by normalizing it.
-  We will be using a package called `DESeq2` to do this.
+- In order to make all data comparable we must start by **normalizing**
+  it. We will be using a package called `DESeq2` to do this.
 
 - In the following two sections we have shown how to import dataset from
   both `Kallisto` and `STAR` outputs.
 
-- The import step are slightly different between `Kallisto` and `STAR`,
-  but the rest of the analyses should be the same.
+- The **import** steps are slightly **different** between `Kallisto` and
+  `STAR`, but the rest of the analyses should be the same.
 
-- If you need to download the dataset from Saga you can use the
-  following command, but remember to change to your username and correct
-  file path.
+- First we must **download** the results from `Kallisto` and/or `STAR`
+  from Saga and onto your own computer. Below is an example of
+  downloading the results from `Kallisto`, but remember to change to
+  your own **username** and correct **file path**.
 
 <!-- -->
 
@@ -1047,11 +1054,17 @@ another project or person. You can see group affiliation by typing
 ### 5.1.1 Kallisto - Import dataset to R
 
 **I. IMPORTING**  
-- We must start by reading all the abundance files (from Kallisto
-output) into R. - In order to do this we have to make a list of all the
-sample names and the directories for each abundance file:
+- We must start by **reading** all the **abundance files** (from
+Kallisto output) into R.
+
+- In order to do this we have to make a **list** of all the **sample
+  names** and the **directories** for each abundance file:
+
+<!-- -->
 
     files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
+
+<br>
 
 - The above command will make a list of every file path for each
   abundance file and should look like this:
@@ -1065,9 +1078,9 @@ sample names and the directories for each abundance file:
 
 <br>
 
-- We then make another list containing only the sample/folder name for
-  each abundance file by removing the string before and after the `/`
-  symbol:
+- We then make a separate list containing only the sample/folder name
+  for each abundance file by removing the string (or letters) before and
+  after the `/` symbol:
 
 <!-- -->
 
@@ -1102,9 +1115,9 @@ sample names and the directories for each abundance file:
 
 <br>
 
-- With the file path information from `files` we can import the dataset
-  by using `tximport`. `tximport` can also take other input data than
-  Kallisto. Please see `?tximport` for full documentation.
+- With the file path information from `files`, we can import the dataset
+  by using the package `tximport`. `tximport` can also take other input
+  data than Kallisto. Please see `?tximport` for full documentation.
 
 <!-- -->
 
@@ -1159,9 +1172,12 @@ gives the experimental design:
 <br>
 
 - Next step is to **create** the DESeq2 object.
+
 - We define the **design** of the experiment based on the metadataset,
   which in our case is:
+
   - Treatment, Replicate and Timepoints
+
 - DESeq will automatically detect and treat replicates as replicates and
   will also make the data normalized per library.
 
@@ -1183,7 +1199,8 @@ gives the experimental design:
   expression on the data.
 - Note that this is the first step in normalization and it might not
   handle/capture really low/high input values that well. For this you
-  would need a more complex model. <br>
+  would need a more complex model.  
+  <br>
 
 **IV. TIPS**  
 - To avoid having to run all the above commands every time you enter R,

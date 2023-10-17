@@ -6,9 +6,13 @@ title: ''
 
 - Please click [here](http://bioconductor.org/help/course-materials/2016/CSAMA/lab-3-rnaseq/rnaseq_gene_CSAMA2016.html) for more information about RNA sequences.
 
-- Please download the R codes [here](https://github.com/VirVar-project/Transcriptomics/archive/refs/heads/main.zip). 
+- Please download the R codes [here](https://github.com/VirVar-project/Transcriptomics/archive/refs/heads/main.zip).\
+<br>
 
-- Extract folder and go into the R_data and open `DESeq2_updated.R` and use `Metadata_2.xlsx`.
+- Extract zip file, navigate to `R_data` folder, open `R_data.Rproj` and navigate to `DESeq2_updated.R` in the lower right panel. \
+<br>
+
+- In the following sections we will use the file `Metadata_2.xlsx` that contains the metadata of experiment 1 with He028 infected with PkV RF01.
 
 - Start by loading all necessary packages.
 ```
@@ -34,11 +38,13 @@ BiocManager::install("INSERT_PACKAGENAME_HERE")
 
 ## DESeq - normalize data
 
-- In order to make all data comparable we must start by normalizing it. We will be using a package called `DESeq2` to do this. 
-- In the following two sections we have shown how to import dataset from both `Kallisto` and `STAR` outputs. 
-- The import step are slightly different between `Kallisto` and `STAR`, but the rest of the analyses should be the same.
+- In order to make all data comparable we must start by **normalizing** it. We will be using a package called `DESeq2` to do this.
 
-- If you need to download the dataset from Saga you can use the following command, but remember to change to your username and correct file path.
+- In the following two sections we have shown how to import dataset from both `Kallisto` and `STAR` outputs. 
+
+- The **import** steps are slightly **different** between `Kallisto` and `STAR`, but the rest of the analyses should be the same.
+
+- First we must **download** the results from `Kallisto` and/or `STAR` from Saga and onto your own computer. Below is an example of downloading the results from `Kallisto`, but remember to change to your own **username** and correct **file path**.
 ```
 scp -r USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/transcriptomics/1_PkVRF01_He028/4_kallisto_results .
 ```
@@ -50,12 +56,15 @@ scp -r USERNAME@saga.sigma2.no:/cluster/projects/nn9845k/transcriptomics/1_PkVRF
 ### Kallisto - Import dataset to R
 
 **I. IMPORTING**\
-- We must start by reading all the abundance files (from Kallisto output) into R.
-- In order to do this we have to make a list of all the sample names and the directories for each abundance file:
+- We must start by **reading** all the **abundance files** (from Kallisto output) into R.
+
+- In order to do this we have to make a **list** of all the **sample names** and the **directories** for each abundance file:
 
 ```
 files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
 ```
+<br>
+
 - The above command will make a list of every file path for each abundance file and should look like this:
 ```
 "kallisko_results/Sample_01-a01va/abundance.h5"
@@ -65,7 +74,7 @@ files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
 ```
 <br>
 
-- We then make another list containing only the sample/folder name for each abundance file by removing the string before and after the `/` symbol:
+- We then make a separate list containing only the sample/folder name for each abundance file by removing the string (or letters) before and after the `/` symbol:
 ```
 samples <- str_remove(files, "/abundance.h5") %>% str_remove("kallisko_results/")
 ```
@@ -93,7 +102,7 @@ Sample_03-a01vc
 ```
 <br>
 
-- With the file path information from `files` we can import the dataset by using `tximport`. `tximport` can also take other input data than Kallisto. Please see `?tximport` for full documentation.
+- With the file path information from `files`, we can import the dataset by using the package `tximport`. `tximport` can also take other input data than Kallisto. Please see `?tximport` for full documentation.
 ```
 txi.kallisto <- tximport(files, type = "kallisto", 
                          txOut = TRUE, ignoreAfterBar = T)
@@ -140,8 +149,10 @@ metadata<-readxl::read_xlsx("Metadata_2.xlsx") # Read in metadata
 <br>
 
 - Next step is to **create** the DESeq2 object.
+
 - We define the **design** of the experiment based on the metadataset, which in our case is:
   - Treatment, Replicate and Timepoints
+  
 - DESeq will automatically detect and treat replicates as replicates and will also make the data normalized per library.
 ```
 dds <- DESeqDataSetFromTximport(txi.kallisto, #the imported abundance files
@@ -155,7 +166,7 @@ dds <- DESeqDataSetFromTximport(txi.kallisto, #the imported abundance files
 dds <- DESeq(dds)
 ```
 - The function uses generalized linear model to do differential expression on the data.
-- Note that this is the first step in normalization and it might not handle/capture really low/high input values that well. For this you would need a more complex model.
+- Note that this is the first step in normalization and it might not handle/capture really low/high input values that well. For this you would need a more complex model.\
 <br>
 
 **IV. TIPS**\

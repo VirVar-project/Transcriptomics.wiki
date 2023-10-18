@@ -1044,12 +1044,12 @@ another project or person. You can see group affiliation by typing
   1.  **Extract** zip file  
   2.  **Navigate** to `R_data` folder  
   3.  **Open** `R_data.Rproj`  
-  4.  **Open** `DESeq2_updated.R` in the lower right panel in RStudio  
+  4.  **Open** `DESeq2.R` in the lower right panel in RStudio  
       <br>
 
 - **Note:** In the following sections we will use the file
-  `Metadata_2.xlsx` that contains the metadata of experiment 1 with
-  He028 infected with PkV RF01.
+  `Metadata_He028_PkVRF01.xlsx` that contains the metadata of experiment
+  1 with He028 infected with PkV RF01.
 
 - Start by loading all necessary packages.
 
@@ -1120,7 +1120,7 @@ Kallisto output) into R.
   **sample names** and the **directories** for each abundance file:
 
 ``` r
-files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
+files <- list.dirs("1_PkVRF01_He028_kallisko") %>% .[-1] %>% file.path(.,"abundance.h5")
 ```
 
 <br>
@@ -1131,9 +1131,9 @@ files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
 
 <!-- -->
 
-    "kallisko_results/Sample_01-a01va/abundance.h5"
-    "kallisko_results/Sample_02-a01vb/abundance.h5"
-    "kallisko_results/Sample_03-a01vc/abundance.h5"
+    "1_PkVRF01_He028_kallisko/Sample_01-a01va/abundance.h5"
+    "1_PkVRF01_He028_kallisko/Sample_02-a01vb/abundance.h5"
+    "1_PkVRF01_He028_kallisko/Sample_03-a01vc/abundance.h5"
     ...
 
 <br>
@@ -1143,7 +1143,7 @@ files <- list.dirs("kallisko_results") %>% .[-1] %>% file.path(.,"abundance.h5")
   before and after the `/` symbol:
 
 ``` r
-samples <- str_remove(files, "/abundance.h5") %>% str_remove("kallisko_results/")
+samples <- str_remove(files, "/abundance.h5") %>% str_remove("1_PkVRF01_He028_kallisko/")
 ```
 
 <br>
@@ -1171,11 +1171,11 @@ names(files) <- samples
 <!-- -->
 
     Sample_01-a01va
-    "kallisko_results/Sample_01-a01va/abundance.h5"
+    "1_PkVRF01_He028_kallisko/Sample_01-a01va/abundance.h5"
     Sample_02-a01vb
-    "kallisko_results/Sample_02-a01vb/abundance.h5"
+    "1_PkVRF01_He028_kallisko/Sample_02-a01vb/abundance.h5"
     Sample_03-a01vc
-    "kallisko_results/Sample_03-a01vc/abundance.h5"
+    "1_PkVRF01_He028_kallisko/Sample_03-a01vc/abundance.h5"
     ...
 
 <br>
@@ -1238,8 +1238,7 @@ heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA) # 3
 that gives the experimental design:  
 
 ``` r
-# metadata<-readxl::read_xlsx("Metadata.xlsx") # Read in metadata (old version)
-metadata<-readxl::read_xlsx("Metadata_2.xlsx") # Read in metadata (new version)
+metadata <- readxl::read_xlsx("Metadata_He028_PkVRF01.xlsx") # Read in metadata (new version)
 ```
 
 <br>
@@ -1400,7 +1399,7 @@ heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA)
 - The next step is to load the metadata:
 
 ``` r
-metadata <- readxl::read_xlsx("Metadata_2.xlsx")
+metadata <- readxl::read_xlsx("Metadata_He028_PkVRF01.xlsx")
 ```
 
 <br>

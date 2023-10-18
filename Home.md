@@ -1238,7 +1238,7 @@ heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA) # 3
 that gives the experimental design:  
 
 ``` r
-metadata<-readxl::read_xlsx("Metadata.xlsx") # Read in metadata (old version)
+# metadata<-readxl::read_xlsx("Metadata.xlsx") # Read in metadata (old version)
 metadata<-readxl::read_xlsx("Metadata_2.xlsx") # Read in metadata (new version)
 ```
 

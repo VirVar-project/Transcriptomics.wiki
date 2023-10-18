@@ -3,14 +3,16 @@ title: "Analysis of transcriptomics on SAGA"
 author: "Marius Saltvedt"
 date: "9/28/2021"
 output: 
+  # word_document:
+  #   toc: true
+  #   number_section: true
   #html_document:
   #  toc: true
   #  toc_float: true
   #  number_section: true
     
-  rmarkdown::github_document:
-    # toc: true
-    number_section: true
+   rmarkdown::github_document:
+     number_section: true
   
   # Change "md" output file to to README.md and push
 ---

@@ -162,7 +162,7 @@ heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA) # 3
 - Before we normalize the data in `DESeq2`, we load in a metadataset that gives the experimental design:\
 
 ```{r, eval=FALSE}
-metadata<-readxl::read_xlsx("Metadata.xlsx") # Read in metadata (old version)
+# metadata<-readxl::read_xlsx("Metadata.xlsx") # Read in metadata (old version)
 metadata<-readxl::read_xlsx("Metadata_2.xlsx") # Read in metadata (new version)
 ```
 

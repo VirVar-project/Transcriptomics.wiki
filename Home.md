@@ -1392,9 +1392,9 @@ rownames(fc$counts) <- paste0("gene_",1:nrow(fc2$counts)) # 2
 - The pseudocounts can be visualized, same as for kallisto.
 
 ``` r
-heatmap(txi.kallisto$counts, Colv=NA, Rowv = NA)
-heatmap(txi.kallisto$counts)
-heatmap(txi.kallisto$abundance, Colv=NA,  Rowv = NA)
+heatmap(fc$counts, Colv=NA, Rowv = NA)
+heatmap(fc$counts)
+heatmap(fc$abundance, Colv=NA,  Rowv = NA)
 ```
 
 <br>

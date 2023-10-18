@@ -886,8 +886,12 @@ another project or person. You can see group affiliation by typing
 
 - The first step of running star is to make a star-database of the
   genome. The script is slightly different depending on if the genome is
-  annotated or not. Below we show an example script for genome with
-  annotation file.
+  **annotated** or not. Below we show an example script for genome
+  **with** annotation file.
+
+- You can copy/paste the code directly in the terminal, **without**
+  creating a bash file through `vim`, but you must be located in the
+  directory with your genome files.
 
 <!-- -->
 
@@ -909,9 +913,9 @@ another project or person. You can see group affiliation by typing
     echo "###################################################"
     echo ""
     module purge
-    module load STAR/2.7.10a_alpha_220818-GCC-10.3.0
+    module load STAR/2.7.10b-GCC-11.3.0
 
-    STAR --runMode genomeGenerate --sjdbGTFfile PkV-RF01_final.gtf --genomeDir PkV-RF01 --genomeFastaFiles PkV-RF01_final.fasta --genomeSAindexNbases 9 --runThreadN $SLURM_CPUS_PER_TASK
+    STAR --runMode genomeGenerate --sjdbGTFfile PkV-RF01_final.gtf --genomeDir PkV-RF01_stardb --genomeFastaFiles PkV-RF01_final.fasta --genomeSAindexNbases 9 --runThreadN 16
 
     # Computing runtime
     secs=$(($(date +%s)-$START))
@@ -931,7 +935,7 @@ another project or person. You can see group affiliation by typing
 
 <!-- -->
 
-    STAR --runMode genomeGenerate --genomeDir --genomeFastaFiles Haptolina_ericina_var_UIO028.mainGenome.fasta --genomeSAindexNbases 9 --runThreadN $SLURM_CPUS_PER_TASK
+    STAR --runMode genomeGenerate --genomeDir --genomeFastaFiles Haptolina_ericina_var_UIO028.mainGenome.fasta --genomeSAindexNbases 9 --runThreadN 16
 
 <br>
 
@@ -990,7 +994,7 @@ another project or person. You can see group affiliation by typing
     echo "R1 and R2 are: " $R1 $R2
 
 
-    STAR --genomeDir $GENOME --readFilesIn $R1 $R2 --outSAMtype BAM Unsorted --runThreadN $SLURM_CPUS_PER_TASK --readFilesCommand zcat --outReadsUnmapped Fastx
+    STAR --genomeDir $GENOME --readFilesIn $R1 $R2 --outSAMtype BAM Unsorted --runThreadN 16 --readFilesCommand zcat --outReadsUnmapped Fastx
 
 
 

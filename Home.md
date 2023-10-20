@@ -1048,7 +1048,7 @@ another project or person. You can see group affiliation by typing
   1.  **Extract** zip file  
   2.  **Navigate** to `R_data` folder  
   3.  **Open** `R_data.Rproj`  
-  4.  **Open** `DESeq2.R` in the lower right panel in RStudio  
+  4.  **Open** `DESeq2_*.R` files in the lower right panel in RStudio  
       <br>
 
 - **Note:** In the following sections we will use the file
@@ -1069,6 +1069,10 @@ library("IHW")
 library("readxl")
 library("rhdf5")
 library("apeglm")
+library("Rsubread")
+library("ggeasy")
+library("ggpubr")
+library("Rmisc")
 ```
 
 <br>
@@ -1081,6 +1085,25 @@ if (!requireNamespace("BiocManager", quietly = TRUE))
 install.packages("BiocManager")
 BiocManager::install("INSERT_PACKAGENAME_HERE")
 ```
+
+<br>
+
+- If you need to install **all** packages, use the command below:
+
+``` r
+if (!requireNamespace("BiocManager", quietly = TRUE))
+install.packages("BiocManager")
+BiocManager::install(c("DESeq2","tximport","tximportData","tidyverse","ggplot2", "gplots","vsn","IHW","readxl","rhdf5","apeglm", "Rsubread", "ggeasy", "ggpubr", "Rmisc"))
+```
+
+    ## Bioconductor version 3.17 (BiocManager 1.30.22), R 4.3.1 (2023-06-16)
+
+    ## Warning: package(s) not installed when version(s) same as or greater than current; use
+    ##   `force = TRUE` to re-install: 'DESeq2' 'tximport' 'tximportData' 'tidyverse'
+    ##   'ggplot2' 'gplots' 'vsn' 'IHW' 'readxl' 'rhdf5' 'apeglm' 'Rsubread' 'ggeasy'
+    ##   'ggpubr' 'Rmisc'
+
+    ## Old packages: 'markdown'
 
 <br>
 
@@ -1117,8 +1140,11 @@ BiocManager::install("INSERT_PACKAGENAME_HERE")
 ### 5.1.1 Kallisto - Import dataset to R
 
 **I. IMPORTING**  
+- All R-codes for importing data from kallisto is included in
+`DESeq2_kallisto.R`.
+
 - We must start by **reading** all the **abundance files** (from
-Kallisto output) into R.
+  Kallisto output) into R.
 
 - In order to do this we have to make a **list** containing all the
   **sample names** and the **directories** for each abundance file:
@@ -1298,8 +1324,11 @@ load("all.Rdata") #If you have cleared environment you can just load it here!
 ### 5.1.2 STAR - Import dataset to R
 
 **I. INTERACTIVE R ON SAGA**  
+- All R-codes for importing data from STAR bam files is included in
+`DESeq2_STAR.R`.
+
 - Loading the data in STAR is slightly different compared to Kallisto,
-but the final step of normalization is the same.
+  but the final step of normalization is the same.
 
 - If you are performing STAR normalization for the host genome, the
   files will probably be too big to run the analyses on your own
@@ -1383,7 +1412,7 @@ colnames(fc$counts) <- samples
 
 ``` r
 rownames(fc$counts) <- rownames(dds) # 1
-rownames(fc$counts) <- paste0("gene_",1:nrow(fc2$counts)) # 2
+rownames(fc$counts) <- paste0("gene_",1:nrow(fc$counts)) # 2
 ```
 
 <br>
@@ -1424,14 +1453,16 @@ dds <- DESeq(dds)
 
 ## 5.2 Extracting data
 
+- All R-codes for extracting and visualizing data from either `kallisto`
+  or `STAR` is included in `DESeq2_visualize.R`.
 - The data is now normalized and we can have a closer look at specific
   time points, p-values, genes etc.  
   <br>
 
 ### 5.2.1 Comparing time points
 
-- We can start by comparing different time points and we therefor import
-  the comparisons based on the design from the metadata
+- We can start by comparing different time points and we therefore
+  import the comparisons based on the design from the metadata
 
 ``` r
 resultsNames(dds)
@@ -1588,7 +1619,7 @@ ggplot(p1, aes(x=Timepoints, y=count)) + #swap p1 with p2 to see other plot
 
 <br>
 
-- We can build further to these plots by adding color to treatment.
+- We can build further to these plots by adding colour to treatment.
 - We need to load two packages `ggeasy` and `ggpubr`.
 
 ``` r
